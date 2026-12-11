@@ -159,7 +159,160 @@
         "The statistics service operated separately from other agency systems.",
         1
       ]
+    },
+    {
+      "id": "north-sydney-council",
+      "name": "North Sydney Council",
+      "short": "North Sydney",
+      "kind": "Outage",
+      "date": "2026-12-11",
+      "office": [
+        "Sydney",
+        "North Sydney",
+        "Council customer service centre",
+        "200 Miller Street, North Sydney NSW 2060",
+        "office"
+      ],
+      "local": [
+        [
+          "Sydney",
+          "Council eServices",
+          "North Sydney Council’s online payments and development application tracking were unavailable. Other council services continued.",
+          "notice"
+        ]
+      ],
+      "summary": "North Sydney Council took its eServices system offline following a cyber incident. This interrupted online payments and development application tracking.",
+      "scope": "On 11 December the council said it had found no loss of personal information. Libraries, customer service and waste collection remained available.",
+      "advice": [
+        "Use the council’s own contact page for current payment options. The council listed an in-person option at 200 Miller Street."
+      ],
+      "fields": [],
+      "sources": {
+        "office": [
+          "Council · Customer service centre",
+          "https://www.northsydney.nsw.gov.au/council/contact-council/print"
+        ],
+        "notice": [
+          "North Sydney Council · eServices update",
+          "https://www.northsydney.nsw.gov.au/news/article/511/important-update-on-council-s-eservices-outage"
+        ]
+      },
+      "history": [
+        [
+          "2026-12-09",
+          "Detection",
+          "Council detects suspicious activity",
+          "North Sydney Council said it isolated the affected system on Wednesday evening.",
+          "notice"
+        ],
+        [
+          "2026-12-11",
+          "Response",
+          "Payments and application tracking offline",
+          "The council described the eServices interruption and confirmed in-person payment options remained available.",
+          "notice",
+          "office"
+        ]
+      ],
+      "challenge": [
+        "Which service was interrupted?",
+        "Online payments",
+        "Waste collection",
+        "The interruption affected the online portal.",
+        0
+      ]
+    },
+    {
+      "id": "latrobe-community-health",
+      "name": "Latrobe Community Health Service",
+      "short": "Latrobe CHS",
+      "kind": "Investigating",
+      "date": "2026-12-10",
+      "point": [
+        "Morwell",
+        "VIC",
+        -38.23,
+        146.39,
+        "location"
+      ],
+      "office": [
+        "Morwell",
+        "Morwell",
+        "Registered office and principal place of business, 2025 report",
+        "81–87 Buckley Street, Morwell VIC",
+        "office"
+      ],
+      "summary": "Latrobe Community Health Service confirmed unauthorised access to internal information. It said the incident was contained and clients could attend appointments.",
+      "scope": "The service was still working out which information was involved and who might be affected. It reported no interruption to care.",
+      "advice": [
+        "Attend appointments as usual unless the service contacts you directly about a change. Check unexpected messages with the service using its published contact details."
+      ],
+      "fields": [],
+      "sources": {
+        "notice": [
+          "Latrobe Community Health Service · Update",
+          "https://www.lchs.com.au/updates/"
+        ],
+        "report": [
+          "ABC · Health service statements",
+          "https://www.abc.net.au/news/2026-12-10/monash-ivf-hacker-threatens-data-release/107484078"
+        ],
+        "office": [
+          "LCHS · Annual report, p 74",
+          "https://www.lchs.com.au/wp-content/uploads/2026/01/Annual-Report-2025-Web-1.pdf#page=74"
+        ],
+        "location": [
+          "Australian War Memorial · Morwell coordinates",
+          "https://collection.awm.gov.au/PL528252"
+        ]
+      },
+      "history": [
+        [
+          "2026-12-10",
+          "Reporting",
+          "Victorian service among those issuing statements",
+          "ABC News reported that Latrobe Community Health Service had issued a statement. The service confirmed that an external party accessed internal information.",
+          "report",
+          "notice"
+        ],
+        [
+          "2026-12-12",
+          "Review",
+          "Care continues while records are assessed",
+          "In its notice reviewed on 12 December, the service said it had notified cyber and privacy authorities and was still assessing which information was involved.",
+          "notice"
+        ]
+      ],
+      "challenge": [
+        "What did the service say about care?",
+        "All appointments cancelled",
+        "Appointments continued",
+        "The service reported no disruption to client care.",
+        1
+      ]
     }
   ],
-  "updates": []
+  "updates": [
+    {
+      "id": "bunnings",
+      "date": "2026-12-10",
+      "summary": "Wesfarmers reported access to about 70,000 Bunnings customer and supplier records. Initial findings covered names, email addresses and, in some cases, phone numbers.",
+      "scope": "The parent company reported that operations continued. Its initial findings excluded card details, transaction history, passwords and dates of birth.",
+      "sources": {
+        "asx": [
+          "Wesfarmers · 10 Dec ASX release",
+          "https://announcements.asx.com.au/asxpdf/20261210/pdf/077q5yw6jc2746.pdf#page=1"
+        ]
+      },
+      "history": [
+        [
+          "2026-12-10",
+          "Response",
+          "Parent company reports continued trading",
+          "Wesfarmers said its businesses remained operational and Bunnings was notifying affected customers and suppliers. The initial estimate of 70,000 counts records.",
+          "asx"
+        ]
+      ]
+    }
+  ]
 }
