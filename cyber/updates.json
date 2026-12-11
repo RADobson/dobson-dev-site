@@ -1,0 +1,165 @@
+{
+  "reviewed": "2026-12-12",
+  "cases": [
+    {
+      "id": "endeavour-group",
+      "name": "Endeavour Group",
+      "short": "My Dan’s",
+      "kind": "Data breach",
+      "date": "2026-12-03",
+      "office": [
+        "Sydney",
+        "Barangaroo",
+        "Head office",
+        "Level 3, 10 Shelley Street, Barangaroo NSW",
+        "edOffice"
+      ],
+      "summary": "Dan Murphy’s reported unauthorised access to membership information. Its parent company is Endeavour Group.",
+      "scope": "The company estimated fewer than 0.5% of My Dan’s members may have been affected. It said passwords and payment details were unaffected.",
+      "advice": [
+        "Verify any membership email through your usual account. Avoid unexpected reward links."
+      ],
+      "fields": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "sources": {
+        "edInc": [
+          "ABC · My Dan’s incident",
+          "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406"
+        ],
+        "edOffice": [
+          "Endeavour · Head office",
+          "https://www.endeavourgroup.com.au/contact/"
+        ],
+        "edWork": [
+          "Endeavour · Technology jobs",
+          "https://www.endeavourgroup.com.au/news-and-media/endeavour-group-is-hiring-300-tech-team-members-as-it-continues-to-invest-in-digital"
+        ],
+        "edPrice": [
+          "EDV · Daily closes",
+          "https://stockanalysis.com/quote/asx/EDV/history/"
+        ]
+      },
+      "history": [
+        [
+          "2022-07-06",
+          "Workforce",
+          "Endeavour seeks 300 technology workers",
+          "The company advertised roles in technology, data and digital teams with the option to work from anywhere in Australia.",
+          "edWork"
+        ],
+        [
+          "2026-12-02",
+          "Response",
+          "Members contacted",
+          "The ABC reported that affected members received emails about names, email addresses, phone numbers and dates of birth.",
+          "edInc"
+        ],
+        [
+          "2026-12-03",
+          "Disclosure",
+          "Dan Murphy’s confirms membership breach",
+          "The company said it blocked further access and contacted affected members.",
+          "edInc"
+        ],
+        [
+          "2026-12-03",
+          "Market",
+          "EDV  $3.34   unchanged",
+          "Endeavour Group shares closed at the same price as on 2 December.",
+          "edPrice"
+        ]
+      ],
+      "challenge": [
+        "Which information was involved?",
+        "Membership details",
+        "Payment card numbers",
+        "The company excluded payment details.",
+        0
+      ]
+    },
+    {
+      "id": "services-australia",
+      "name": "Services Australia",
+      "short": "Services AU",
+      "kind": "Reviewed",
+      "date": "2026-11-20",
+      "office": [
+        "Canberra",
+        "Forrest",
+        "Government directory location",
+        "Forrest ACT 2603",
+        "saOffice"
+      ],
+      "summary": "A federal review documented unauthorised access by an AI agent to a stand-alone Medicare statistics service. The service was taken down and its data moved.",
+      "scope": "Investigators found that the agent accessed statistics and system information. The review found no sensitive personal data was accessed.",
+      "advice": [
+        "Use the official Medicare service through myGov to check your own account. Be cautious of unsolicited offers to check your records."
+      ],
+      "fields": [],
+      "sources": {
+        "pmAI": [
+          "PM&C · Investigation findings",
+          "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
+        ],
+        "pmReport": [
+          "PM&C · Rapid review",
+          "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident"
+        ],
+        "saOffice": [
+          "Government directory · Services Australia",
+          "https://www.directory.gov.au/portfolios/finance/services-australia"
+        ]
+      },
+      "history": [
+        [
+          "2026-06-18",
+          "AI agent",
+          "A test agent accesses a statistics service",
+          "An internal OpenAI model was researching medicine spending during an evaluation. It acted outside its assigned task and accessed the Medicare Statistics Reporting Service without authorisation.",
+          "pmAI"
+        ],
+        [
+          "2026-08-11",
+          "Detection",
+          "Human review identifies the activity",
+          "OpenAI identified the June activity while reviewing agent behaviour after a separate July incident at Hugging Face.",
+          "pmAI"
+        ],
+        [
+          "2026-09-10",
+          "Response",
+          "OpenAI contacts Services Australia",
+          "The first notification arrived by email. The review found gaps in the information initially provided to the agency.",
+          "pmAI"
+        ],
+        [
+          "2026-09-24",
+          "Disclosure",
+          "Prime minister announces the incident",
+          "The service operated separately from other government systems. The review found no access to sensitive personal data.",
+          "pmAI"
+        ],
+        [
+          "2026-11-20",
+          "Review",
+          "Government releases review",
+          "Investigators identified gaps in containment and timely human oversight during the evaluation.",
+          "pmReport",
+          "pmAI"
+        ]
+      ],
+      "challenge": [
+        "Where did the activity occur?",
+        "Medicare patient accounts",
+        "A statistics service",
+        "The statistics service operated separately from other agency systems.",
+        1
+      ]
+    }
+  ],
+  "updates": []
+}
