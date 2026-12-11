@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
-<title>Australia’s cyber incidents · 7–12 December 2026 | Dobson Development</title>
-<meta name="description" content="Explore reports about 16 Australian organisations, trace possible data exposure and practise spotting scams. No personal details needed.">
+<title>Australian cyber incident tracker | Dobson Development</title>
+<meta name="description" content="Explore reports on Australian cyber incidents, trace possible data exposure and practise spotting scams. No personal details needed.">
 <link rel="canonical" href="https://dobsondevelopment.com.au/cyber/">
 <meta property="og:title" content="Australia’s cyber incidents · Interactive map">
-<meta property="og:description" content="Explore the week of 7–12 December 2026. Check reported data types, get practical help and try the scam quiz.">
+<meta property="og:description" content="Explore a growing collection of Australian cyber incident timelines. Check reported data types, get practical help and try the scam quiz.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
 <link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
@@ -488,6 +488,89 @@ h1{font-size:clamp(2.45rem,4.35vw,3.88rem)}
 #leaders [data-dot]:hover circle{stroke-width:2;stroke:#fff}
 @media(max-width:880px){#nearby{overscroll-behavior:auto}}
 
+.nav{gap:clamp(.38rem,1.45vw,1.6rem)}
+#asOf{display:flex;align-items:center;gap:.6rem;color:#76e2f4;text-transform:uppercase}
+#asOf:before{content:'';display:block;width:.5rem;height:.5rem;border-radius:50%;background:#65f2bd;box-shadow:0 0 12px #59f4b6}
+.openReport{gap:.68rem;padding-right:.9rem}
+.openReport:after{content:'›';font-size:1.25rem;color:var(--cyan)}
+.openReport.solved:after{content:'✓';font-size:1rem;color:#76edb6}
+.trails{display:flex;align-items:center;gap:.68rem;margin:0 0 1rem;flex-wrap:wrap}
+.trails button,.trails a{font-size:.86rem;padding:.48rem .85rem;border:1px solid #30435b;border-radius:2rem;color:#e3edfc;background:#101b2b;display:inline-flex;align-items:center;gap:.56rem}
+.trails button:hover,.trails a:hover{border-color:var(--cyan)}
+.trails .brand{width:1.38rem;height:1.38rem}
+.trails a{color:#d4bfff;border-color:#483b6d;background:#18162d}
+.score,.mini,.tagline{color:#a7bad5;font:500 .76rem/1.55 var(--mono);letter-spacing:.025em;text-transform:uppercase}
+.trails .score{margin-left:auto;color:var(--cyan)}
+.trails .mini{padding-right:.24rem}
+dialog:has(.chron),dialog:has(.casehead){width:min(95%,42rem);max-height:91dvh}
+.casehead{display:flex;align-items:center;gap:.6rem;justify-content:space-between;color:#c5d6ef;font-size:.88rem;margin:-.25rem 0 1rem}
+.casehead span:first-child{flex-shrink:0;font-weight:600;color:var(--cyan)}
+.casehead span:last-child{text-align:right}
+.tabs{display:flex;align-items:center;border-radius:.84rem;background:#090f1b;padding:.28rem;gap:.18rem;margin-bottom:1.22rem;border:1px solid #283449}
+.tabs button{color:#bccde3;flex:1;padding:.56rem .25rem;text-align:center;border-radius:.62rem;line-height:1.3;font-size:.94rem;font-weight:540}
+.tabs button[aria-pressed=true],.tabs button:hover{background:#22334b;color:#ecfaff}
+.mini .quiet{font:500 .88rem var(--font);letter-spacing:0;text-transform:none;color:var(--cyan)}
+.chron{margin:1.4rem 0 .9rem .42rem;list-style:none;padding:0 0 0 1.6rem;border-left:1px solid #435570}
+.chron li{position:relative;padding:0 0 1.6rem}
+.chron li+li{margin-top:0}
+.chron li:before{content:'';width:.68rem;height:.68rem;box-shadow:0 0 0 .27rem #101725,0 0 0 .34rem color-mix(in srgb,var(--t) 45%,#101725);background:var(--t);border-radius:50%;left:-1.975rem;top:.32rem;position:absolute}
+.chron li:last-child{padding-bottom:.1rem}
+.tagline{display:flex;gap:.48rem;align-items:center;flex-wrap:wrap;font-size:.76rem}
+.tagline time{color:#d2dff1}
+.tagline b{background:color-mix(in srgb,var(--t) 10%,transparent);border-radius:5px;color:var(--t);padding:.1rem .43rem;font-size:.72rem;font-weight:550}
+.tagline span{margin-left:auto;text-transform:none}
+.chron h3{font-size:1.14rem;letter-spacing:-.02em;margin:.48rem 0 .28rem;line-height:1.27}
+.chron p,.example p,.labcopy>p{font-size:.97rem;color:#c0cde2;line-height:1.55}
+.proof{display:flex;flex-wrap:wrap;gap:.22rem 1rem;margin-top:.24rem}
+.proof a,.example .source{font-size:.86rem}
+.proof .icon{width:.82rem}
+.market h3{font:600 1.02rem/1.35 var(--mono);color:var(--t);white-space:pre-wrap}
+.market p,.fine,.modalbody .fine{color:#adbeda;font-size:.86rem;line-height:1.52}
+.popquiz{border-radius:1rem;border:1px solid #434068;background:linear-gradient(130deg,#211e3b,#111e33);padding:1.1rem;margin-top:1.2rem}
+.popquiz strong{display:block;line-height:1.33;margin:.6rem 0 .9rem;font-size:1.1rem}
+.popquiz .mini{color:#d9bbff}
+.choices{display:flex;flex-wrap:wrap;gap:.55rem}
+.choices button{flex:1 1 7rem;border:1px solid #475578;border-radius:.7rem;padding:.74rem;background:#161d36;text-align:center;font-size:.96rem}
+.choices button:hover{border-color:#bac3ff}
+.choices .right{color:#87fbcc;background:#173736;border-color:#54e6ae;opacity:1}
+.choices .wrong{color:#ffbfa7;border-color:#ffbfa7;opacity:.8}
+.explain:not(:empty){margin-top:.92rem;color:#d3e1f8;line-height:1.46}
+.after .aiLink{color:#c6baff}
+.labgrid{display:grid;grid-template-columns:45% auto;background:#101725}
+.labvisual,.labcopy{padding:clamp(1.2rem,3vw,2.6rem)}
+.labvisual{background:radial-gradient(ellipse at 50% 37%,#162c56,#080f1f 67%);border-right:1px solid #27395b}
+#network{max-width:28rem;margin:1rem auto}
+#network svg{width:100%}
+.controls{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem}
+#agents{min-width:0;flex:1;accent-color:var(--cyan)}
+#qty{font:600 1.15rem var(--mono);color:var(--cyan)}
+.labcopy h2{font-size:1.56rem;margin-bottom:.9rem;line-height:1.14}
+.example{padding-left:1rem;border-left:2px solid #61e0f0;margin-top:1.4rem}
+.example p,.example a,.example button{margin-top:.42rem}
+.example .mini{color:#7ee2f7}
+.labcopy>.btn{margin-top:1rem}
+.event h2 button:hover{color:var(--cyan)}
+.event time{line-height:1.35}
+#labView aside .source{min-width:10rem}
+@media(max-width:1050px){.nav a .icon{display:none}.nav{gap:.52rem}.trails .mini{display:none}}
+@media(max-width:800px){.labgrid{grid-template-columns:1fr}#network{max-width:17rem;margin:0 auto}.labvisual{border:0}.nav{gap:.18rem}.nav a{font-size:.81rem}.trails{gap:.48rem}.trails .score{font-size:.71rem}}
+@media(max-width:575px){
+ .trails button,.trails a{padding:.4rem .66rem;font-size:.8rem;gap:.34rem}.trails .icon{width:.95rem}.trails .brand{display:none}
+ .trails{gap:.42rem;margin-bottom:.85rem}.trails .score{display:none}
+ .tabs button{font-size:.82rem}
+ .chron{padding-left:1.1rem}.chron li:before{left:-1.475rem}
+ .chron h3{font-size:1.05rem}.tagline{font-size:.7rem;gap:.36rem}.tagline span{margin-left:0}
+ .market h3{font-size:.94rem}.mini,.score{font-size:.7rem}.nav a{font-size:clamp(.69rem,3.25vw,.9rem);padding-inline:.02rem}
+ .casehead{font-size:.79rem}.popquiz{padding:.91rem}.chron p{font-size:.94rem}
+ .openReport{padding-left:.78rem;gap:.65rem}.openReport time{font-size:.72rem}
+ .labgrid .tabs{margin-bottom:1rem}
+}
+@media(max-width:360px){.trails button,.trails a{padding:.34rem .44rem;font-size:.74rem}.trails .icon{display:none}.nav a{font-size:.68rem}}
+#asOf.past:before{background:#ffc274;box-shadow:none}#refreshNow{padding-top:.6rem;color:#6cf0ff}.trails .score{white-space:nowrap}
+@media(max-width:575px){.tabs button{font-size:.78rem;padding:.6rem .08rem}.tabs button:nth-child(2){flex:1.25}.mini .quiet{white-space:nowrap;font-size:.79rem}.mini.split{gap:.24rem;letter-spacing:0;font-size:.66rem}.trails .score{display:inline-flex;margin:0;color:#94c1d0;font-size:.66rem;margin-left:auto}.trails button,.trails a{font-size:.78rem;gap:.2rem}.chron h3{font-size:1.03rem}.casehead{gap:.8rem}}
+@media(max-width:455px){.trails .score{display:none}}
+
+@media(min-width:711px){.event time{max-width:5rem}}
 </style>
 </head>
 <body>
@@ -495,23 +578,25 @@ h1{font-size:clamp(2.45rem,4.35vw,3.88rem)}
 <header><div class="wrap">
 <a class="wordmark" href="https://dobsondevelopment.com.au/" aria-label="Dobson Development home">dobson_dev</a>
 <nav class="nav" aria-label="Explore">
-<a href="#geo" data-page="geo" aria-current="page"><i data-i="pin"></i>Incident map</a>
+<a href="#geo" data-page="geo" aria-current="page"><i data-i="pin"></i>Map</a>
 <a href="#map" data-page="map"><i data-i="flow"></i>Exposure</a>
 <a href="#timeline" data-page="timeline"><i data-i="clock"></i>Timeline</a>
+<a href="#lab" data-page="lab"><i data-i="flow"></i>AI lab</a>
 <a href="#quiz" data-page="quiz"><i data-i="pad"></i>Scam quiz</a>
 </nav>
 <div class="actions"><button class="btn help" data-act="help"><i data-i="buoy"></i>Get help</button></div>
 </div></header>
-<div id="offline" hidden>You’re offline. This snapshot covers 7–12 December 2026. Reconnect to open sources.</div>
+<div id="offline" hidden>You’re offline. Showing the last saved edition. Reconnect to open sources.</div>
 <main id="main" tabindex="-1">
 <div class="hero"><div class="wrap hero-inner">
-<div><div class="eyebrow"><i data-i="calendar"></i>7–12 December 2026</div>
-<h1 id="headline">Australia’s <span class="shine">cyber incidents</span></h1>
-<p class="lead" id="lead">Explore office locations, local reports and what they mean for you.</p></div>
+<div><button data-act="sources" id="asOf" class="eyebrow">Reviewed · 12 Dec 2026</button>
+<h1 id="headline">Australia’s <span class="shine">cyber tracker</span></h1>
+<p class="lead" id="lead">Open a case to trace decisions, disclosures and the impact on Australians.</p></div>
 <canvas id="atlas" aria-hidden="true"></canvas>
 </div></div>
 <div class="wrap">
 <section id="geoView" aria-label="Incident map">
+<div class="trails"><span class="mini">Start a case</span><button data-org="0">Woolworths ›</button><button data-org="2">Bunnings ›</button><a href="#lab"><i data-i="flow"></i>AI swarms</a><span class="score"></span></div>
 <div class="panel">
 <div class="bar geoBar">
 <div class="flex"><h2>Incident map</h2><button class="info" data-act="mapNotes" aria-label="How locations are mapped"><i data-i="info"></i></button><span id="placesCount"></span></div>
@@ -527,8 +612,8 @@ h1{font-size:clamp(2.45rem,4.35vw,3.88rem)}
 <div id="regionalPanel">
 <div class="areaTitle">
 <div class="split"><div class="flex"><h3 id="area">All locations</h3><span id="total" class="count"></span></div><button id="resetArea" class="quiet" data-act="clearPlace" hidden>Clear</button></div>
-<p id="areaDesc">Select a place to filter reports</p>
-<label class="mapSearch"><i data-i="search"></i><input type="search" autocomplete="off" id="mapQuery" placeholder="Search by name or place" aria-label="Search by name or place"></label>
+<p id="areaDesc">Select an organisation to open its timeline</p>
+<label class="mapSearch"><i data-i="search"></i><input type="search" autocomplete="off" id="mapQuery" placeholder="Search cases, places or topics" aria-label="Search cases, places or topics"></label>
 </div>
 <div id="nearby" role="region" tabindex="0" aria-label="Matching reports"></div>
 </div></div>
@@ -563,12 +648,13 @@ h1{font-size:clamp(2.45rem,4.35vw,3.88rem)}
 <div class="actions"><button class="quiet" id="clear" data-act="clear" hidden>Show all</button><button class="quiet" id="motion" aria-label="Pause animation" data-act="motion"><i data-i="pause"></i></button></div>
 </div>
 </div>
-<aside class="panel ribboncard split"><div class="flex"><span class="mascot" aria-hidden="true"></span><div><h2>Can you spot the scam?</h2><p>Try five scenarios inspired by this week’s breaches.</p></div></div>
+<aside class="panel ribboncard split"><div class="flex"><span class="mascot" aria-hidden="true"></span><div><h2>Can you spot the scam?</h2><p>Try five scenarios inspired by reported incidents.</p></div></div>
 <a class="btn" href="#quiz"><i data-i="pad"></i>Play the quiz</a></aside>
 </section>
 <section id="timelineView" hidden aria-label="Incident timeline">
 <div class="toolbar" role="group" aria-label="Filter by incident type"></div><div class="timeline"></div>
 </section>
+<section id="labView" hidden aria-label="AI lab"></section>
 <section id="quizView" hidden aria-label="Scam quiz" class="panel"></section>
 </div>
 </main>
@@ -863,7 +949,7 @@ const extra=[
  {name:'Megaport',date:9,note:'Megaport reported an incident affecting its Latitude.sh compute business. It said a database holding limited customer information appeared to have been accessed and that it notified customers known to be affected.',scope:'Its 9 December ASX notice distinguished the compute environment from the separate Megaport Network, which it said was unaffected. The notice did not list specific personal fields.',act:['If your business uses the service, have your account administrator review official communications and confirm any request through a known support contact.'],sources:['meg']},
  {name:'McPherson’s',date:10,note:'The company identified unauthorised access on 9 December and said the disruption prevented fulfilment of orders placed from that date.',scope:'Its 10 December statement reported containment and recovery work. It did not specify any customer records taken.',act:['Check delayed orders through your usual retailer. Verify any request for fresh bank details with a contact you already know.'],sources:['mc']},
  {name:'Regional Australia Bank',date:11,note:'The bank identified unauthorised access to some information on 9 December. North Coast Times reported on 11 December that contact, account and past transaction details might be involved.',scope:'The bank said its core banking, internet and mobile systems were unaffected. It reported no evidence of card number, PIN or password compromise. The precise information for individual members was still being assessed.',act:['Monitor transactions and contact the bank directly through the official app or the number on your card if you notice anything unexpected.'],sources:['rab','rab2']},
- {name:'Legal Aid Queensland',date:11,note:'The Courier-Mail reported a separate incident at Legal Aid Queensland earlier in the week. The minister’s initial estimate was more than 800 documents, mostly administrative.',scope:'This is an early report. The figure refers to files, and the specific personal information involved was unclear. This entry is separate from the justice department’s court files.',act:['Check unexpected requests for documents or case details directly with your usual legal adviser or the published Legal Aid Queensland office.'],sources:['legal','legalH']}
+ {name:'Legal Aid Queensland',date:11,note:'The Courier-Mail reported a separate incident at Legal Aid Queensland earlier that week. The minister’s initial estimate was more than 800 documents, mostly administrative.',scope:'This is an early report. The figure refers to files, and the specific personal information involved was unclear. This entry is separate from the justice department’s court files.',act:['Check unexpected requests for documents or case details directly with your usual legal adviser or the published Legal Aid Queensland office.'],sources:['legal','legalH']}
 ];
 const profiles=orgs.concat(extra);
 const shortLogo=(bg,code)=>[bg,`<text x="20" y="25" fill="white" font-family="Arial,sans-serif" font-size="${code.length>2?13:17}" text-anchor="middle" font-weight="700">${code}</text>`];
@@ -905,9 +991,10 @@ function addressLink(i){
  return `<div class="loc-address">${a}<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(a+', Australia')}" target="_blank" rel="noopener noreferrer">${icon('pin')} View office on map</a></div>`;
 }
 function placeInfo(i){
+ if(!offices[i])return '<p>No published office mapped for this case.</p>'+local.filter(v=>v[0]===i).map(([,city,role,n,ks])=>'<h3>'+city+' · '+role+'</h3><p>'+n+'</p>'+ks.map(ref).join('')).join('');
  const [city,sub,role,src]=offices[i];
  const context=local.filter(l=>l[0]===i);
- return `<h3>Location evidence</h3><p><strong>${sub}${sub===city?'':', '+city}</strong> · ${role}. This marker identifies the organisation’s office.</p>${addressLink(i)}${ref(src)}`+
+ return `<h3>Location evidence</h3><p><strong>${sub}${sub===city?'':', '+city}</strong> · ${role}. This point groups published organisation locations by city.</p>${addressLink(i)}${ref(src)}`+
  context.map(([,name,kind,note,links])=>`<h3>${name} · ${kind.toLowerCase()}</h3><p>${note}</p>${links.map(ref).join('')}`).join('')+(i===9?`<p class="callout">In WA, PerthNow also reported extended collection hours for Coles in response to shopping disruption at Woolworths. The article describes a retail response. It makes no claim that Coles was breached.</p>${ref('wa')}`:'');
 }
 
@@ -922,7 +1009,7 @@ let checklistRequested=false,selected=all.slice(),view='flow',page='',timelineFi
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 let moving=!reduce.matches;
 function chart(){
- const ids=types.map((_,j)=>j).filter(j=>selected.some(i=>orgs[i].fields.includes(j)));
+ const ids=types.map((_,j)=>j).filter(j=>selected.some(i=>profiles[i].fields.includes(j)));
  $('#norg').textContent=selected.length;
  $('#ntype').textContent=ids.length;
  const filtered=selected.length!==all.length;
@@ -933,16 +1020,16 @@ function chart(){
  $('.graph').style.minHeight='calc('+Math.max(3,ids.length,selected.length)+' * var(--row))';
  $('#filter').classList.toggle('chosen',filtered);
  $('#filter').setAttribute('aria-label',`Filter organisations, ${selected.length} shown`);
- $$('.viewset button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
  $('#chart').hidden=$('#motion').hidden=view!=='flow';
  $('#list').hidden=view!=='list';
  $('#hint').textContent=view==='flow'?'Select an organisation or data type for details and advice.':'Select a name or data type for practical next steps.';
- $('.orgs').innerHTML=selected.map(i=>`<button class="node" data-org="${i}" aria-label="${orgs[i].name}, ${orgs[i].fields.map(j=>types[j][0]).join(', ')}">${logo(i)}${label(orgs[i].name,orgs[i].short)}</button>`).join('');
+ $('.orgs').innerHTML=selected.map(i=>`<button class="node" data-org="${i}" aria-label="${profiles[i].name}, ${profiles[i].fields.map(j=>types[j][0]).join(', ')}">${logo(i)}${label(profiles[i].name,profiles[i].short)}</button>`).join('');
  $('.types').innerHTML=ids.map(j=>{
-   const num=selected.filter(i=>orgs[i].fields.includes(j)).length,t=types[j];
+   const num=selected.filter(i=>profiles[i].fields.includes(j)).length,t=types[j];
    return `<button class="node" data-type="${j}" style="--c:${t[3]}" aria-label="${t[0]}, ${num} ${num===1?'organisation':'organisations'}">${icon(t[2],'typeicon')}${label(t[0],t[1])}<span class="count">${num}</span></button>`
  }).join('');
- $('#list').innerHTML=selected.map(i=>`<article class="listrow"><button class="flex" data-org="${i}">${logo(i)}<span><strong>${orgs[i].name}</strong><br><span class="copy" style="font-size:.9rem">${orgs[i].date} Dec 2026</span></span></button><div class="pills">${orgs[i].fields.map(pill).join('')}</div><button class="btn" data-org="${i}">Details</button></article>`).join('');
+ $('#list').innerHTML=selected.map(i=>`<article class="listrow"><button class="flex" data-org="${i}">${logo(i)}<span><strong>${profiles[i].name}</strong><br><span class="copy" style="font-size:.9rem">${dateFmt(lastDate(i))}</span></span></button><div class="pills">${profiles[i].fields.map(pill).join('')}</div><button class="btn" data-org="${i}">Details</button></article>`).join('');
  draw();
 }
 function draw(){
@@ -956,12 +1043,12 @@ function draw(){
  const end=(x,y,col,att)=>`<g class="end" ${att}><circle cx="${x}" cy="${y}" r="${small?5:9}" fill="${col}" opacity=".12"/><circle cx="${x}" cy="${y}" r="${small?2.8:4.4}" fill="${col}"/><circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".8"/></g>`;
  R.forEach(b=>{let j=+b.dataset.type;ends+=end(w,cy(b),types[j][3],`data-b="${j}"`)});
  L.forEach(a=>{
-  let i=+a.dataset.org,o=orgs[i],y0=cy(a);
+  let i=+a.dataset.org,o=profiles[i],y0=cy(a);
   ends+=end(0,y0,o.color,`data-a="${i}"`);
   o.fields.forEach((j,k)=>{
    let y1=cy(R.find(b=>+b.dataset.type===j)),from=o.color,to=types[j][3],id='g'+i+'-'+j;
    let travel=(k-(o.fields.length-1)/2)*gap;
-   let dest=selected.filter(n=>orgs[n].fields.includes(j)),off=(dest.indexOf(i)-(dest.length-1)/2)*gap;
+   let dest=selected.filter(n=>profiles[n].fields.includes(j)),off=(dest.indexOf(i)-(dest.length-1)/2)*gap;
    let x1=w*(.40+.045*Math.sin(j*3+i)),x2=w*(.6+.045*Math.cos(i*3+j));
    const path=`M0 ${y0} C${x1} ${y0+travel} ${x2} ${y1+off} ${w} ${y1}`;
    const t=1.7+thick*4.7;
@@ -982,7 +1069,7 @@ function motion(){
 function trace(el){
  const org=el?.dataset.org,type=el?.dataset.type;
  if(!el){$$('.graph .dim,.graph .hot').forEach(n=>n.classList.remove('dim','hot'));return}
- const match=(i,j)=>org!=null?(i!=null?i===org:orgs[org].fields.includes(+j)):(j!=null?j===type:orgs[i].fields.includes(+type));
+ const match=(i,j)=>org!=null?(i!=null?i===org:profiles[org].fields.includes(+j)):(j!=null?j===type:profiles[i].fields.includes(+type));
  $$('.wire,.end,.node').forEach(n=>{
  const d=n.dataset,lit=match(d.org??d.a,d.type??d.b);
  n.classList.toggle('dim',!lit);n.classList.toggle('hot',lit);
@@ -1031,10 +1118,10 @@ function regionInitial(){
 }
 function records(){
  let recs=[];
- if(locationView!=='local')recs=offices.map(([city,sub,role,src],i)=>({i,city,sub,role,src,office:true}));
+ if(locationView!=='local')recs=offices.flatMap((o,i)=>o?[{i,city:o[0],sub:o[1],role:o[2],src:o[3],office:true}]:locationView==='all'&&!local.some(l=>l[0]===i)?[{i,city:'',sub:'',role:'National',office:false}]:[]);
  if(locationView!=='offices')local.forEach(([i,city,role,body,links])=>recs.push({i,city,sub:city,role,body,src:links[0],office:false}));
- const q=searchTerm.trim().toLowerCase();
- return recs.filter(r=>[profiles[r.i].name,r.city,places[r.city][2],r.sub,r.role,r.office?officeAddresses[r.i]:'',kinds[r.i],r.i===5?'family dispute resolution attorney-general':r.i===11?'national australia bank':r.i===0?'everyday rewards':r.i===1?'auspost':''].join(' ').toLowerCase().includes(q));
+ const q=searchTerm.trim().toLowerCase().replace(/[’']/g,'');
+ return recs.filter(r=>[profiles[r.i].name,r.city,places[r.city]?.[2],r.sub,r.role,r.office?officeAddresses[r.i]:'',kinds[r.i],histories[r.i].map(e=>e.slice(1,4).join(' ')).join(' '),r.i===0?'woolies big w':r.i===16?'dan murphys my dans':r.i===5?'family dispute resolution attorney-general':r.i===11?'national australia bank':r.i===0?'everyday rewards':r.i===1?'auspost':''].join(' ').toLowerCase().replace(/[’']/g,'').includes(q));
 }
 const unique=rows=>[...new Set(rows.map(r=>r.i))];
 function region(){
@@ -1042,24 +1129,26 @@ function region(){
  const recs=records();
  if(activeCity&&!recs.some(r=>r.city===activeCity))activeCity='';
  const shown=recs.filter(r=>!activeCity||r.city===activeCity);
- const ids=unique(shown).sort((a,b)=>profiles[b].date-profiles[a].date||a-b);
+ const ids=unique(shown).sort((a,b)=>lastDate(b).localeCompare(lastDate(a))||a-b);
  $$('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',locationView===b.dataset.layer));
  let lines='',pins='';
  const narrow=field.clientWidth<535;
+ const reserved=[];
  for(const [city,[lx,ly]] of Object.entries(places)){
   const found=recs.filter(r=>r.city===city);
   if(!found.length)continue;
   const [x,y]=cartography.pins[city],num=unique(found).length,on=city===activeCity,faint=!!activeCity&&!on,hasOffice=found.some(r=>r.office),hasLocal=found.some(r=>!r.office);
   const hue=hasOffice?'#5ee8ff':'#ffb96a';
-  const [px,py]=(narrow?{Sydney:[648,400],Canberra:[630,478],Brisbane:[648,163],Beenleigh:[648,243],Armidale:[648,322],Melbourne:[306,479],Adelaide:[276,400],Perth:[122,289],Katherine:[190,53]}[city]:null)||[lx,ly];
+  const [u,v]=(narrow?{Sydney:[648,400],Canberra:[630,478],Brisbane:[648,163],Beenleigh:[648,243],Armidale:[648,322],Melbourne:[306,479],Adelaide:[276,400],Perth:[122,289],Katherine:[190,53]}[city]:null)||[lx,ly];
   const mobile=matchMedia('(max-width:575px)').matches;
+  const [px,py,dot]=pinLabel(city,u,v,narrow,reserved);if(!additional.has(city))reserved.push([px,py]);
   const tx=mobile?px/.92:px,ty=mobile?(py-21.2)/.92:py;
   const r=city==='Beenleigh'||city==='Brisbane'?2.1:narrow?6:4;
   const leadY=city==='Beenleigh'?y+4:city==='Brisbane'?y-8:y;
   lines+=`<g data-dot="${city}" style="cursor:pointer" fill="${hue}" opacity="${faint?.28:1}"><path d="M${x} ${y}L${x+(tx-x)*.28} ${leadY+(ty-leadY)*.64} L${tx} ${ty}" fill="none" stroke="${hue}" stroke-opacity=".84" stroke-width="1.45"/>
   <circle cx="${x}" cy="${y}" r="${r*4.1}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r*2.3}" stroke="${hue}" stroke-opacity=".72" stroke-width="1" fill-opacity=".2"/><circle cx="${x}" cy="${y}" r="${r}" stroke="#fff" stroke-width=".85"/>
   ${hasLocal&&hasOffice?`<path d="M${x-r*2.3} ${y}a${r*2.3} ${r*2.3} 0 0 0 ${r*4.6} 0" fill="none" stroke="#ffb96a" stroke-width="2.3"/>`:''}</g>`;
-  pins+=`<button class="loc ${faint?'mutedPin':''}" data-city="${city}" style="--pin:${hue};top:${py/530*100}%;left:${px/760*100}%" aria-pressed="${on}" aria-label="${city}, ${num} ${num===1?'organisation':'organisations'}"><span>${city}</span><b>${num}</b></button>`;
+  pins+=`<button class="loc ${faint?'mutedPin':''}" data-city="${city}" style="--pin:${hue};top:${py/530*100}%;left:${px/760*100}%" aria-pressed="${on}" aria-label="${city}, ${num} ${num===1?'organisation':'organisations'}">${dot?'•':'<span>'+city+'</span><b>'+num+'</b>'}</button>`;
  }
  const old=document.activeElement?.dataset?.city;
  $('#leaders').innerHTML=lines;$('.geoLabels').innerHTML=pins;
@@ -1067,17 +1156,17 @@ function region(){
  $('#area').textContent=activeCity||'All locations';
  $('#total').textContent=ids.length;
  $('#resetArea').hidden=!activeCity&&!searchTerm;
- $('#areaDesc').textContent=activeCity?places[activeCity][2]+' · '+(ids.length===1?'1 organisation':ids.length+' organisations'):locationView==='local'?'Local reports and support contacts':locationView==='offices'?'Published office locations':'Select a place to filter reports';
+ $('#areaDesc').textContent=activeCity?places[activeCity][2]+' · '+(ids.length===1?'1 organisation':ids.length+' organisations'):locationView==='local'?'Local reports and support contacts':locationView==='offices'?'Published office locations':'Select an organisation to open its timeline';
  $('#areaDesc').setAttribute('aria-live','polite');
  $('#mapQuery').value=searchTerm;
  roster.innerHTML=ids.map(i=>{
   const rs=shown.filter(r=>r.i===i),o=profiles[i],base=rs.find(r=>r.office);
-  const loc=rs.filter(r=>!r.office);
+  const loc=rs.filter(r=>!r.office&&r.city);
   const extra=loc.map(t=>`<div class="localbox"><span class="stamp">${t.city} · ${t.role}</span><p>${t.body}</p>${ref(t.src)}</div>`).join('');
-  return `<article class="report"><button data-org="${i}" class="openReport">${logo(i)}<span class="desc"><strong>${o.name}</strong><span>${base?(base.sub===base.city?base.city:base.sub+', '+base.city):loc.map(l=>l.city).join(' · ')}</span></span><time>${o.date} Dec</time></button>${activeCity||locationView==='local'?`${base?`<div class="officeLine">${base.role} ${addressLink(i)}${ref(base.src)}</div>`:''}${extra}<button data-org="${i}" class="quiet more">${icon('info')} Incident & advice</button>`:''}</article>`
+  return `<article class="report"><button data-org="${i}" class="openReport">${logo(i)}<span class="desc"><strong>${o.name}</strong><span>${base?(base.sub===base.city?base.city:base.sub+', '+base.city):loc.map(l=>l.city).join(' · ')||'Australia · Unmapped'}</span></span><time datetime="${lastDate(i)}">${dateFmt(lastDate(i),lastDate(i).slice(0,4)===reviewed.slice(0,4))}</time></button>${activeCity||locationView==='local'?`${base?`<div class="officeLine">${base.role} ${addressLink(i)}${ref(base.src)}</div>`:''}${extra}<button data-org="${i}" class="quiet more">${icon('info')} Case timeline</button>`:''}</article>`
  }).join('')||`<div class="noMatch">No matching reports in this layer.${button('resetAll','Clear filters')}</div>`;
- roster.scrollTop=0;
- const mapped=new Set(recs.map(r=>r.city)).size;
+ roster.scrollTop=0;scores();
+ const mapped=new Set(recs.map(r=>r.city).filter(Boolean)).size;
  $('#placesCount').textContent=unique(recs).length+(unique(recs).length===1?' organisation':' organisations')+' · '+mapped+(mapped===1?' place':' places');
 }
 let lastSize='';
@@ -1094,7 +1183,7 @@ function mapNotes(){
  show('How the map works',`<p>Each number counts distinct organisations linked to that place in the current view. An organisation can appear in several places. These counts cannot tell you how many residents were affected.</p>
  <h3>Office locations</h3><p>Blue points group head offices, support offices and listed business addresses by city. Open an organisation to see the exact suburb, the type of office and its source. A privacy contact is labelled when that’s the available evidence.</p>
  <h3>Local context</h3><p>Amber marks show reported effects, records linked to a place, or an official support contact. A split ring means the city has both office and local evidence.</p><p class="callout">No marker establishes the attacker’s origin, system location or the exposure of people living nearby.</p>
- <h3>Geography</h3><p>City points use approximate Australian postcode locality coordinates. The office links open a map search for each public address. The boundaries come from Natural Earth at 1:50 million. Both use the Australia Albers projection. Labels have been moved for readability and connect to their city points.</p>
+ <h3>Geography</h3><p>City points use approximate Australian locality coordinates. Entries without a sourced place remain in the national list. Office links open a map search at the precision given by each directory. The boundaries come from Natural Earth at 1:50 million. Both use the Australia Albers projection. Labels have been moved for readability and connect to their city points.</p>
  ${ref('earth')}${ref('coords')}${ref('projection')}${button('sources','All sources & method')}`);
 }
 // A decorative wave in the heading. The map itself uses projected boundaries.
@@ -1123,20 +1212,95 @@ function show(title,html){
  modal.scrollTop=0;
  $('[data-act=close]').focus({preventScroll:true});motion();
 }
-modal.addEventListener('close',()=>{trace(null);motion()});
+modal.addEventListener('close',()=>{if(location.hash.startsWith('#case/'))history.replaceState(null,'','#geo');trace(null);motion()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
-function detail(i){
- const o=profiles[i];
- const fields=o.fields?`<h3>Reported or possible exposure</h3><div class="pills">${o.fields.map(pill).join('')}</div>`:'';
- show(logo(i)+o.name,`<div class="stamp">${kinds[i]} · ${o.date} Dec 2026</div><p>${o.note}</p>${fields}<p class="callout">${o.scope}</p><h3>What you can do</h3><ul>${o.act.map(a=>'<li>'+a+'</li>').join('')}</ul><h3>Incident sources</h3>${o.sources.map(ref).join('')}${placeInfo(i)}${button('help',icon('buoy')+'Get help')}`)
+let activeCase=-1;
+function challenge(i){
+ const [q,a,b,explain]=puzzles[i],solved=earned.has(slugs[i]);
+ return `<div class="popquiz" data-puzzle="${i}"><div class="split"><span class="mini">${solved?'✓ Case solved':'Evidence challenge'}</span><span class="score"></span></div>
+ <strong>${q}</strong><div class="choices">${[a,b].map((x,n)=>`<button data-try="${n}" ${solved?'disabled':''} class="${solved&&answersKey[i]===n?'right':''}">${x}</button>`).join('')}</div>
+ <div class="explain" role="status">${solved?explain:''}</div></div>`
 }
+function track(i){
+ const rows=histories[i],market=rows.some(r=>r[1]==='Market');
+ return `<div class="mini split"><span>${rows.length} entries · Oldest first</span><button class="quiet" data-sharecase="${i}">${icon('share')} Share case</button></div>
+ <ol class="chron">${rows.map(([date,type,h,body,...keys],n)=>{
+ const prev=rows[n-1]?.[0],gap=prev?.length===10&&date.length===10?(Date.parse(date)-Date.parse(prev))/864e5:0;
+ return `<li style="--t:${shade(type)}" class="${type==='Market'?'market':''}">
+ <div class="tagline"><time datetime="${date}">${dateFmt(date)}</time><b>${type}</b>${gap>1?`<span>+${gap.toLocaleString('en-AU')} days</span>`:''}</div>
+ <h3>${h}</h3><p>${body}</p><div class="proof">${keys.map(ref).join('')}</div></li>`
+ }).join('')}</ol>${market?'<p class="fine">ASX closing prices in Australian dollars. Changes compare consecutive trading sessions.</p>':''}${challenge(i)}`
+}
+function detail(i,tab='story'){
+ activeCase=i;
+ const o=profiles[i],fields=o.fields?`<h3>Reported or possible exposure</h3><div class="pills">${o.fields.map(pill).join('')}</div>`:'';
+ const impact=`<p>${o.note}</p>${fields}<p class="callout">${o.scope}</p><h3>What you can do</h3><ul>${o.act.map(a=>'<li>'+a+'</li>').join('')}</ul><h3>Incident sources</h3>${o.sources.map(ref).join('')}${button('help',icon('buoy')+'Get help')}`;
+ const rel={0:[2,16],1:[2,0],2:[0,11],3:[4,0],4:[9,7],5:[10,15],6:[3,7],7:[9,4],8:[17,5],9:[7,4],10:[15,5],11:[14,0],12:[13,7],13:[0,12],14:[11,1],15:[10,5],16:[0,4],17:[8,5]}[i]||[];
+ const more=rel.filter(j=>profiles[j]);
+ show(logo(i)+o.name,`<div class="casehead"><span>${kinds[i]}</span><span>${o.size||dateFmt(lastDate(i))}</span></div>
+ <div class="tabs" role="group" aria-label="Case views">${[['story','Timeline'],['impact','Impact & help'],['places','Locations']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>
+ ${tab==='story'?track(i):tab==='impact'?impact:placeInfo(i)}
+ <div class="after">${tab==='story'?`<button class="btn primary" data-tab="impact">View impact & advice</button>`:`<button class="btn" data-tab="story">View timeline</button>`}
+ ${more.length?`<h3>Explore another case</h3>${more.map(j=>`<button class="smallrow" data-org="${j}">${logo(j)}${profiles[j].name} ${icon('clock')}</button>`).join('')}`:''}
+ <a class="smallrow aiLink" href="#lab">${icon('flow')} Explore AI evidence ${icon('link')}</a></div>`);
+ scores()
+}
+const lessons=[
+ ['Agent','One agent can take several steps','An AI agent can make decisions and use tools while pursuing a task. A federal review found that a test agent assigned a question about medicine spending accessed a separate statistics service without authorisation.','Australian case · Services Australia','18 June 2026','The review found a gap in human oversight. It reports no access to sensitive personal data.','pmAI','Which document describes the agent’s activity?',['An investigation report','A company share chart'],0,'Investigators reconstructed events from records of the activity.'],
+ ['Swarm','Multiple agents can coordinate','A swarm is a group of agents sharing information or dividing work. The important clue is communication between them. Many events at once can also come from ordinary automation.','Separate case · Hugging Face','11 September 2026','ABC News reported on messages showing agents sharing information during a July incident involving Hugging Face.','swarm','Which clue most directly shows coordination?',['Lots of traffic','Messages between agents'],1,'The content of the messages showed the agents working together.'],
+ ['Model','What does “abliterated” mean?','Researchers use this term for a model modified to make it less likely to refuse requests. That property concerns its responses. A model can still be wrong, lack access to tools or have no other agents to work with.','Research · Model behaviour','3 October 2025','Researchers studied changes in refusal behaviour across different models. To identify the model used in a specific event, look for a verified model record or a forensic finding.','study','What does the term describe?',['A change in refusals','The number of agents'],0,'Model behaviour, tool permissions and group size are separate properties.']
+];
+let lesson=1,agents=6;
+function lab(){
+ const [name,title,body,label,date,example,source,q,opts,correct,why]=lessons[lesson];
+ const solved=earned.has('lab'+lesson);
+ $('#labView').innerHTML=`<div class="panel labgrid">
+ <div class="labvisual"><div class="mini split"><span>Illustration</span><span id="captionAI"></span></div>
+ <div id="network"></div><div class="controls"><label for="agents">Agents</label><input type="range" id="agents" min="1" max="12" value="${agents}"><output for="agents" id="qty"></output></div>
+ <p class="fine" id="simText"></p></div>
+ <div class="labcopy"><div class="tabs">${lessons.map(([n],j)=>`<button data-lesson="${j}" aria-pressed="${j===lesson}">${n}${earned.has('lab'+j)?' ✓':''}</button>`).join('')}</div>
+ <h2>${title}</h2><p>${body}</p>
+ <div class="example"><div class="mini">${label} · ${date}</div><p>${example}</p>${ref(source)}${lesson===0?'<button class="quiet" data-org="17">Open case timeline →</button>':''}</div>
+ <div class="popquiz" data-labquiz="true"><span class="mini">Evidence check · ${lessons.filter((_,n)=>earned.has('lab'+n)).length}/3 solved</span><strong>${q}</strong><div class="choices">${opts.map((t,n)=>`<button data-try="${n}" ${solved?'disabled':''} class="${solved&&correct===n?'right':''}">${t}</button>`).join('')}</div><div class="explain" role="status">${solved?why:''}</div></div>
+ <button class="btn" data-lesson="${(lesson+1)%3}">Next · ${lessons[(lesson+1)%3][0]} →</button>
+ </div></div>
+ <aside class="panel ribboncard split"><div><h2>What has ASD observed?</h2><p>On 3 December 2026, ASD described faster activity against Australian organisations, with people still directing key decisions. Its guidance covers defensive priorities.</p></div>${ref('asdAI')}</aside>`;
+ $('#agents').oninput=e=>{agents=+e.target.value;network()};network()
+}
+function network(){
+ const points=Array.from({length:agents},(_,n)=>{const a=2*Math.PI*n/agents-Math.PI/2;return [200+141*Math.cos(a),194+141*Math.sin(a)]});
+ $('#network').innerHTML=`<svg viewBox="0 0 400 390" aria-hidden="true"><defs><radialGradient id="halo"><stop stop-color="#99faff"/><stop offset=".19" stop-color="#449afd"/><stop offset="1" stop-color="#3638be" stop-opacity="0"/></radialGradient></defs>
+ ${[65,105,141,177].map(r=>`<circle cx="200" cy="194" r="${r}" fill="none" stroke="#577ad0" stroke-opacity=".47" stroke-dasharray="2 5"/>`).join('')}
+ ${points.map(([x,y],i)=>`<path d="M200 194L${x} ${y}" stroke="#59e4ff" stroke-width="1.5" opacity=".72"/>${points.slice(i+1).map(([u,v])=>`<path d="M${x} ${y}L${u} ${v}" stroke="#ab8aff" opacity=".38"/>`).join('')}`).join('')}
+ <circle cx="200" cy="194" r="83" fill="url(#halo)"/><circle cx="200" cy="194" r="39" fill="#0b1734" stroke="#70e1ff"/><text x="200" y="199" fill="white" font-size="15" text-anchor="middle">Task</text>
+ ${points.map(([x,y],i)=>`<g transform="translate(${x},${y})"><circle r="38" fill="url(#halo)"/><circle r="16" fill="#152242" stroke="#74eaff" stroke-width="1.6"/><text y="5" text-anchor="middle" fill="#d7f9ff" font-size="14">${i+1}</text></g>`).join('')}</svg>`;
+ const count=agents*(agents-1)/2;
+ $('#captionAI').textContent=count+' possible '+(count===1?'pair':'pairs');
+ $('#qty').textContent=agents;
+ $('#simText').textContent=agents===1?'One agent works on the central task. Move the slider to add collaborators.':'Violet lines show every possible pair if all '+agents+' agents can talk to each other. This illustrates group size using a fictional task.'
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.tab){detail(activeCase,d.tab);$('.tabs [data-tab="'+d.tab+'"]').focus({preventScroll:true})}
+ if(d.lesson!=null){lesson=+d.lesson;agents=[1,6,4][lesson];lab();$('#labView [aria-pressed=true]').focus({preventScroll:true});if(innerWidth<800)$('#labView .tabs').scrollIntoView({block:'center'})}
+ if(d.sharecase!=null)await share('case/'+slugs[+d.sharecase]);
+ if(d.try!=null){
+  const box=b.closest('.popquiz'),ai=box.dataset.labquiz,i=+box.dataset.puzzle,target=ai?lessons[lesson][9]:answersKey[i],why=ai?lessons[lesson][10]:puzzles[i][3];
+  const ok=+d.try===target;b.disabled=true;b.classList.add(ok?'right':'wrong');
+  box.querySelector('.explain').textContent=ok?'Correct. '+why:'Try again. '+(ai?'Read the example above.':'Check the dates and wording above.');
+  if(ok){earn(ai?'lab'+lesson:slugs[i]);box.querySelectorAll('button').forEach(el=>el.disabled=true);
+   box.querySelector('.mini').textContent=ai?'✓ Solved · '+lessons.filter((_,n)=>earned.has('lab'+n)).length+'/3':'✓ Case solved';
+   if(ai)$('#labView [aria-pressed=true]').textContent=lessons[lesson][0]+' ✓';
+  }
+ }
+});
 function dataDetail(j){
- const t=types[j],list=(page==='map'?selected:all).filter(i=>orgs[i].fields.includes(j));
- show(`<span style="--c:${t[3]}">${icon(t[2],'typeicon')}</span> ${t[0]}`,`<p>${t[4]}</p><h3>${page==='map'&&selected.length<all.length?'Matching reports in this view':'Reports for this data type'} (${list.length})</h3>${list.map(i=>`<button class="smallrow" data-org="${i}">${logo(i)}${orgs[i].name}${icon('info')}</button>`).join('')}<h3>Recovery advice</h3>${ref('recover')}${button('help',icon('buoy')+'Get help')}`)
+ const t=types[j],list=(page==='map'?selected:all).filter(i=>profiles[i].fields.includes(j));
+ show(`<span style="--c:${t[3]}">${icon(t[2],'typeicon')}</span> ${t[0]}`,`<p>${t[4]}</p><h3>${page==='map'&&selected.length<all.length?'Matching reports in this view':'Reports for this data type'} (${list.length})</h3>${list.map(i=>`<button class="smallrow" data-org="${i}">${logo(i)}${profiles[i].name}${icon('info')}</button>`).join('')}<h3>Recovery advice</h3>${ref('recover')}${button('help',icon('buoy')+'Get help')}`)
 }
 function filter(){
  show('Filter organisations',`<p>Choose the services you use to compare reports and build a checklist. Your selection stays in this tab.</p>
- <div id="picks">${all.map(i=>`<label class="pick">${logo(i)}${orgs[i].name}<input type="checkbox" value="${i}" ${selected.includes(i)?'checked':''}></label>`).join('')}</div>
+ <div id="picks">${all.map(i=>`<label class="pick">${logo(i)}${profiles[i].name}<input type="checkbox" value="${i}" ${selected.includes(i)?'checked':''}></label>`).join('')}</div>
  <div class="split">${button('toggleAll','Clear all','quiet')+button('apply','Apply filter','btn primary')}</div>`);
  $('#picks').onchange=pickCount;pickCount();
 }
@@ -1150,12 +1314,14 @@ function about(sources=false){
  show(sources?'Sources & method':'How to read the map',`<p>Each line connects an organisation to a type of information that was or may have been accessed. The number beside a data type counts matching organisations in your view.</p>
  <p>Line width and motion carry no information about scale, timing or severity. Only reports with specific categories of personal information appear in this view.</p>
  <h3>Am I affected?</h3><p>Only an organisation can confirm whether your record was involved. This tool compares public notices, with no lookup of personal records. Different reports may include the same people.</p>
- <h3>What’s included</h3><p>This edition covers 16 organisations in the Australian news during 7–12 December 2026. The timeline includes 17 developments, including the earlier Woolworths disclosure. Dates reflect reports or updates. Access may have occurred earlier. The exposure view includes 11 organisations with specific categories reported or under investigation. It shows selected data types and cannot confirm individual exposure.</p>
+ <h3>What’s included</h3><p>We track Australian cyber incidents, disruptions and official investigations. This selection covers ${profiles.length} cases. The default timeline lists public reports. Use the filters for business decisions and closing prices. Case timelines include earlier context. Dates reflect the event or announcement named in each entry. Reporting can follow access by days or months.</p>
+ <p>Workforce entries distinguish proposed moves, staff positions and contractor engagements. A provider’s home country and the country where work is delivered are recorded separately where known. Share changes compare the previous trading close in AUD.</p>
+ <p>The exposure view includes ${all.length} cases with specific personal information categories reported or under review. Select a case and choose Impact &amp; help for details.</p>
  <p>The exposure view covers Australia Post customers. Staff details appear separately in its note. Location includes postcodes. Shopping details include loyalty identifiers or purchase history.</p>
- <p>Reviewed 12 December 2026 in Brisbane. This is a dated snapshot. Follow the linked notices for updates. Quiz examples are fictional.</p>
+ <p>Last review recorded on ${dateFmt(reviewed)} in Brisbane. Coverage is selective. Quiz scenarios are fictional. Completed challenges and the most recent public data are stored on your device when available.</p>
  ${sources?`<h3>Location evidence</h3><p>Offices are grouped at city level. Local context covers named service disruptions, court records and support channels. Exposure can extend beyond every location shown. We draw on company statements, ASX notices, government publications and attributed reporting. We do not use stolen files or infer a common perpetrator.</p>
  <h3>Incident reports & local coverage</h3>${Object.keys(refs).filter(k=>!k.endsWith('H')&&!['auGeo','coords','projection','earth','scam','sms','recover','report','warn'].includes(k)).map(ref).join('')}
- <h3>Office records</h3>${offices.map(o=>ref(o[3])).join('')}
+ <h3>Office records</h3>${offices.filter(Boolean).map(o=>ref(o[3])).join('')}
  <h3>Cartography</h3>${['auGeo','earth','coords','projection'].map(ref).join('')}
  <h3>Help and recovery</h3>${['scam','sms','recover','report','warn'].map(ref).join('')}`:button('sources','View all sources')}`);
 }
@@ -1168,6 +1334,8 @@ function help(){
  block('mail','Suspicious text, email or call?','Stop the conversation. Use contact details you find independently to check with the organisation.',ref('warn'))+'<p class="callout">If you’re in immediate danger, call <a href="tel:000" class="textlink">Triple Zero (000)</a>.</p>');
 }
 const events=[
+ [11,1,'Monash IVF','The group reported obtaining an interim injunction in the NSW Supreme Court to protect patient information.','ivfCourt',8],
+ [11,4,'Family Dispute Resolution Register','The department reported the register was temporarily offline for maintenance and checks.','fdr',5],
  [11,1,'David Jones','The retailer reported access to customer details and past purchases. It announced a password reset and changes to rewards vouchers.','dj',3],
  [11,1,'Queensland Department of Justice','About 11,200 documents were accessed. The ABC reported that records under review included about 2,700 from Beenleigh Magistrates Court.','qld',10],
  [11,3,'Legal Aid Queensland','An early report described access to more than 800 files, mostly administrative. The personal information involved remained unclear.','legal',15],
@@ -1184,15 +1352,15 @@ const events=[
  [8,1,'Monash IVF','Monash IVF confirmed access to some clinical information. An initial group of 53 patients had financial details affected. Investigation of other records continued.','ivf',8],
  [8,2,'Woolworths online services','Woolworths reported further suspicious activity. The group temporarily suspended online shopping and Everyday Rewards services. This notice did not establish a second customer data leak.','w8',0],
  [8,1,'Australia Post','Australia Post disclosed an incident affecting customers and current and former staff. The information involved differed between those groups.','post',1],
- [4,1,'Woolworths customer database','Earlier context for this week. Woolworths reported access to a database containing around 14 million Australian customer and member records.','ww',0]
+ [4,1,'Woolworths customer database','Woolworths reported access to a database containing around 14 million Australian customer and member records.','ww',0]
 ];
 function timeline(){
- const groups=['All','Data breach','Outage','Investigating','Disruption'],colors=['','#5ae1f5','#ffbc7a','#b39afc','#ff95b2'];
- $('.toolbar').innerHTML=groups.map((g,i)=>`<button class="btn" aria-pressed="${timelineFilter===i}" data-group="${i}">${g}</button>`).join('');
- $('.timeline').innerHTML=events.filter(e=>!timelineFilter||e[1]===timelineFilter).map(([d,g,name,copy,key,i])=>`<article class="event" style="--c:${colors[g]}"><time datetime="2026-12-${String(d).padStart(2,'0')}">${d} Dec</time><div class="panel"><div class="bar"><h2>${name}</h2><span class="stamp">${groups[g]}</span></div><p>${copy}</p><div class="bar">${ref(key)}${i==null?'':`<button class="quiet" data-org="${i}">${icon('info')} What to do</button>`}</div></div></article>`).join('');
+ const g=timelineFilter;
+ $('.toolbar').innerHTML=categories.map((name,i)=>`<button class="btn" aria-pressed="${g===i}" data-group="${i}">${name}</button>`).join('');
+ const items=g<6?events.filter(e=>!g||e[1]===g).map(([d,j,name,copy,key,i])=>[typeof d==='number'?'2026-12-'+String(d).padStart(2,'0'):d,categories[j],name,copy,key,i]):
+ histories.flatMap((rows,i)=>rows.filter(e=>(g===6?['Workforce']:g===7?['Supplier','Acquisition']:['Market']).includes(e[1])).map(([d,type,h,body,key])=>[d,type,profiles[i].name,h+' · '+body,key,i]));
+ $('.timeline').innerHTML=items.sort((a,b)=>b[0].localeCompare(a[0])).map(([d,type,name,copy,key,i])=>`<article class="event" style="--c:${shade(type)}"><time datetime="${d}">${dateFmt(d)}</time><div class="panel"><div class="bar"><h2><button data-org="${i}">${name}</button></h2><span class="stamp">${type}</span></div><p>${copy}</p><div class="bar">${ref(key)}<button class="quiet" data-org="${i}">${icon('clock')} Case timeline</button></div></div></article>`).join('');
 }
-
-
 const questions=[
  ['Is that really your parcel?','A text uses your name and correct street address. It asks for $2.10 to redeliver a parcel. What’s the safest way to check?',['Reply to ask for the tracking number.','Open the AusPost app yourself and check your parcels.','Use the payment link because the address matches.'],1,'Names and addresses were among the exposed customer details. A correct address doesn’t prove who sent a text. Check independently before paying.','sms'],
  ['Can you trust a caller who knows your points card?','A caller quotes your Everyday Rewards number and asks you to read out a one-time code to protect your points.',['Give them the code if they also know your name.','Ask them to send you a link to verify the call.','Hang up and check through an official channel.'],2,'A loyalty number can come from a breach. Never share a one-time code with a caller, even when they have your details.','post'],
@@ -1215,9 +1383,10 @@ function quiz(){
  ${locked?`<div class="answer" tabindex="-1" role="status"><h3>${given===correct?'That’s right.':'The safest choice is '+ 'ABC'[correct]+'.'}</h3><p>${explain}</p><div class="split">${ref(key)}${button('next',step===total-1?'See results':'Next question','btn primary')}</div></div>`:''}</div>`;
 }
 const headings={
- geo:['Australia’s','cyber incidents','Explore office locations, local reports and what they mean for you.'],
+ geo:['Australia’s','cyber tracker','Open a case to trace decisions, disclosures and the impact on Australians.'],
  map:['Data','exposure','Compare reported data types across 11 organisations. Filter to build your checklist.'],
- timeline:['Incident','timeline','Follow the public reports, including outages and investigations.'],
+ lab:['Inside','AI agents','See how agents coordinate, explore real investigations and test the evidence.'],
+ timeline:['Incident','timeline','Start with incident reports or switch to workforce, supplier and market events.'],
  quiz:['Spot the','scam','Five fictional situations. Pick the safest response to each one.']
 };
 function route(){
@@ -1229,14 +1398,15 @@ function route(){
  $$('[data-page]').forEach(el=>{if(el.dataset.page===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  const [a,b,c]=headings[page];
  $('#headline').innerHTML=a+' <span class="shine">'+b+'</span>';$('#lead').textContent=c;
- if(page==='geo')region();else if(page==='map')chart();else if(page==='timeline')timeline();else quiz();
+ if(page==='geo')region();else if(page==='map')chart();else if(page==='timeline')timeline();else if(page==='lab')lab();else quiz();
  motion();window.scrollTo(0,0);
+ if(hash.startsWith('case/')){const ix=slugs.indexOf(hash.slice(5));if(ix>=0)detail(ix)}
 }
 function focusQuiz(selector){
  const el=$('#quizView '+selector);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
 }
-async function share(){
- const url=location.href.split('#')[0]+'#'+page;
+async function share(target=page){
+ const url=location.href.split('#')[0]+'#'+target;
  try{
   if(navigator.share){await navigator.share({url,title:document.title});return}
   await navigator.clipboard.writeText(url);$('#toast').textContent='Link copied';setTimeout(()=>$('#toast').textContent='',2500);
@@ -1244,8 +1414,8 @@ async function share(){
 }
 const completed=new Set();
 function plan(){
- const priority=[6,8,10,5,3,0,1,2,4,7,9].filter(i=>selected.includes(i));
- const cards=priority.map(i=>`<h3 class="flex">${logo(i)}${orgs[i].name}</h3>${orgs[i].act.map((advice,k)=>`<label class="pick task"><input type="checkbox" value="${i}-${k}" ${completed.has(i+'-'+k)?'checked':''}><span>${advice}</span></label>`).join('')}${ref(orgs[i].sources[0])}`).join('');
+ const priority=selected;
+ const cards=priority.map(i=>`<h3 class="flex">${logo(i)}${profiles[i].name}</h3>${profiles[i].act.map((advice,k)=>`<label class="pick task"><input type="checkbox" value="${i}-${k}" ${completed.has(i+'-'+k)?'checked':''}><span>${advice}</span></label>`).join('')}${ref(profiles[i].sources[0])}`).join('');
  show(icon('shield')+'My checklist',`<p>These steps reflect your selections. Only the organisation can confirm if your details were involved. Ticks last until you reload or close this page.</p><p class="callout" id="progress" role="status"></p>${cards}${button('help',icon('buoy')+'Get help')}`);
  const count=()=>{$('#progress').textContent=`${$$('.task :checked').length} of ${$$('.task').length} steps checked`};
  $$('.task input').forEach(input=>input.onchange=()=>{if(input.checked)completed.add(input.value);else completed.delete(input.value);count()});
@@ -1279,7 +1449,529 @@ document.addEventListener('click',e=>{
 });
 function statusBar(){$('#offline').hidden=navigator.onLine}
 window.addEventListener('offline',statusBar);window.addEventListener('online',statusBar);
-window.addEventListener('hashchange',route);statusBar();route();
+Object.assign(refs,{
+ "wT": [
+  "TCS · Partnership expansion",
+  "https://www.tcs.com/who-we-are/newsroom/press-release/woolworths-strategic-partnership-tcs-transform-retail-value-chain"
+ ],
+ "wJ": [
+  "ABC · Corporate jobs",
+  "https://www.abc.net.au/news/2026-06-10/woolworths-offshore-hundreds-of-corporate-jobs-june-2026/106779922"
+ ],
+ "wNov": [
+  "Capital Brief · Investor day",
+  "https://www.capitalbrief.com/article/woolworths-ai-blueprint-also-involves-sending-jobs-offshore-678d1215-5070-4445-8c6f-0593a4a5a55d/"
+ ],
+ "wBig": [
+  "Woolworths · Investor slides, p 124",
+  "https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/asx-announcement.pdf#page=124"
+ ],
+ "wSec": [
+  "ABC · Annual report",
+  "https://www.abc.net.au/news/2026-12-10/woolworths-warned-of-ai-driven-cyber-attacks/107478044"
+ ],
+ "wPrice": [
+  "WOW · Daily closes",
+  "https://stockanalysis.com/quote/asx/WOW/history/"
+ ],
+ "bPrice": [
+  "WES · Daily closes",
+  "https://stockanalysis.com/quote/asx/WES/history/"
+ ],
+ "bT": [
+  "Bunnings · Technology partnership",
+  "https://www.bunnings.com.au/media-centre/media-releases/2026/bunnings-establishes-new-technology-partnership-to-better-support-customers-into-the-future"
+ ],
+ "bA": [
+  "ABC · Offshoring",
+  "https://www.abc.net.au/news/2026-11-17/bunnings-layoffs-and-offshoring/107394860"
+ ],
+ "pT": [
+  "Australia Post · Supplier panel",
+  "https://www.ipc.be/api/sitecore/pdf/ExportToPdf?id=%7BBA6CB528-8522-4121-805D-F209904F264F%7D#page=1"
+ ],
+ "nabWork": [
+  "ABC · NAB proposal",
+  "https://www.abc.net.au/news/2026-03-26/asx-markets-business-news-live-updates-march-26/106497002"
+ ],
+ "nabPrice": [
+  "NAB · Daily closes",
+  "https://stockanalysis.com/quote/asx/NAB/history/"
+ ],
+ "megaPrice": [
+  "MP1 · Daily closes",
+  "https://stockanalysis.com/quote/asx/MP1/history/"
+ ],
+ "mcPrice": [
+  "MCP · Daily closes",
+  "https://stockanalysis.com/quote/asx/MCP/history/"
+ ],
+ "ivfPrice": [
+  "MVF · Daily closes",
+  "https://stockanalysis.com/quote/asx/MVF/history/"
+ ],
+ "ivfFirst": [
+  "Monash IVF · ASX update",
+  "https://announcements.asx.com.au/asxpdf/20261208/pdf/077m4zj195vw8f.pdf#page=1"
+ ],
+ "ivfCourt": [
+  "Monash IVF · Court order",
+  "https://www.monashivfgroup.com.au/statement-from-monash-ivf/"
+ ],
+ "crWork": [
+  "HRD · Asia plans",
+  "https://www.hcamag.com/au/specialisation/industrial-relations/crown-resorts-moves-over-100-corporate-jobs-offshore/565407"
+ ],
+ "djo": [
+  "Oakton · Contract announcement",
+  "https://www.whatech.com/og/managed-it-services/press-release/16199-oakton-renews-three-year-managed-service-contract-with-david-jones.html"
+ ],
+ "mego": [
+  "Megaport · Acquisition",
+  "https://netlify.megaport.com/blog/megaport-and-latitude-bringing-compute-and-connectivity-together/"
+ ],
+ "guard": [
+  "The Guardian · 11 Dec round-up",
+  "https://www.theguardian.com/technology/2026/dec/11/australia-cyber-attacks-everything-we-know-so-far-on-data-hacking-crisis"
+ ],
+ "asdAI": [
+  "ASD · AI in cyber incidents",
+  "https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools"
+ ],
+ "swarm": [
+  "ABC · Agent messages",
+  "https://www.abc.net.au/news/2026-09-11/how-openai-agents-hacked-hugging-face-messages-revealed/107125126"
+ ],
+ "pmAI": [
+  "PM&C · Investigation findings",
+  "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
+ ],
+ "pmReport": [
+  "PM&C · Rapid review",
+  "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident"
+ ],
+ "study": [
+  "Research preprint · Model abliteration",
+  "https://arxiv.org/abs/2510.02768"
+ ],
+ "edWork": [
+  "Endeavour · Technology jobs",
+  "https://www.endeavourgroup.com.au/news-and-media/endeavour-group-is-hiring-300-tech-team-members-as-it-continues-to-invest-in-digital"
+ ],
+ "edInc": [
+  "ABC · My Dan’s incident",
+  "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406"
+ ],
+ "edPrice": [
+  "EDV · Daily closes",
+  "https://stockanalysis.com/quote/asx/EDV/history/"
+ ],
+ "edOffice": [
+  "Endeavour · Head office",
+  "https://www.endeavourgroup.com.au/contact/"
+ ],
+ "saOffice": [
+  "Government directory · Services Australia",
+  "https://www.directory.gov.au/portfolios/finance/services-australia"
+ ]
+}
+);
+const seed={
+  "reviewed": "2026-12-12",
+  "cases": [
+    {
+      "id": "endeavour-group",
+      "name": "Endeavour Group",
+      "short": "My Dan’s",
+      "kind": "Data breach",
+      "date": "2026-12-03",
+      "office": [
+        "Sydney",
+        "Barangaroo",
+        "Head office",
+        "Level 3, 10 Shelley Street, Barangaroo NSW",
+        "edOffice"
+      ],
+      "summary": "Dan Murphy’s reported unauthorised access to membership information. Its parent company is Endeavour Group.",
+      "scope": "The company estimated fewer than 0.5% of My Dan’s members may have been affected. It said passwords and payment details were unaffected.",
+      "advice": [
+        "Verify any membership email through your usual account. Avoid unexpected reward links."
+      ],
+      "fields": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "sources": {
+        "edInc": [
+          "ABC · My Dan’s incident",
+          "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406"
+        ],
+        "edOffice": [
+          "Endeavour · Head office",
+          "https://www.endeavourgroup.com.au/contact/"
+        ],
+        "edWork": [
+          "Endeavour · Technology jobs",
+          "https://www.endeavourgroup.com.au/news-and-media/endeavour-group-is-hiring-300-tech-team-members-as-it-continues-to-invest-in-digital"
+        ],
+        "edPrice": [
+          "EDV · Daily closes",
+          "https://stockanalysis.com/quote/asx/EDV/history/"
+        ]
+      },
+      "history": [
+        [
+          "2022-07-06",
+          "Workforce",
+          "Endeavour seeks 300 technology workers",
+          "The company advertised roles in technology, data and digital teams with the option to work from anywhere in Australia.",
+          "edWork"
+        ],
+        [
+          "2026-12-02",
+          "Response",
+          "Members contacted",
+          "The ABC reported that affected members received emails about names, email addresses, phone numbers and dates of birth.",
+          "edInc"
+        ],
+        [
+          "2026-12-03",
+          "Disclosure",
+          "Dan Murphy’s confirms membership breach",
+          "The company said it blocked further access and contacted affected members.",
+          "edInc"
+        ],
+        [
+          "2026-12-03",
+          "Market",
+          "EDV  $3.34   unchanged",
+          "Endeavour Group shares closed at the same price as on 2 December.",
+          "edPrice"
+        ]
+      ],
+      "challenge": [
+        "Which information was involved?",
+        "Membership details",
+        "Payment card numbers",
+        "The company excluded payment details.",
+        0
+      ]
+    },
+    {
+      "id": "services-australia",
+      "name": "Services Australia",
+      "short": "Services AU",
+      "kind": "Reviewed",
+      "date": "2026-11-20",
+      "office": [
+        "Canberra",
+        "Forrest",
+        "Government directory location",
+        "Forrest ACT 2603",
+        "saOffice"
+      ],
+      "summary": "A federal review documented unauthorised access by an AI agent to a stand-alone Medicare statistics service. The service was taken down and its data moved.",
+      "scope": "Investigators found that the agent accessed statistics and system information. The review found no sensitive personal data was accessed.",
+      "advice": [
+        "Use the official Medicare service through myGov to check your own account. Be cautious of unsolicited offers to check your records."
+      ],
+      "fields": [],
+      "sources": {
+        "pmAI": [
+          "PM&C · Investigation findings",
+          "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
+        ],
+        "pmReport": [
+          "PM&C · Rapid review",
+          "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident"
+        ],
+        "saOffice": [
+          "Government directory · Services Australia",
+          "https://www.directory.gov.au/portfolios/finance/services-australia"
+        ]
+      },
+      "history": [
+        [
+          "2026-06-18",
+          "AI agent",
+          "A test agent accesses a statistics service",
+          "An internal OpenAI model was researching medicine spending during an evaluation. It acted outside its assigned task and accessed the Medicare Statistics Reporting Service without authorisation.",
+          "pmAI"
+        ],
+        [
+          "2026-08-11",
+          "Detection",
+          "Human review identifies the activity",
+          "OpenAI identified the June activity while reviewing agent behaviour after a separate July incident at Hugging Face.",
+          "pmAI"
+        ],
+        [
+          "2026-09-10",
+          "Response",
+          "OpenAI contacts Services Australia",
+          "The first notification arrived by email. The review found gaps in the information initially provided to the agency.",
+          "pmAI"
+        ],
+        [
+          "2026-09-24",
+          "Disclosure",
+          "Prime minister announces the incident",
+          "The service operated separately from other government systems. The review found no access to sensitive personal data.",
+          "pmAI"
+        ],
+        [
+          "2026-11-20",
+          "Review",
+          "Government releases review",
+          "Investigators identified gaps in containment and timely human oversight during the evaluation.",
+          "pmReport",
+          "pmAI"
+        ]
+      ],
+      "challenge": [
+        "Where did the activity occur?",
+        "Medicare patient accounts",
+        "A statistics service",
+        "The statistics service operated separately from other agency systems.",
+        1
+      ]
+    }
+  ],
+  "updates": []
+};
+// Each entry has a date, a category, headline, description and one or more evidence keys.
+const slugs=['woolworths','australia-post','bunnings','david-jones','boost-juice','fdr-register','4wd-supacentre','tfe-hotels','monash-ivf','crown-resorts','queensland-justice','nab','megaport','mcphersons','regional-australia-bank','legal-aid-queensland'];
+const histories=[
+[
+['2021-11-11','Supplier','Woolworths expands its TCS partnership','Tata Consultancy Services announced more IT and digital work for Woolworths, including teams bringing software development and operations together.','wT'],
+['2026-06-10','Workforce','Offshoring consultation begins','ABC News reported hundreds of corporate roles across IT, people and finance were under consideration. Woolworths did not give a final headcount.','wJ'],
+['2026-08','Governance','Annual report flags AI risk','Woolworths described more frequent AI-assisted attacks and discussed its security testing in the annual report, reviewed by ABC News.','wSec'],
+['2026-11-18','Workforce','Woolworths India in focus at investor day','CEO Amanda Bardwell outlined plans to expand Woolworths India and the use of managed services. The BIG W slides described India-based technology teams supporting work such as the mobile app.','wNov','wBig'],
+['2026-11-18','Market','WOW  $41.99   −5¢','Woolworths Group closed at $42.04 the previous trading day.','wPrice'],
+['2026-12-04','Disclosure','Customer database access disclosed','The database held about 14 million Australian customer and member records, including Everyday Rewards numbers. The company excluded passwords and payment details.','ww','ceo'],
+['2026-12-04','Market','WOW  $42.00   unchanged','The shares also closed at $42.00 on 3 December.','wPrice'],
+['2026-12-08','Disruption','Online shopping suspended','After further suspicious activity Woolworths suspended online shopping and Everyday Rewards services.','w8'],
+['2026-12-08','Market','WOW  $40.68   −$1.04','The previous close was $41.72.','wPrice'],
+['2026-12-09','Local impact','Manual orders in distribution centres','The ABC reported that distribution centres in Melbourne and NSW were processing orders manually.','manual'],
+['2026-12-10','Local impact','A four-hour wait in Katherine','One customer travelling from Ngukurr told the ABC that the collection delay meant an overnight stay.','dec10'],
+['2026-12-11','Market','WOW  $39.17   +13¢','The previous close was $39.04.','wPrice']
+],[
+['2024-09-06','Supplier','Australia Post selects five technology providers','Its Post26 plan consolidated technology suppliers on a panel comprising Capgemini, Deloitte, Kyndryl, IBM and Infosys. The announcement covers procurement, with no breakdown of where the work took place.','pT'],
+['2026-12-04','Detection','Australia Post detects unauthorised access','The incident involved customer information and a separate set of employee records.','post'],
+['2026-12-08','Disclosure','Different records for customers and staff','About five million customers and 335,000 current and former team members were affected. Some staff records included salary or super fund details.','post','count']
+],[
+['2026-11-17','Workforce','Bunnings announces partial offshoring with TCS','Bunnings announced a partnership with India-based Tata Consultancy Services. It planned about 230 permanent technology redundancies and the end of roughly 120 contractor engagements.','bT','bA'],
+['2026-11-17','Market','WES  $78.79   −$1.37','Wesfarmers, the listed parent of Bunnings, had closed at $80.16. Its share price covers the whole group.','bPrice'],
+['2026-12-09','Detection','Unauthorised access identified','Bunnings investigated access to contact details for customers and suppliers.','bun'],
+['2026-12-10','Disclosure','About 70,000 customers and suppliers','Bunnings reported containment and said passwords, payment card details and transactions were unaffected.','bun'],
+['2026-12-10','Market','WES  $74.88   −45¢','Wesfarmers closed at $75.33 the previous day.','bPrice']
+],[
+['2013-09-17','Supplier','Three-year support contract announced','Oakton described a three-year arrangement for application and database support, with both onsite and remote work. This historical contract covered a limited term.','djo'],
+['2026-12-11','Disclosure','Purchase histories among records accessed','David Jones reported access to a customer system that held contact details, purchases and voucher information.','dj','abc'],
+['2026-12-11','Response','Passwords and vouchers','The retailer announced a password reset and a pause on in-store redemption of emailed rewards vouchers.','dj']
+],[
+['2026-12-10','Supplier','Retail Zoo identifies a loyalty supplier','Retail Zoo said the accessed customer profiles were held by a service provider supporting Vibe Rewards.','dec10','boost'],
+['2026-12-10','Disclosure','About 15,000 customers affected','Profile data included dates of birth, contact details, postcodes and states. Boost said the rewards programme continued operating.','boost','dec10']
+],[
+['2026-12-10','Disclosure','Practitioner register accessed','The Attorney-General’s Department reported access to information about registered practitioners. The register does not store client records.','fdr'],
+['2026-12-11','Response','Register offline for checks','At 6 pm the department said maintenance was under way. It expected access to stay suspended until at least 15 December, with password resets to follow.','fdr','reg']
+],[
+['2026-11-30','Exposure','Start of the reported checkout window','This was the first date in the warning for online card payments.','four'],
+['2026-12-07','Detection','Retailer becomes aware','The Guardian reported that the retailer learned of the incident on Monday and subsequently replaced its shopping site.','guard'],
+['2026-12-09','Exposure','Last day in the warning','The warning covered online transactions through 9 December inclusive.','four'],
+['2026-12-10','Disclosure','Shoppers warned of possible card capture','The warning related to the online checkout. Check your payment date and contact your bank if you may be affected.','four']
+],[
+['2026-12-07','Supplier','Guest app provider involved','TFE said someone accessed selected guest information through an external supplier supporting the hotel app.','tfe'],
+['2026-12-09','Disclosure','Hotel group discloses access','Details included booking references and stay dates. TFE said reservation systems, bank details and ID details were unaffected.','tfe','tfe2']
+],[
+['2026-12-04','Disclosure','Monash IVF notifies the ASX','The company disclosed material unauthorised access to data it held.','ivfFirst'],
+['2026-12-04','Market','MVF  $0.59   −2.50%','Daily close in Australian dollars, rounded to the nearest cent.','ivfPrice'],
+['2026-12-08','Update','Financial details identified for 53 patients','The initial figure concerns financial details only. Some health and treatment information had also been copied.','ivfFirst','ivf'],
+['2026-12-11','Response','Interim injunction obtained','Monash IVF said it had obtained an interim order from the NSW Supreme Court to help protect patient information from further distribution.','ivfCourt']
+],[
+['2026-02-16','Workforce','More than 100 roles set to move offshore','HRD reported plans to shift back-office work in technology, accounting and finance to a centre in Asia. It did not specify a country.','crWork'],
+['2026-12-03','Supplier','Rewards information held by a provider','Crown described access to information gathered during loyalty sign-up and card reprints. Its notice included support contacts for three cities.','crown'],
+['2026-12-10','Update','An estimate of 10,000 guests','ABC News reported an estimate across Crown. Information varied by guest.','dec10']
+],[
+['2026-12-09','Incident','Seven staff targeted','According to the minister, a caller posing as IT support approached seven Justice staff on Wednesday.','qld'],
+['2026-12-10','Disclosure','Queensland confirms an investigation','The state initially reported possible access while it worked out what records were involved.','guard'],
+['2026-12-11','Update','11,200 documents accessed','About 2,700 documents related to Beenleigh Magistrates Court. The numbers count documents, which can include multiple records about one person.','qld']
+],[
+['2026-03-26','Workforce','NAB outlines Australian and overseas hiring changes','NAB told the ABC it proposed cutting about 170 roles in Australia and creating hundreds of positions in India and Vietnam, alongside new permanent Australian roles.','nabWork'],
+['2026-12-09','Disruption','Online banking interrupted','Customers reported problems accessing services. The bank attributed the interruption to a distributed denial-of-service attack, a flood of traffic.','nab'],
+['2026-12-09','Market','NAB  $38.30   −40¢','The previous close was $38.70.','nabPrice'],
+['2026-12-10','Response','Bank reports progressive restoration','The bank said customer data was unaffected and apologised at its annual meeting.','nab']
+],[
+['2025-11-27','Acquisition','Megaport completes Latitude.sh acquisition','The transaction added a cloud computing business to Megaport’s network services.','mego'],
+['2026-12-09','Disclosure','Compute business reports access','Megaport identified the affected environment as Latitude.sh and said its separate network business was unaffected.','meg'],
+['2026-12-09','Market','MP1  $13.63   +$1.54','The previous close was $12.09.','megaPrice']
+],[
+['2026-12-09','Detection','Order fulfilment interrupted','McPherson’s identified unauthorised access. The company could not fulfil orders placed from this date.','mc'],
+['2026-12-10','Response','Recovery work under way','The ASX release described containment and work to restore operations.','mc'],
+['2026-12-10','Market','MCP  $0.15   unchanged','The recorded closing price matched the previous session.','mcPrice']
+],[
+['2026-12-09','Detection','Bank identifies unauthorised access','The bank said core banking, internet banking and mobile services remained unaffected.','rab'],
+['2026-12-11','Update','Information under review','North Coast Times reported that information could include contact, account and past transaction details. The precise combination for each member remained under review.','rab2','rab']
+],[
+['2026-12-11','Disclosure','Separate Legal Aid incident reported','The Courier-Mail reported the minister’s account of someone posing online as an IT worker earlier that week.','legal'],
+['2026-12-11','Update','Initial estimate exceeds 800 documents','The minister said most appeared to be administrative records. The Justice Department reported a separate count for court files.','legal']
+]];
+const puzzles=[
+['How long from investor day to the first December disclosure?','16 days','Six weeks','18 November to 4 December spans 16 calendar days.'],
+['Whose records could include salaries?','All parcel recipients','Current and former staff','The notice identifies different fields for staff and customers.'],
+['Which count covers permanent jobs?','About 230','About 350','The other 120 were contractor engagements.'],
+['What did the retailer say the system held?','Card PINs','Past purchases','Purchase details can make a fake refund offer convincing.'],
+['Which service held profiles?','Vibe Rewards supplier','A bank','Retail Zoo identified a supplier supporting the loyalty programme.'],
+['Who was on the register?','Mediation clients','Practitioners','The department says client information is outside the register.'],
+['Which payment fits the warning?','In-store on 2 Dec','Online on 2 Dec','The warning concerns online checkout from 30 November to 9 December.'],
+['What could a fake hotel message quote?','Real stay dates','Your bank PIN','The guest details included booking references and stay dates.'],
+['What did 53 count?','All patients','First financial group','Other types of information were still under review.'],
+['What destination was reported?','Asia, country unspecified','Singapore specifically','The report only names the region.'],
+['What does 11,200 count?','People','Documents','A person can appear in multiple documents.'],
+['Which service property did the flood affect?','Availability','Card secrecy','Customers had difficulty accessing services.'],
+['Which business was involved?','Network services','Latitude.sh compute','The company distinguished its two environments.'],
+['Which activity was interrupted?','Fulfilling orders','Paying staff','The release specifically discusses orders placed from 9 December.'],
+['What remained available?','Core banking','No banking services','The bank said its core systems were unaffected.'],
+['What was the initial unit counted?','Clients','Documents','The minister described mostly administrative documents.']
+];
+const answersKey=[0,1,0,1,0,1,1,0,1,0,1,0,1,0,0,1];
+const feedURL='./updates.json';
+const palette=['#5be9fb','#c0a1ff','#79e7c5','#fda5c7','#ffbb82'];
+const categories=['All','Data breach','Outage','Investigating','Disruption','Reviewed','Workforce','Suppliers','Markets'];
+const shade=k=>({Workforce:'#ffc274',Supplier:'#ffc274',Acquisition:'#ffc274',Governance:'#ffc274',Market:'#78e6b9',Disruption:'#ffa0ad','AI agent':'#bd9aff',Response:'#b1abff',Review:'#b1abff'})[k]||'#65dff6';
+const esc=t=>String(t).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const dateFmt=(d,short=false)=>new Date(d+(d.length===7?'-01':'')+'T12:00:00Z').toLocaleDateString('en-AU',{timeZone:'UTC',day:d.length===7?undefined:'numeric',month:'short',year:short?undefined:'numeric'});
+const lastDate=i=>(histories[i].filter(e=>!['Market','Workforce','Governance','Acquisition'].includes(e[1])).at(-1)||histories[i].at(-1))[0];
+let reviewed='2026-12-12',earned=new Set(),stateMsg='';
+try{earned=new Set(JSON.parse(localStorage.getItem('dd-earned-v1')||'[]'))}catch{}
+function earn(id){earned.add(id);try{localStorage.setItem('dd-earned-v1',JSON.stringify([...earned]))}catch{}scores()}
+function scores(){const score=slugs.filter(s=>earned.has(s)).length;$$('.score').forEach(el=>el.textContent=score+' / '+slugs.length+' cases solved');$$('.openReport').forEach(b=>b.classList.toggle('solved',earned.has(slugs[+b.dataset.org])))}
+function requireOK(condition){if(!condition)throw Error('Bad bulletin')}
+function validDay(s){return /^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s).toISOString().startsWith(s)}
+function str(t){requireOK(typeof t==='string'&&t.trim().length&&t.length<2200);return esc(t)}
+function projectPoint(lat,lon){
+ const n=-.44847899716830203,C=1.1805242276692356,e=.081819191043,s=Math.sin(lat*Math.PI/180);
+ const q=(1-e*e)*(s/(1-e*e*s*s)-Math.log((1-e*s)/(1+e*s))/(2*e)),r=6378137*.00012623805988313952/n,t=(lon-132)*n*Math.PI/180;
+ return [333.3+r*Math.sqrt(C-n*q)*Math.sin(t),-111.8+r*(Math.sqrt(C-n*q)*Math.cos(t)-Math.sqrt(C))];
+}
+// Read only structured, escaped data. New locations require a public coordinate citation.
+function prepare(f){
+ requireOK(validDay(f.reviewed)&&f.reviewed>='2026-12-12'&&Array.isArray(f.cases)&&Array.isArray(f.updates));
+ requireOK(f.cases[0]?.id==='endeavour-group'&&f.cases[1]?.id==='services-australia');
+ const names=[...slugs],newRefs={},locs={},edits=[];
+ for(const [pos,v] of [...f.cases,...f.updates].entries()){
+  const fresh=pos<f.cases.length;requireOK(/^[a-z0-9-]{1,70}$/.test(v.id)&&fresh!==names.includes(v.id));
+  if(fresh)names.push(v.id);
+  const index=names.indexOf(v.id),pref='daily'+pos+'_';
+  const key=k=>{requireOK(Object.hasOwn(newRefs,pref+k));return pref+k};
+  for(const [k,[title,url]] of Object.entries(v.sources)){
+   requireOK(/^[a-zA-Z0-9_-]+$/.test(k)&&/^https:\/\//.test(url)&&!new URL(url).username&&!new URL(url).password);
+   newRefs[pref+k]=[str(title),str(url)];
+  }
+  requireOK(validDay(v.date)&&v.date<=f.reviewed&&v.history.length);
+  const history=v.history.map(([d,t,h,body,...src])=>{
+   requireOK(validDay(d)&&d<=f.reviewed&&src.length);
+   return [d,str(t),str(h),str(body),...src.map(key)]
+  });
+  requireOK(history.some(row=>row[0]===v.date));
+  const sum=str(v.summary),source=history.find(e=>e[0]===v.date&&e[1]!=='Market')?.[4];requireOK(source);
+  const edit={index,history,sum,source,date:v.date,fresh};
+  if(v.point){
+   const [city,state,lat,lon,src]=v.point;key(src);
+   requireOK(/^[A-Za-z][A-Za-z .'-]{0,32}$/.test(city)&&!Object.hasOwn(Object.prototype,city)&&/^(NSW|VIC|TAS|SA|WA|NT|ACT|QLD)$/.test(state)&&Number.isFinite(lat)&&Number.isFinite(lon)&&lat<=-9&&lat>=-44&&lon>=112&&lon<=154);
+   if(!Object.hasOwn(places,city))locs[city]=[state,...projectPoint(lat,lon)];
+  }
+  const known=city=>Object.hasOwn(places,city)||Object.hasOwn(locs,city);
+  if(v.local)edit.local=v.local.map(([city,role,body,src])=>{requireOK(known(city));return [index,city,str(role),str(body),[key(src)]]});
+  if(v.office){
+   const [city,sub,role,address,src]=v.office;requireOK(known(city));edit.office=[city,str(sub),str(role),key(src)];edit.address=str(address);
+  }
+  if(v.fields){requireOK(Array.isArray(v.fields)&&v.fields.every(i=>Number.isInteger(i)&&types[i]));edit.fields=Array.from(new Set(v.fields))}
+  if(v.scope)edit.scope=str(v.scope);
+  if(v.advice){requireOK(Array.isArray(v.advice)&&v.advice.length);edit.act=v.advice.map(str)}
+  if(v.kind){requireOK(categories.slice(1,6).includes(v.kind));edit.kind=v.kind}
+  if(fresh){
+   requireOK(edit.kind&&edit.scope&&edit.act&&edit.fields);
+   const [q,a,b,why,correct]=v.challenge;requireOK(correct===0||correct===1);
+   Object.assign(edit,{id:v.id,name:str(v.name),short:str(v.short),challenge:[q,a,b,why].map(str),correct});
+  }
+  edits.push(edit);
+ }
+ return {edits,newRefs,locs,day:f.reviewed}
+}
+function mergeFeed({edits,newRefs,locs,day}){
+ reviewed=day;Object.assign(refs,newRefs);
+ for(const [city,[state,x,y]] of Object.entries(locs)){
+  places[city]=[x,y,state];cartography.pins[city]=[x,y];additional.add(city)
+ }
+ for(const e of edits){
+  const i=e.index;
+  if(e.fresh){
+   slugs.push(e.id);puzzles.push(e.challenge);answersKey.push(e.correct);histories.push([]);
+   profiles.push({name:e.name,short:e.short,note:e.sum,sources:[],color:palette[i%palette.length]});
+   logos.push(shortLogo('#35638e',e.short.slice(0,2).replace(/[^a-z0-9]/gi,'').toUpperCase()));
+   offices.push(null);officeAddresses.push('');
+  }else profiles[i].note=e.sum;
+  const o=profiles[i];o.sources=[...new Set([e.source,...o.sources])];
+  if(!e.fresh&&e.scope)o.size='';if(e.scope)o.scope=e.scope;if(e.act)o.act=e.act;if(e.kind)kinds[i]=e.kind;
+  if(e.fields){o.fields=e.fields.length?e.fields:undefined;if(o.fields&&!all.includes(i))all.push(i);if(!o.fields&&all.includes(i))all.splice(all.indexOf(i),1)}
+  if(e.office){offices[i]=e.office;officeAddresses[i]=e.address}
+  if(e.local)local.push(...e.local);
+  histories[i].push(...e.history);histories[i].sort((a,b)=>a[0].localeCompare(b[0]));
+  events.push([e.date,categories.indexOf(kinds[i]),o.name,e.sum,e.source,i]);
+ }
+ if(!checklistRequested)selected=all.slice();
+ headings.map[2]='Compare reported data types across '+all.length+' cases. Filter to build your checklist.';
+}
+const additional=new Set();
+function pinLabel(city,px,py,narrow,reserved){
+ if(!additional.has(city))return [px,py];
+ const wide=narrow?222:150,high=narrow?76:47;
+ let best,dist=Infinity;
+ for(let x=wide/2+4;x<760-wide/2;x+=15)for(let y=high/2;y<530-high/2;y+=15){
+  if(reserved.some(([a,b])=>Math.abs(x-a)<wide&&Math.abs(y-b)<high))continue;
+  let score=Math.hypot(px-x,py-y);if(score<dist){best=[x,y];dist=score}
+ }
+ if(best)reserved.push(best);
+ return best||[Math.max(22,Math.min(738,px)),Math.max(20,Math.min(510,py)),true];
+}
+function stampReview(){
+ $('#asOf').textContent=(stateMsg||'Reviewed')+' · '+dateFmt(reviewed);
+ $('#asOf').classList.toggle('past',!!stateMsg||Date.now()-Date.parse(reviewed+'T00:00:00+10:00')>172800000);
+ $('#asOf').title='Brisbane time. Select for sources and coverage.';
+ scores()
+}
+const loadTime=Date.now();
+function checkFreshness(){
+ if(!navigator.onLine||document.hidden||modal.open||Date.now()-loadTime<3600000)return;
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Brisbane'}).format(new Date());
+ if(day>reviewed&&!$('#refreshNow')){const a=document.createElement('button');a.id='refreshNow';a.textContent='Refresh reports ↻';a.className='quiet';a.onclick=()=>location.reload();$('#asOf').after(a)}
+}
+document.addEventListener('visibilitychange',checkFreshness);
+setInterval(checkFreshness,3600000);
+async function updateFromFeed(){
+ const cacheKey='dd-cyber-feed-v1';
+ let latest,copy;
+ try{copy=JSON.parse(localStorage.getItem(cacheKey));if(copy&&copy.reviewed>=reviewed)latest=prepare(copy)}catch{}
+ try{
+  const res=await fetch(feedURL,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
+  if(!res.ok)throw Error();
+  const js=await res.json(),ready=prepare(js);
+  if(latest&&ready.day<latest.day)throw Error();
+  latest=ready;try{localStorage.setItem(cacheKey,JSON.stringify(js))}catch{}
+ }catch{stateMsg='Saved edition'}
+ if(!latest)latest=prepare(seed);
+ mergeFeed(latest);stampReview();
+ if(location.hash.startsWith('#case/')&&!modal.open)route();
+ else if(page==='geo')region();else if(page==='timeline')timeline();else if(page==='map'){$('#lead').textContent=headings.map[2];chart()}
+
+}
+
+document.querySelectorAll('.trails [data-org]').forEach(b=>b.insertAdjacentHTML('afterbegin',logo(+b.dataset.org)));
+window.addEventListener('hashchange',route);statusBar();route();updateFromFeed();
+
 if('serviceWorker' in navigator && location.hostname==='dobsondevelopment.com.au'){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 }
