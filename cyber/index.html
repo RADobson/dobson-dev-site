@@ -1859,7 +1859,7 @@ function route(){
  motion();window.scrollTo(0,0);
  if(hash==='help')window.openFirstAid();
  if(hash==='check'||hash.startsWith('check/'))messageGuide(hash.split('/')[1]);
- if(hash.startsWith('case/')||hash.startsWith('advice/')){const ix=slugs.indexOf(hash.split('/')[1]);if(ix>=0&&feedFinished)detail(ix,hash.startsWith('advice/')?'impact':'story');else if(feedFinished)show('Case unavailable','<p>We could not load this report. Check the link or try searching the organisation.</p><a class="nestLink" href="#home">Search Magpie</a>')}
+ if(hash.startsWith('case/')||hash.startsWith('advice/')){const ix=slugs.indexOf(hash.split('/')[1]);if(ix>=0)detail(ix,hash.startsWith('advice/')?'impact':'story');else if(feedFinished)show('Case unavailable','<p>We could not load this report. Check the link or try searching the organisation.</p><a class="nestLink" href="#home">Search Magpie</a>')}
 }
 function focusQuiz(selector){
  const el=$('#quizView '+selector);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
@@ -2155,7 +2155,7 @@ function projectPoint(lat,lon){
 function prepare(f){
  requireOK(validDay(f.reviewed)&&f.reviewed>='2026-12-12'&&Array.isArray(f.cases)&&Array.isArray(f.updates));
  requireOK(f.cases[0]?.id==='endeavour-group'&&f.cases[1]?.id==='services-australia');
- const names=[...slugs],newRefs={},locs={},edits=[];
+ const names=[...permanentIDs],newRefs={},locs={},edits=[];
  for(const [pos,v] of [...f.cases,...f.updates].entries()){
   const fresh=pos<f.cases.length;requireOK(/^[a-z0-9-]{1,70}$/.test(v.id)&&fresh!==names.includes(v.id));
   if(fresh)names.push(v.id);
@@ -2176,9 +2176,9 @@ function prepare(f){
   if(v.point){
    const [city,state,lat,lon,src]=v.point;key(src);
    requireOK(/^[A-Za-z][A-Za-z .'-]{0,32}$/.test(city)&&!Object.hasOwn(Object.prototype,city)&&/^(NSW|VIC|TAS|SA|WA|NT|ACT|QLD)$/.test(state)&&Number.isFinite(lat)&&Number.isFinite(lon)&&lat<=-9&&lat>=-44&&lon>=112&&lon<=154);
-   if(!Object.hasOwn(places,city))locs[city]=[state,...projectPoint(lat,lon)];
+   if(!permanentPlaces.has(city))locs[city]=[state,...projectPoint(lat,lon)];
   }
-  const known=city=>Object.hasOwn(places,city)||Object.hasOwn(locs,city);
+  const known=city=>permanentPlaces.has(city)||Object.hasOwn(locs,city);
   if(v.local)edit.local=v.local.map(([city,role,body,src])=>{requireOK(known(city));return [index,city,str(role),str(body),[key(src)]]});
   if(v.office){
    const [city,sub,role,address,src]=v.office;requireOK(known(city));edit.office=[city,str(sub),str(role),key(src)];edit.address=str(address);
@@ -2246,23 +2246,69 @@ function checkFreshness(){
 }
 document.addEventListener('visibilitychange',checkFreshness);
 setInterval(checkFreshness,3600000);
+// The static start page contains an entire reviewed edition. Render it (or a newer
+// saved edition) synchronously. A network failure must never empty the tracker.
+const baseLists=[slugs,profiles,puzzles,answersKey,histories,kinds,logos,offices,officeAddresses,local,events,all];
+const baseIndex=[refs,places,cartography.pins];
+const baseCopy=JSON.stringify([baseLists,baseIndex]);
+const permanentIDs=[...slugs],permanentPlaces=new Set(Object.keys(places));
 let feedFinished=false;
+function replaceEdition(next){
+ const picks=selected.map(i=>slugs[i]);
+ const [lists,indexes]=JSON.parse(baseCopy);
+ baseLists.forEach((list,i)=>{list.length=0;list.push(...lists[i])});
+ baseIndex.forEach((obj,i)=>{for(const k of Object.keys(obj))delete obj[k];Object.assign(obj,indexes[i])});
+ additional.clear();
+ mergeFeed(next);
+ if(checklistRequested){
+  selected=picks.map(id=>slugs.indexOf(id)).filter(i=>all.includes(i));
+  if(!selected.length){selected=all.slice();checklistRequested=false}
+ }
+ magWarnings=cleanWarnings(next.warnings||seed.warnings,next.day);
+}
+function refreshRoom(){
+ if(page==='home')home();
+ else if(page==='geo')region();
+ else if(page==='timeline')timeline();
+ else if(page==='map'){$('#lead').textContent=headings.map[2];chart()}
+}
+function validEdition(v,previous){
+ const bulletin=prepare(v);
+ requireOK(bulletin.day>=previous.reviewed);
+ // The same day's older cached copy may predate the bundled release.
+ if(v.reviewed===previous.reviewed)requireOK(previous.cases.every(c=>v.cases.some(n=>n.id===c.id))&&v.updates.length>=previous.updates.length);
+ return bulletin
+}
 async function updateFromFeed(){
  const cacheKey='dd-cyber-feed-v1';
- let latest,copy;
- try{copy=JSON.parse(localStorage.getItem(cacheKey));if(copy&&copy.reviewed>=reviewed)latest=prepare(copy)}catch{}
+ let first=seed,initial=prepare(seed);
+ try{
+  const copy=JSON.parse(localStorage.getItem(cacheKey));
+  if(copy){initial=validEdition(copy,seed);first=copy}
+ }catch{}
+ mergeFeed(initial);magWarnings=cleanWarnings(initial.warnings||seed.warnings,initial.day);
+ stateMsg=navigator.onLine?'As at':'Saved edition';
+ stampReview();route();
+ let changed=null;
  try{
   const res=await fetch(feedURL,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
   if(!res.ok)throw Error();
-  const js=await res.json(),ready=prepare(js);
-  if(latest&&ready.day<latest.day)throw Error();
-  latest=ready;try{localStorage.setItem(cacheKey,JSON.stringify(js))}catch{}
+  const js=await res.json(),next=validEdition(js,first);
+  if(JSON.stringify(js)!==JSON.stringify(first))changed=next;
+  try{localStorage.setItem(cacheKey,JSON.stringify(js))}catch{}
+  stateMsg=''
  }catch{stateMsg='Saved edition'}
- if(!latest)latest=prepare(seed);
- feedFinished=true;mergeFeed(latest);magWarnings=cleanWarnings(latest.warnings||seed.warnings,latest.day);stampReview();
- if((location.hash.startsWith('#case/')||location.hash.startsWith('#advice/'))&&!modal.open)route();
- else if(page==='home')home();else if(page==='geo')region();else if(page==='timeline')timeline();else if(page==='map'){$('#lead').textContent=headings.map[2];chart()}
-
+ feedFinished=true;
+ function finish(){
+  if(changed)replaceEdition(changed);
+  stampReview();
+  if(!modal.open&&(location.hash.startsWith('#case/')||location.hash.startsWith('#advice/')))route();
+  else if(changed)refreshRoom();
+  else if(page==='home')homeDateLabel()
+ }
+ // Keep the open guide, case questions and checked boxes stable as data arrives.
+ if(changed&&modal.open)modal.addEventListener('close',finish,{once:true});
+ else finish()
 }
 
 // MAGPIE MODULES
@@ -2689,12 +2735,14 @@ function plainWords(){
  ];
  show('In plain English',terms.map(([a,b])=>`<details class="plainWord"><summary>${a}</summary><p>${b}</p></details>`).join('')+'<button class="nestLink" data-act="help">Get help with a situation '+icon('arrow')+'</button>')
 }
-function home(){
+function homeDateLabel(){
  const label=$('#homeDate');
  label.innerHTML='Australia · '+(stateMsg||'Reviewed')+' '+dateFmt(reviewed);
  label.classList.toggle('old',!!stateMsg||$('#asOf').classList.contains('past'));
  label.title='See our sources and how we check reports';
- renderUpdates();
+}
+function home(){
+ homeDateLabel();renderUpdates();
  let n=0,played=false;
  try{
   const g=JSON.parse(localStorage.getItem('dd-magpie-practice-1'));
@@ -2797,7 +2845,7 @@ document.addEventListener('click',e=>{
 });
 
 document.querySelectorAll('.trails [data-org]').forEach(b=>b.insertAdjacentHTML('afterbegin',logo(+b.dataset.org)));
-window.addEventListener('hashchange',route);statusBar();route();updateFromFeed();
+window.addEventListener('hashchange',route);statusBar();updateFromFeed();
 
 if('serviceWorker' in navigator && location.hostname==='dobsondevelopment.com.au'){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
