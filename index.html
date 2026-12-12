@@ -46,7 +46,7 @@ nav a:hover,.textlink:hover{color:var(--cyan)}
 .arr{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .outline{border:1px solid #50515b;border-radius:4rem;padding:.66em 1.15em}
 .outline:hover{border-color:currentColor}
-.hero{overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse 34% 47% at 82% 46%,#17122c80,transparent),radial-gradient(ellipse 28% 39% at 65% 54%,#07305060,transparent)}
+.hero{overflow:hidden;position:relative;isolation:isolate;background:#000}
 .intro{display:flex;align-items:center;position:relative;min-height:clamp(35rem,45vw,45rem);padding-block:clamp(5rem,8.4vw,8rem) clamp(5.6rem,10.4vw,10rem)}
 .copy{position:relative;z-index:1;width:57%}
 .eyebrow{font:500 .765rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.095em;color:var(--cyan);display:flex;align-items:center;gap:.85rem}
@@ -56,7 +56,7 @@ h1{font-size:clamp(2.80rem,5.96vw,5.48rem);letter-spacing:-.067em;line-height:1.
 .grad{color:var(--cyan);padding-right:.06em}
 @supports (background-clip:text) or (-webkit-background-clip:text){.grad{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .lead{font-size:clamp(1.125rem,1.53vw,1.36rem);letter-spacing:-.023em;line-height:1.48;max-width:25em;color:#c2c5d1;text-wrap:pretty}
-.wing{width:54%;position:absolute;right:-5.2%;top:48%;transform:translateY(-50%);mix-blend-mode:screen;pointer-events:none}
+.wing{width:54%;position:absolute;right:-5.2%;top:48%;transform:translateY(-50%);pointer-events:none}
 .wing img{display:block;width:100%;height:auto}
 .row{flex-wrap:wrap;margin-top:2.2rem;gap:1.4rem 2rem}
 .pill{justify-content:center;background:#f7f8fb;color:#090b11;border-radius:4rem;padding:1rem 1.38rem;font-weight:620;line-height:1.25;gap:1.1rem}
@@ -132,7 +132,6 @@ footer .wordmark{color:#eeeef3;font-size:1.18rem}
  nav a:not(.outline){display:none}
  nav .outline{font-size:.875rem;padding:.63rem 1rem}
  .wordmark{font-size:1.25rem}
- .hero{background:radial-gradient(ellipse 65% 23% at 63% 77%,#10193688,transparent)}
  .intro{display:block;padding:2.7rem 0 1rem}
  .copy{width:100%}
  h1{font-size:clamp(2rem,10.65vw,3.94rem);margin-block:.4em}
@@ -180,7 +179,7 @@ footer .wordmark{color:#eeeef3;font-size:1.18rem}
 <header class="hero" id="top">
  <div class="wrap top">
   <a class="wordmark" aria-label="Dobson Development home" href="#top">dobson_dev</a>
-  <nav aria-label="Main"><a href="#demo">Live demo</a><a href="#offer">How it works</a><a class="outline" href="#contact">Get a quote <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a></nav>
+  <nav aria-label="Main"><a href="#demo">Live demo</a><a href="#offer">How it works</a><a class="outline" href="#contact">Contact <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a></nav>
  </div>
  <div class="wrap intro">
   <div class="copy">
@@ -189,7 +188,7 @@ footer .wordmark{color:#eeeef3;font-size:1.18rem}
    <p class="lead">Your customers pick what matters to them and see how two of your products compare, side by side.</p>
    <div class="row">
     <a class="pill" href="#demo">Try the demo <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a>
-    <a class="textlink" href="#contact">Get a quote <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a>
+    <a class="textlink" href="#contact">Contact <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a>
    </div>
   </div>
   <div class="wing"><img src="crane.jpg" fetchpriority="high" width="1402" height="1122" alt=""></div>
@@ -258,7 +257,7 @@ footer .wordmark{color:#eeeef3;font-size:1.18rem}
  <div>
   <p class="eyebrow">What you get</p>
   <h2 id="how">A comparison page<br>you can share.</h2>
-  <p class="sub">Start with two products your customers often weigh up. Two floor plans, two boats or two service packages.</p>
+  <p class="sub">Compare two floor plans, two boats or two service packages. You choose the pair.</p>
   <div class="row"><a href="#contact" class="textlink">Get a fixed quote <svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a></div>
  </div>
  <ol class="steps">
