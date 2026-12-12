@@ -424,6 +424,26 @@
           "notice"
         ]
       ]
+    },
+    {
+      "id": "queensland-justice",
+      "date": "2026-12-12",
+      "summary": "Documents from six areas were accessed, including court services, the Office of the Public Guardian and Forensic Science Queensland. The department said the outage affecting some online court and tribunal services was separate. Its 12 December notice lists a contact for questions.",
+      "sources": {
+        "notice": [
+          "Queensland Justice · 12 Dec update and contact",
+          "https://www.justice.qld.gov.au/legals/privacy/cyber-security-incident"
+        ]
+      },
+      "history": [
+        [
+          "2026-12-12",
+          "Update",
+          "What the department is checking",
+          "On 12 December, Queensland Justice said it was reviewing documents from six areas. Court case management systems were unaffected. The department said it would contact people if it found their personal or sensitive details had been accessed.",
+          "notice"
+        ]
+      ]
     }
   ],
   "warnings": [
