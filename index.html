@@ -1,274 +1,327 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-AU">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Dobson Development. Change your Outlook on IT.</title>
-<meta name="description" content="Dobson Development sets up and looks after Mac, Claude and Google for Australian businesses. Managed support for A$99 per person per month, plus GST. Run your business on the tech you love.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dobson Development — Online product comparison tools</title>
+<meta name="description" content="We build online comparison tools. Your customers pick what matters to them and see two products side by side. Try our floor plan example.">
 <link rel="canonical" href="https://dobsondevelopment.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dobsondevelopment.com.au/">
-<meta property="og:title" content="Dobson Development. Change your Outlook on IT.">
-<meta property="og:description" content="Mac, Claude and Google. Managed for A$99 per person per month, plus GST.">
-<meta property="og:image" content="https://dobsondevelopment.com.au/assets/images/og.png">
+<meta property="og:title" content="Dobson Development — Online product comparison tools">
+<meta property="og:description" content="Help your customers choose between two products. See how it works with two floor plans.">
+<meta property="og:image" content="https://dobsondevelopment.com.au/crane.jpg">
+<meta property="og:image:alt" content="A folded blue and violet paper crane">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#06070a">
 <link rel="icon" type="image/svg+xml" href="/assets/images/icon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className = 'js';</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Dobson Development","legalName":"Dobson Development Pty Ltd","url":"https://dobsondevelopment.com.au/","email":"richard@dobsondevelopment.com.au","description":"We build online product comparison tools for Australian businesses.","founder":{"@type":"Person","name":"Richard Dobson"},"address":{"@type":"PostalAddress","addressLocality":"Sunshine Coast","addressRegion":"QLD","addressCountry":"AU"}}
+</script>
 <style>
-@font-face {
-    font-family: 'Geist';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('/assets/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
+@font-face{font-family:Geist;src:url('/assets/fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#06070a;--ink:#f6f7fb;--dim:#b4b7c2;--line:#2a2c35;--cyan:#62dcff;--violet:#b69bff;--spectrum:linear-gradient(105deg,#46e8ff 3%,#689ffc 53%,#b792ff 95%);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1.1rem/1.55 Geist,-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;letter-spacing:-.016em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,fieldset,ol{margin:0}
+h1,h2,h3{line-height:1.04;letter-spacing:-.05em;font-weight:560}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{color:var(--cyan)}
+a:focus-visible,button:focus-visible,.options input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:5px}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+svg{display:block}
+.wrap{width:min(88%,80rem);margin-inline:auto}
+.skip{position:absolute;z-index:20;left:1rem;top:1rem;padding:.7rem;background:var(--bg);transform:translateY(-190%)}
+.skip:focus{transform:none}
+.wordmark{display:inline-flex;align-items:baseline;text-decoration:none;font-size:1.46rem;line-height:1;letter-spacing:-.055em;font-weight:650}
+.wordmark::after{content:'';width:.57em;height:.128em;margin-left:.062em;background:var(--spectrum)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:clamp(1.3rem,2.2vw,2rem);position:relative;z-index:2}
+nav,.row{display:flex;gap:clamp(1.5rem,3vw,2.7rem);align-items:center}
+nav a,.textlink,.pill{display:inline-flex;align-items:center;gap:.65em;text-decoration:none;font-weight:520;font-size:.975rem;white-space:nowrap}
+nav a:not(.outline){color:#c8cbd5}
+nav a:hover,.textlink:hover{color:var(--cyan)}
+.arr{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.outline{border:1px solid #50515b;border-radius:4rem;padding:.66em 1.15em}
+.outline:hover{border-color:currentColor}
+.hero{overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse 34% 47% at 82% 46%,#17122c80,transparent),radial-gradient(ellipse 28% 39% at 65% 54%,#07305060,transparent)}
+.intro{display:flex;align-items:center;position:relative;min-height:clamp(35rem,45vw,45rem);padding-block:clamp(5rem,8.4vw,8rem) clamp(5.6rem,10.4vw,10rem)}
+.copy{position:relative;z-index:1;width:57%}
+.eyebrow{font:500 .765rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.095em;color:var(--cyan);display:flex;align-items:center;gap:.85rem}
+.location{color:#c0c4d2;letter-spacing:.08em}
+.location::before{content:'';width:1.65rem;height:2px;background:var(--spectrum)}
+h1{font-size:clamp(2.80rem,5.96vw,5.48rem);letter-spacing:-.067em;line-height:1.006;margin:.27em 0 .31em -.04em}
+.grad{color:var(--cyan);padding-right:.06em}
+@supports (background-clip:text) or (-webkit-background-clip:text){.grad{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.lead{font-size:clamp(1.125rem,1.53vw,1.36rem);letter-spacing:-.023em;line-height:1.48;max-width:25em;color:#c2c5d1;text-wrap:pretty}
+.wing{width:54%;position:absolute;right:-5.2%;top:48%;transform:translateY(-50%);mix-blend-mode:screen;pointer-events:none}
+.wing img{display:block;width:100%;height:auto}
+.row{flex-wrap:wrap;margin-top:2.2rem;gap:1.4rem 2rem}
+.pill{justify-content:center;background:#f7f8fb;color:#090b11;border-radius:4rem;padding:1rem 1.38rem;font-weight:620;line-height:1.25;gap:1.1rem}
+.pill:hover{color:#090b11;background:#bcefff}
+h2{font-size:clamp(2.4rem,4.3vw,4.2rem);text-wrap:balance;letter-spacing:-.055em}
+h3{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.04em}
+.sub{color:var(--dim);max-width:35em;margin-top:1rem;font-size:clamp(1.05rem,1.46vw,1.24rem);text-wrap:pretty}
+.eyebrow+h2{margin-top:1.15rem}
+.block{border-top:1px solid var(--line);padding-block:clamp(4.3rem,7.5vw,7rem)}
+.demo{background:#0d0f15;padding-block:clamp(3.2rem,5.5vw,5rem)}
+.demo .eyebrow{gap:.65rem}
+.demo .eyebrow::before{content:'';width:.55rem;height:.55rem;border-radius:100%;background:currentColor;box-shadow:0 0 15px #43d9ff77}
+.demo h2{font-size:clamp(2.3rem,3.8vw,3.55rem)}
+.demo .sub{max-width:40em}
+.options{display:flex;gap:.6rem;padding:0;min-width:0;border:none;margin:1.8rem 0}
+.options label{position:relative;cursor:pointer}
+.options span{display:flex;justify-content:center;align-items:center;gap:.68rem;border-radius:3rem;padding:.8rem 1.2rem;min-height:3rem;border:1px solid #3a3e4b;font-size:.97rem;color:#d8dbe7;font-weight:530;line-height:1.2}
+.sr,.options input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.options label:hover span{border-color:#88c6db}
+.options input:checked+span{background:#cff5ff;border-color:#cff5ff;color:#11212b}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,1.7vw,1.6rem)}
+.plan{background:#171a22;border:1px solid #2e333e;border-radius:1.2rem;padding:clamp(1.25rem,2.12vw,2rem);--spot:#69dcfd;--tint:#123d50}
+.plan+.plan{--spot:#c6a7ff;--tint:#41315c}
+.plan h3{display:flex;align-items:center;gap:.7rem;font-size:1.52rem}
+.letter{color:var(--spot);font:500 .83rem/1 var(--mono);border:1px solid currentColor;padding:.32rem .47rem;border-radius:.36rem}
+.plan p{color:#d1d4df;line-height:1.5;font-size:clamp(1rem,1.22vw,1.14rem);text-wrap:pretty}
+.drawing{display:block;width:100%;max-width:29rem;margin:1.5rem auto}
+.frame{stroke:#8a91a3;stroke-width:3;fill:none;stroke-linecap:square}
+.room{fill:#222632;stroke:none}
+.furn{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.drawing text{font:530 15px Geist,Arial,sans-serif;letter-spacing:-.01em;text-anchor:middle;fill:currentColor}
+.drawing g{color:#bfc3d0}
+[data-scene=work] .work,[data-scene=guests] .guests,[data-scene=kids] .kids{color:var(--spot)}
+[data-scene=work] .work .room,[data-scene=guests] .guests .room,[data-scene=kids] .kids .room{fill:var(--tint);stroke:var(--spot);stroke-width:2}
+.ask{display:flex;align-items:baseline;gap:1.3rem;color:#ecedf6;letter-spacing:-.025em;margin-top:1.6rem;font-weight:480;font-size:clamp(1.1rem,1.7vw,1.45rem)}
+.ask strong{font:500 .8rem/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;flex:none;color:#9fa8b9}
+.split{display:grid;grid-template-columns:.88fr 1fr;gap:clamp(2rem,7vw,7rem)}
+.steps{list-style:none;padding:0;counter-reset:steps}
+.steps li{position:relative;padding-left:3.3rem;counter-increment:steps}
+.steps li::before{content:counter(steps,decimal-leading-zero);font:500 .94rem var(--mono);position:absolute;left:0;margin-top:.35rem;color:var(--cyan)}
+.steps li+li{margin-top:1.75rem;border-top:1px solid var(--line);padding-top:1.75rem}
+.steps p{margin-top:.7rem;color:var(--dim);font-size:1.06rem;text-wrap:pretty}
+.studio{padding-block:clamp(2.1rem,4vw,3.5rem);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.studio p{color:var(--dim);font-size:1.06rem;max-width:39rem;text-wrap:pretty}
+.studio b{color:var(--ink);font-weight:580}
+.contact{background:radial-gradient(ellipse 70% 110% at 95% 140%,#48266d80,transparent),radial-gradient(ellipse 70% 95% at 30% 145%,#214f7099,transparent)}
+.contact h2{max-width:17em}
+.mail{display:inline-block;font-size:clamp(1.02rem,2.18vw,2rem);font-weight:540;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration:none}
+.mail:hover{text-decoration:underline}
+.contact .row{gap:1rem}
+#copy{background:transparent;border:1px solid #424553;border-radius:100%;padding:.69rem;display:flex;font-size:1rem}
+#copy:hover{color:var(--cyan);border-color:currentColor}
+#copy[hidden]{display:none}
+#notice{font-size:.9rem;color:var(--cyan)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.3rem;flex-wrap:wrap;color:#a7acba;font-size:.875rem;padding-block:1.9rem}
+footer .wordmark{color:#eeeef3;font-size:1.18rem}
+@media(max-width:950px){
+ .wrap{width:90%}
+ .copy{width:58%}
+ .intro{min-height:auto}
+ .lead{max-width:94%;font-size:1.12rem}
+ nav{gap:1.4rem}
+ .split{gap:2.4rem}
+ .row{gap:1.2rem}
+ .options span{font-size:.87rem}
+ .ask{display:block}
+ .ask strong{display:block;margin-bottom:.38rem}
+ .plan{padding:1rem}
 }
-:root {
-    --black: #000;
-    --white: #F5F5F7;
-    --grey: #8E8E93;
-    --line: rgba(255, 255, 255, 0.14);
-    --cyan: #00E5FF;
-    --violet: #9B5CFF;
+@media(max-width:760px){
+ .wrap{width:calc(100% - 2.6rem);max-width:35rem}
+ nav a:not(.outline){display:none}
+ nav .outline{font-size:.875rem;padding:.63rem 1rem}
+ .wordmark{font-size:1.25rem}
+ .hero{background:radial-gradient(ellipse 65% 23% at 63% 77%,#10193688,transparent)}
+ .intro{display:block;padding:2.7rem 0 1rem}
+ .copy{width:100%}
+ h1{font-size:clamp(2rem,10.65vw,3.94rem);margin-block:.4em}
+ .lead{font-size:1.075rem;max-width:27rem}
+ .wing{position:static;transform:none;width:84%;margin:1.5rem auto .25rem;max-width:23rem}
+ .row{margin-top:1.65rem;gap:1rem 1.3rem}
+ .pill,.textlink{font-size:.925rem}
+ .pill{padding:.91rem 1.16rem;gap:.85rem}
+ .eyebrow{font-size:.69rem;letter-spacing:.068em}.location{letter-spacing:.03em;gap:.55rem}
+ .split,.plans{grid-template-columns:1fr}
+ .options span{flex-direction:column;text-align:center;font-size:.81rem;border-radius:.85rem;padding:.72rem .3rem;height:100%;gap:.45rem;text-wrap:balance}
+ .options .arr{width:1.32rem;height:1.32rem}
+ .options label{flex:1}
+ .options{gap:.4rem;margin:1.35rem 0}
+ .plan{padding:1.15rem}
+ .drawing{margin:1.15rem auto;max-width:23rem}
+ .steps li{padding-left:2.5rem}
+ .studio{align-items:start;flex-direction:column;gap:1.15rem}
+ .contact .row{gap:.6rem} #notice:empty{display:none}
+ .mail{font-size:clamp(.92rem,4.28vw,1.55rem)}
+ .block{padding-block:3.8rem}
+ .demo{padding-block:2.85rem}
+ footer .wrap{display:grid;gap:.85rem}
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--black); }
-body {
-    margin: 0;
-    background: var(--black);
-    color: var(--white);
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 1.125rem;
-    line-height: 1.5;
-    letter-spacing: -0.011em;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+@media(max-width:365px){.row{gap:1rem}.textlink,.pill{font-size:.85rem}.intro{padding-top:1.6rem}.wrap{width:calc(100% - 2rem)}.pill{padding:.85rem 1rem}.options span{font-size:.75rem}.location{font-size:.6rem}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .wing img{animation:drift 8s ease-in-out infinite alternate}
+ @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-2%) rotate(1.2deg)}}
+ .arr,.pill,a,.room,.drawing g,.options span{transition:color .24s,fill .26s,background-color .25s,transform .25s}
+ .pill:hover .arr{transform:translateY(2px)}
+ .textlink:hover .arr,.outline:hover .arr{transform:translate(2px,-2px)}
 }
-/* Film grain over everything */
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 50;
-    opacity: 0.11;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--white); outline-offset: 6px; border-radius: 2px; }
-.wrap { width: min(100% - 3rem, 80rem); margin-inline: auto; }
-.cursor {
-    display: inline-block;
-    width: 0.58em;
-    height: 0.13em;
-    margin-left: 0.06em;
-    border-radius: 0.02em;
-    background: linear-gradient(90deg, var(--cyan), var(--violet));
-}
-
-/* Opening shot */
-.open { position: relative; min-height: 100svh; display: flex; flex-direction: column; isolation: isolate; }
-.light { position: absolute; inset: 0; overflow: hidden; z-index: -1; }
-.light::before, .light::after { content: ""; position: absolute; border-radius: 50%; filter: blur(110px); }
-.light::before { width: 62vmax; height: 62vmax; right: -22vmax; top: -30vmax; background: var(--violet); opacity: 0.5; }
-.light::after { width: 46vmax; height: 46vmax; right: 6vmax; top: -30vmax; background: var(--cyan); opacity: 0.3; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 1.5rem; }
-.wordmark { font-weight: 600; font-size: 1.3rem; letter-spacing: -0.035em; line-height: 1; text-decoration: none; }
-.top .links { display: flex; gap: clamp(1.1rem, 3vw, 2rem); }
-.top .wordmark, .top a.talk { white-space: nowrap; }
-.top a.talk { font-size: 0.975rem; font-weight: 500; text-decoration: none; padding: 0.3rem 0; }
-.top a.talk:hover { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
-.statement { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 4rem clamp(3.5rem, 9vh, 7rem); }
-h1 {
-    margin: 0;
-    font-weight: 600;
-    font-size: clamp(3rem, 9.6vw, 9.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.06em;
-    max-width: 12ch;
-    text-wrap: balance;
-}
-/* "Outlook" is set in Selawik, Microsoft's open-source stand-in for Segoe UI (SIL OFL), in Microsoft blue */
-.outlook { white-space: nowrap; }
-.outlook svg { height: 0.9385em; width: auto; vertical-align: -0.2104em; margin-inline: 0.03em 0.01em; fill: #2899F5; stroke: #2899F5; stroke-width: 44; stroke-linejoin: round; overflow: visible; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.statement p.second { max-width: none; font-size: clamp(1.5rem, 3.3vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.045em; color: var(--white); }
-.statement p.second em { font-style: normal; background: linear-gradient(90deg, #C77DFF, #FF6FAE); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em; }
-.statement p.second + p { margin-top: 1.1rem; }
-.statement p { margin: clamp(1.75rem, 4vw, 3rem) 0 0; max-width: 30rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.4; letter-spacing: -0.02em; color: var(--grey); }
-
-/* Four title cards */
-.card { border-top: 1px solid var(--line); padding-block: clamp(3rem, 8vw, 7rem) clamp(3.5rem, 9vw, 8rem); }
-.card h2 {
-    margin: 0 0 0 -0.045em;
-    font-weight: 600;
-    font-size: clamp(5.5rem, 25vw, 25rem);
-    line-height: 0.82;
-    letter-spacing: -0.075em;
-    background: linear-gradient(180deg, #FFFFFF 30%, rgba(255, 255, 255, 0.16) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    padding-bottom: 0.14em;
-}
-.card p { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0 auto; max-width: 31rem; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.35; letter-spacing: -0.025em; }
-/* A longer name runs smaller so it stays on one line */
-.card.long h2 { font-size: clamp(3.6rem, 16.6vw, 16.6rem); }
-.card p span { display: block; margin-top: 0.7em; color: var(--grey); font-size: 0.78em; line-height: 1.5; letter-spacing: -0.012em; }
-
-/* White paper */
-.paper { border-top: 1px solid var(--line); padding-block: clamp(3.5rem, 9vw, 8rem); }
-.paper .kicker { margin: 0 0 1.4rem; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); }
-.paper h2 { margin: 0; max-width: 16ch; font-weight: 600; font-size: clamp(2.4rem, 6.4vw, 5.6rem); line-height: 0.98; letter-spacing: -0.055em; text-wrap: balance; }
-.paper h2 a { text-decoration: none; }
-.paper p { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; max-width: 34rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.4; letter-spacing: -0.02em; color: var(--grey); }
-.paper .go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; max-width: none; }
-.btn { display: inline-block; padding: 0.8em 1.35em; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #05060A; font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1; text-decoration: none; }
-.btn:hover { filter: brightness(1.12); }
-.price h2 { max-width: 14ch; }
-.price p { max-width: 38rem; }
-.paper .pdf { color: var(--white); font-size: 1rem; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
-
-/* Closing shot */
-.close { position: relative; border-top: 1px solid var(--line); padding-block: clamp(5rem, 14vw, 12rem) clamp(4rem, 9vw, 7rem); isolation: isolate; overflow: hidden; }
-.close::before { content: ""; position: absolute; z-index: -1; width: 70vmax; height: 40vmax; left: 50%; bottom: -30vmax; transform: translateX(-50%); border-radius: 50%; filter: blur(120px); background: linear-gradient(90deg, var(--cyan), var(--violet)); opacity: 0.4; }
-.close h2 { margin: 0; font-weight: 600; font-size: clamp(2.4rem, 6.4vw, 5.6rem); line-height: 0.98; letter-spacing: -0.055em; }
-.close h2 > span { display: block; text-wrap: balance; }
-.close h2 em { font-style: normal; background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
-.close p { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; max-width: 30rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.4; letter-spacing: -0.02em; color: var(--grey); }
-.close p b { color: var(--white); font-weight: 600; }
-.close p.go { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
-.close a.mail { display: inline-block; margin-top: clamp(2.5rem, 5vw, 4rem); font-weight: 600; font-size: clamp(1.25rem, 3.4vw, 2.75rem); letter-spacing: -0.04em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
-.close a.mail:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.14em; }
-
-footer { border-top: 1px solid var(--line); padding-block: 1.75rem 2.5rem; font-size: 0.85rem; line-height: 1.5; color: var(--grey); }
-footer p { margin: 0 0 0.35rem; max-width: 56rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-    .light::before { animation: drift 22s ease-in-out infinite alternate; }
-    .light::after { animation: drift 28s ease-in-out infinite alternate-reverse; }
-    h1 { animation: arrive 1400ms cubic-bezier(.2, .7, .1, 1) both; }
-    .statement p { animation: arrive 1400ms cubic-bezier(.2, .7, .1, 1) 900ms both; }
-    .statement p.second { animation-delay: 500ms; }
-    .close .cursor { animation: blink 1.1s steps(1) infinite; }
-    /* Card explainers arrive as they scroll into view: the line first, the detail a beat later */
-    .js .card p { opacity: 0; transform: translateY(1.4rem); filter: blur(12px); transition: opacity 1100ms cubic-bezier(.2, .7, .1, 1), transform 1100ms cubic-bezier(.2, .7, .1, 1), filter 1100ms cubic-bezier(.2, .7, .1, 1); }
-    .js .card p span { opacity: 0; transition: opacity 1100ms cubic-bezier(.2, .7, .1, 1) 350ms; }
-    .js .card.in p { opacity: 1; transform: none; filter: none; }
-    .js .card.in p span { opacity: 1; }
-}
-@keyframes drift { to { transform: translate(-9vmax, 7vmax) scale(1.12); } }
-@keyframes arrive { from { opacity: 0; transform: translateY(0.3em); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes blink { 50% { opacity: 0; } }
-
-@media (max-width: 40rem) {
-    .card p { margin-left: 0; }
-    .top { gap: 1rem; }
-    .top .links { gap: 1rem; }
-    .top a.talk { font-size: 0.9rem; }
-}
-@media (max-width: 22rem) {
-    .top a.talk[href="#contact"] { display: none; }
-}
+@media(forced-colors:active){.grad{color:CanvasText}.options input:checked+span{outline:2px solid Highlight}.drawing .room{stroke:CanvasText}}
 </style>
 </head>
 <body>
-<header class="open">
-    <div class="light" aria-hidden="true"></div>
-    <div class="wrap top">
-        <a class="wordmark" href="/" aria-label="Dobson Development, home">dobson_dev<span class="cursor" aria-hidden="true"></span></a>
-        <nav class="links" aria-label="Site"><a class="talk" href="/white-paper/">White paper</a><a class="talk" href="#contact">Get in touch</a></nav>
-    </div>
-    <div class="wrap statement">
-        <h1>Change your <span class="outlook"><svg viewBox="0 -1491 7311 1922" aria-hidden="true" focusable="false"><path d="M1447 -712C1450 -1136 1198 -1457 770 -1457C348 -1457 92 -1136 92 -712C92 -290 348 25 770 25C1198 25 1447 -290 1447 -712ZM276 -712C276 -1063 449 -1296 770 -1296C1089 -1296 1260 -1063 1260 -712C1261 -364 1089 -135 770 -135C449 -135 276 -364 276 -712Z M2404 -189 2374 -362C2374 -181 2244 -130 2113 -130C1890 -130 1852 -274 1852 -419V-973H1688V-368C1688 -175 1779 22 2077 22C2289 22 2404 -118 2404 -189ZM2625 -28C2573 -122 2539 -223 2538 -330L2374 -328C2374 -198 2416 -75 2480 39ZM2538 -974H2374V-328L2538 -211Z M3343 18V-129C3314 -125 3275 -122 3252 -122C3131 -122 3076 -218 3076 -302V-1323H2922V-273C2922 -114 3018 24 3211 24C3234 24 3300 22 3343 18ZM3344 -828V-973C3344 -973 2746 -973 2746 -973V-828C2746 -828 3344 -828 3344 -828Z M3727 0V-1516H3563V0Z M4994 -483C4997 -793 4800 -998 4498 -998C4191 -998 3988 -793 3988 -483C3988 -177 4191 25 4498 25C4797 25 4994 -177 4994 -483ZM4162 -483C4163 -698 4297 -840 4498 -840C4687 -840 4815 -698 4820 -483C4816 -272 4688 -133 4498 -133C4294 -133 4161 -272 4162 -483Z M6194 -483C6197 -793 6000 -998 5698 -998C5391 -998 5188 -793 5188 -483C5188 -177 5391 25 5698 25C5997 25 6194 -177 6194 -483ZM5362 -483C5363 -698 5497 -840 5698 -840C5887 -840 6015 -698 6020 -483C6016 -272 5888 -133 5698 -133C5494 -133 5361 -272 5362 -483Z M7242 -974 7077 -1000 6693 -594C6641 -540 6600 -461 6578 -427V-336L6597 -262ZM6623 0V-1516H6459V0ZM7285 2 6910 -624 6799 -507 7103 2Z"/></svg><span class="sr">Outlook</span></span> on IT.</h1>
-        <p class="second">Run your business on the tech you <em>love.</em></p>
-        <p>Mac, Claude and Google. Managed for A$99 per person per month, plus GST.</p>
-    </div>
+<a class="skip" href="#demo">Skip to interactive example</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <path id="ne" d="M5 19 19 5M6 5h13v13"/>
+ <path id="down" d="M12 3v17m-7-7 7 7 7-7"/>
+ </defs>
+</svg>
+<header class="hero" id="top">
+ <div class="wrap top">
+  <a class="wordmark" aria-label="Dobson Development home" href="#top">dobson_dev</a>
+  <nav aria-label="Main"><a href="#demo">Live demo</a><a href="#offer">How it works</a><a class="outline" href="#contact">Get a quote <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a></nav>
+ </div>
+ <div class="wrap intro">
+  <div class="copy">
+   <p class="eyebrow location">Dobson Development · Sunshine Coast</p>
+   <h1>We build online<br><span class="grad">comparison tools.</span></h1>
+   <p class="lead">Your customers pick what matters to them and see how two of your products compare, side by side.</p>
+   <div class="row">
+    <a class="pill" href="#demo">Try the demo <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a>
+    <a class="textlink" href="#contact">Get a quote <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a>
+   </div>
+  </div>
+  <div class="wing"><img src="crane.jpg" fetchpriority="high" width="1402" height="1122" alt=""></div>
+ </div>
 </header>
-
 <main>
-    <section class="card">
-        <div class="wrap">
-            <h2>Mac</h2>
-            <p>Premium aerospace grade alloy computers.<span>Retire the daggy Dells from your office and replace them with the computer that your staff would choose for themselves. Familiar keyboard shortcuts come preinstalled to ensure continuity.</span></p>
-        </div>
-    </section>
-    <section class="card">
-        <div class="wrap">
-            <h2>Claude</h2>
-            <p>A brilliant colleague at every desk.<span>Claude thinks, writes, plans and builds alongside your team. We set it up properly, connect it to the tools you already run, and train your people to get the best from it.</span></p>
-        </div>
-    </section>
-    <section class="card">
-        <div class="wrap">
-            <h2>Google</h2>
-            <p>Life after Outlook.<span>Gmail, Calendar, Drive, Docs, Meet and Chat, the tools your team already knows, with Gemini built in for the quick jobs. Every mailbox and file is moved across for you.</span></p>
-        </div>
-    </section>
+<section class="block demo" tabindex="-1" id="demo" aria-labelledby="example" data-scene="work">
+ <div class="wrap">
+  <p class="eyebrow">Live demo &nbsp;/&nbsp; Home builders</p>
+  <h2 id="example">Which floor plan suits you?</h2>
+  <p class="sub">Choose what matters to your family. See the trade-offs in two sample homes.</p>
+  <fieldset class="options">
+   <legend class="sr">Choose a scenario to compare both homes</legend>
+   <label><input type="radio" name="scene" value="work" checked><span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 19h20"/></svg>Working from home</span></label>
+   <label><input type="radio" name="scene" value="guests"><span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V5m20 14v-7a3 3 0 0 0-3-3h-8v6M2 15h20"/><circle cx="6.5" cy="10.5" r="2.2"/></svg>Overnight guests</span></label>
+   <label><input type="radio" name="scene" value="kids"><span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10v1m8-1v1m-7 4q3 3 6 0M14 4q-5 0-3 3"/></svg>Young children</span></label>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+  <div class="plans">
+<article class="plan"><h3><span class="letter">A</span> Banksia</h3>
+<svg class="drawing" viewBox="0 0 478 268" aria-hidden="true" focusable="false">
+<defs>
+ <g id="bed" class="furn">
+  <rect width="61" height="53" rx="2"/><rect x="5" y="4" width="23" height="10" rx="2"/><rect x="33" y="4" width="23" height="10" rx="2"/><path d="M0 19h61M0 23h61"/>
+  <path d="M-19 1h15v15h-15zM65 1h15v15H65z"/>
+ </g>
+ <g id="single" class="furn">
+  <rect width="35" height="53" rx="2"/><rect x="5" y="4" width="25" height="9" rx="1"/><path d="M0 17h35M0 21h35M39 1h15v15H39z"/>
+ </g>
+ <g id="bath" class="furn">
+  <rect width="53" height="25" rx="3"/><rect x="4" y="4" width="45" height="17" rx="8"/><path d="M26 35h24v15H26zM3 36h14v12q-7 9-14 0Z"/><ellipse cx="38" cy="42" rx="8" ry="4"/>
+ </g>
+ <g id="desk" class="furn">
+  <rect width="61" height="24" rx="2"/><rect x="18" y="3" width="25" height="5" rx="1"/><rect x="21" y="13" width="19" height="7" rx="1"/>
+  <rect x="20" y="28" width="22" height="18" rx="5"/><path d="M20 39q11 5 22 0"/>
+ </g>
+ <g id="sofa" class="furn">
+  <rect width="94" height="34" rx="6"/><path d="M10 0v24h74V0M47 0v24M10 24v10m74-10v10"/><rect x="17" y="-32" width="60" height="20" rx="7"/>
+ </g>
+ <g id="kitchen" class="furn">
+  <path d="M0 0h17v47h86v18H0Z"/><rect x="27" y="50" width="23" height="12" rx="3"/><path d="M38 50v12"/><rect x="44" y="4" width="58" height="22" rx="2"/>
+  <circle cx="75" cy="56" r="6"/><circle cx="90" cy="56" r="4"/>
+ </g>
+ <g id="table" class="furn">
+  <rect x="10" width="67" height="40" rx="5"/><path d="M16 0v-10h21V0m12 0v-10h21V0M16 40v10h21V40m12 0v10h21V40M10 10H0v20h10M77 10h10v20H77"/>
+ </g>
+ <path id="walls" class="frame" d="M4 112V4H474V264H4V150M4 112h80m30 0h38V4m0 108h59m29 0h27V4m0 108h24m29 0h28V4m0 108h27m29 0h70"/>
+ <path id="doors" fill="none" stroke="#959bb0" stroke-width="1.3" d="M4 150h38a38 38 0 0 0-38-38m80 0V82a30 30 0 0 1 30 30m97 0V83a29 29 0 0 1 29 29m51 0V83a29 29 0 0 1 29 29m84 0V83a29 29 0 0 0-29 29"/>
+ <path id="glass" stroke="#20232d" stroke-width="4" d="M46 4h63m72 0h52m51 0h36m61 0h61M50 264h62m61 0h81m42 0h121"/>
+ <path id="windows" stroke="#8b92a6" stroke-width="1" d="M46 4h63m72 0h52m51 0h36m61 0h61M50 264h62m61 0h81m42 0h121"/>
+</defs>
 
-    <section class="paper price" id="price">
-        <div class="wrap">
-            <p class="kicker">Mac + Claude + Google Managed Support</p>
-            <h2>A$99 per person per month, plus GST.</h2>
-            <p>Licences and licence management: A$28.57 per person for a team of 10, covering Google Workspace, 1Password for every login and backup. Claude Team is billed to you by Anthropic at US$20.00 per person per month on annual billing.</p>
-        </div>
-    </section>
-
-    <section class="paper">
-        <div class="wrap">
-            <p class="kicker">Free white paper</p>
-            <h2><a href="/white-paper/">The case for a business without Windows</a></h2>
-            <p>Outages, price rises and the 2026 privacy changes, then the Mac, Claude and Google workplace that answers all three. Read it here or take the PDF with you.</p>
-            <p class="go"><a class="btn" href="/white-paper/">Read the white paper</a><a class="pdf" href="/white-paper/change-your-outlook-on-it.pdf" download>Download the PDF</a><a class="pdf" href="#contact">Get my free move plan</a></p>
-        </div>
-    </section>
-
-    <section class="close" id="contact">
-        <div class="wrap">
-            <h2><span>Microsoft <em>sucks.</em></span> <span>Switch to something better<i class="cursor" aria-hidden="true"></i></span></h2>
-            <p><b>Send us your app list. Get your move plan free.</b> Tell us the programs your team uses and how many people you have. We reply with a one-page plan: what moves, how long it takes and what it costs.</p>
-            <p class="go"><a class="btn" href="mailto:richard@dobsondevelopment.com.au?subject=My%20app%20list&amp;body=How%20many%20people%3A%0A%0APrograms%20we%20use%3A%0A">Get my free move plan</a></p>
-            <a class="mail" href="mailto:richard@dobsondevelopment.com.au?subject=My%20app%20list&amp;body=How%20many%20people%3A%0A%0APrograms%20we%20use%3A%0A">richard@dobsondevelopment.com.au</a>
-        </div>
-    </section>
+<g class="kids"><rect class="room" x="8" y="8" width="140" height="100"/><use href="#bed" transform="translate(47 17) scale(1)"/><text x="65" y="92">Main</text></g><g class="kids"><rect class="room" x="156" y="8" width="107" height="100"/><use href="#single" transform="translate(183 17) scale(1)"/><text x="188" y="92">Child</text></g><g class=""><rect class="room" x="271" y="8" width="73" height="100"/><use href="#bath" transform="translate(285 16) scale(0.83)"/><text x="307" y="76">Bath</text></g><g class="work guests"><rect class="room" x="352" y="8" width="118" height="100"/><use href="#desk" transform="translate(379 20) scale(1)"/><path class="furn" d="M450 19h12v48h-12zM454 19v48"/><text x="435" y="93">Study</text></g><g class=""><rect class="room" x="8" y="154" width="132" height="106"/><use href="#kitchen" transform="translate(15 189) scale(1)"/><text x="83" y="177">Kitchen</text></g><g class=""><rect class="room" x="140" y="154" width="109" height="106"/><use href="#table" transform="translate(154 199) scale(0.91)"/><text x="196" y="177">Dining</text></g><g class=""><rect class="room" x="249" y="154" width="221" height="106"/><use href="#sofa" transform="translate(311 218) scale(1.05)"/><text x="361" y="177">Living</text></g><use href="#walls"/><use href="#doors"/><use href="#glass"/><use href="#windows"/></svg>
+<p id="planA">Close the study door for a call. When family comes to stay, the study doubles as the guest room.</p></article>
+<article class="plan"><h3><span class="letter">B</span> Wattle</h3>
+<svg class="drawing" viewBox="0 0 478 268" aria-hidden="true" focusable="false">
+<g class="kids"><rect class="room" x="8" y="8" width="140" height="100"/><use href="#bed" transform="translate(47 17) scale(1)"/><text x="65" y="92">Main</text></g><g class="guests"><rect class="room" x="156" y="8" width="107" height="100"/><use href="#bed" transform="translate(183 17) scale(0.89)"/><text x="186" y="92">Guest</text></g><g class=""><rect class="room" x="271" y="8" width="73" height="100"/><use href="#bath" transform="translate(285 16) scale(0.83)"/><text x="307" y="76">Bath</text></g><g class="kids"><rect class="room" x="352" y="8" width="118" height="100"/><use href="#single" transform="translate(388 16) scale(1)"/><text x="434" y="93">Child</text></g><g class=""><rect class="room" x="8" y="154" width="132" height="106"/><use href="#kitchen" transform="translate(15 189) scale(1)"/><text x="83" y="177">Kitchen</text></g><g class=""><rect class="room" x="140" y="154" width="109" height="106"/><use href="#table" transform="translate(154 199) scale(0.91)"/><text x="196" y="177">Dining</text></g><g class=""><rect class="room" x="249" y="154" width="125" height="106"/><use href="#sofa" transform="translate(265 220) scale(0.97)"/><text x="311" y="177">Living</text></g><g class="work"><rect class="room" x="374" y="154" width="96" height="106"/><use href="#desk" transform="translate(391 193) scale(1)"/><text x="420" y="177">Desk</text></g><use href="#walls"/><use href="#doors"/><use href="#glass"/><use href="#windows"/></svg>
+<p id="planB">Your desk is in the living area. You can keep an eye on the kids, but there’s no door to close when the TV is on.</p></article>
+  </div>
+  <p class="ask"><strong>Ask the builder</strong><span id="question">Where could I take a private call when we have guests?</span></p>
+  </div>
+  <noscript><p>Turn on JavaScript to switch scenarios. The plans above show working from home.</p></noscript>
+ </div>
+</section>
+<section id="offer" class="wrap block split" aria-labelledby="how">
+ <div>
+  <p class="eyebrow">What you get</p>
+  <h2 id="how">A comparison page<br>you can share.</h2>
+  <p class="sub">Start with two products your customers often weigh up. Two floor plans, two boats or two service packages.</p>
+  <div class="row"><a href="#contact" class="textlink">Get a fixed quote <svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a></div>
+ </div>
+ <ol class="steps">
+  <li><h3>Send us two options</h3><p>Send two links or brochures. Tell us what usually tips the decision one way or the other.</p></li>
+  <li><h3>Get a fixed price</h3><p>We send you a written quote that sets out what the page will compare and how much it will cost.</p></li>
+  <li><h3>Share the link</h3><p>We build the page and send you a link to try with customers. Adding it to your website is a separate quote.</p></li>
+ </ol>
+</section>
+<section class="block contact" tabindex="-1" id="contact" aria-labelledby="talk">
+ <div class="wrap">
+  <p class="eyebrow">Talk to Richard Dobson</p>
+  <h2 id="talk">What should we compare?</h2>
+  <p class="sub">Email me the two options for a quote. If you’re on the Sunshine Coast, we can talk it through over coffee.</p>
+  <div class="row">
+   <a class="mail" id="mail" href="mailto:richard@dobsondevelopment.com.au?subject=Quote%20for%20a%20comparison%20page&amp;body=Hi%20Richard%2C%0D%0A%0D%0ACould%20you%20quote%20a%20comparison%20page%20for%20these%20two%20options%3F%0D%0A%0D%0A1.%20%0D%0A2.%20%0D%0A%0D%0AWhat%20matters%20to%20our%20customers%3A%20">richard@dobsondevelopment.com.au</a>
+   <button id="copy" type="button" title="Copy email address" aria-label="Copy email address" hidden><svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><rect width="12" height="14" x="8" y="8" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v1"/></svg></button>
+   <span role="status" id="notice"></span>
+  </div>
+ </div>
+</section>
 </main>
-
-<footer>
-    <div class="wrap">
-        <p>&copy; 2026 Dobson Development Pty Ltd. ABN 43 688 593 606. Queensland, Australia.</p>
-        <p>Mac, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Claude, Google, Gmail, Gemini and 1Password are trademarks of their owners. Dobson Development is an independent business.</p>
-    </div>
-</footer>
+<aside class="wrap studio" aria-label="More from Dobson Development">
+ <p><b>Also from Dobson Development.</b> Magpie shows how data breaches can lead to identity fraud.</p>
+ <a class="textlink" href="/cyber/">Explore Magpie <svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
+</aside>
+<footer><div class="wrap">
+ <a class="wordmark" aria-label="Dobson Development, back to top" href="#top">dobson_dev</a>
+ <p>© 2026 Dobson Development Pty Ltd &nbsp;·&nbsp; ABN 43 688 593 606 &nbsp;·&nbsp; Queensland, Australia</p>
+</div></footer>
 <script>
-/* Reveal each card's explainer once, when it scrolls into view (or has already been passed) */
-(function () {
-    var waiting = Array.prototype.slice.call(document.querySelectorAll('.card'));
-    var queued = false;
-    function check() {
-        queued = false;
-        var line = window.innerHeight * 0.86;
-        waiting = waiting.filter(function (c) {
-            var t = c.querySelector('p');
-            if (!t || t.getBoundingClientRect().top < line) { c.classList.add('in'); return false; }
-            return true;
-        });
-        if (!waiting.length) { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); }
-    }
-    function ask() { if (!queued) { queued = true; window.requestAnimationFrame(check); } }
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    check();
+(function(){
+ const byId = id => document.getElementById(id);
+ const demo = byId('demo');
+ const fields = ['planA','planB','question'].map(byId);
+ const comparisons = {
+   work:fields.map(node => node.textContent),
+   guests:[
+     'The study becomes a guest room. A visitor can shut the door, but you’ll need somewhere else to work.',
+     'Guests have their own bedroom next to the bathroom. Your desk stays available in the living area.',
+     'Can a guest leave the bed set up for a week without disrupting our routine?'
+   ],
+   kids:[
+     'The bedrooms share a wall. It’s a short walk for a midnight wake-up, though an early riser might wake you too.',
+     'The guest room and bathroom sit between the bedrooms. There’s more privacy and a longer walk at night.',
+     'Could we reach the kids at night without walking past the guest room?'
+   ]
+ };
+ function compare() {
+   const scene = demo.querySelector('input:checked').value;
+   demo.dataset.scene = scene;
+   fields.forEach((node, i) => {node.textContent = comparisons[scene][i];});
+ }
+ demo.addEventListener('change',compare);
+ window.addEventListener('pageshow',compare);
+ const copy = byId('copy');
+ if(navigator.clipboard && navigator.clipboard.writeText) {
+   copy.hidden = false;
+   copy.addEventListener('click',async function(){
+     try{await navigator.clipboard.writeText(byId('mail').textContent);byId('notice').textContent='Email copied';}
+     catch(e){byId('notice').textContent='Select the address to copy it manually.';}
+   });
+ }
 })();
-/* Retire the old site's offline cache for returning visitors */
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
-}
-if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {}); }
 </script>
 </body>
 </html>
