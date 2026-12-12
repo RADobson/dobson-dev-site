@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b12">
-<title>Australian cyber incident tracker | Dobson Development</title>
-<meta name="description" content="Explore reports on Australian cyber incidents, trace possible data exposure and practise spotting scams. No personal details needed.">
+<meta name="theme-color" content="#09171f">
+<title>Magpie · Australian breach and scam guide | Dobson Development</title>
+<meta name="description" content="Check Australian data breaches, get help after a suspicious message and play Spot the trick. No personal details needed.">
 <link rel="canonical" href="https://dobsondevelopment.com.au/cyber/">
-<meta property="og:title" content="Australia’s cyber incidents · Interactive map">
+<meta property="og:title" content="Magpie · Australian breach and scam guide">
 <meta property="og:description" content="Explore a growing collection of Australian cyber incident timelines. Check reported data types, get practical help and try the scam quiz.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
-<link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2052%2048%22%20width%3D%2248%22%20height%3D%2244%22%3E%3Cpath%20d%3D%22M17%204Q41-4%2048%2022L48%2042Q36%2034%2023%2045L16%2030L7%2023Z%22%20fill%3D%22%23ffcf6d%22/%3E%3Cpath%20fill%3D%22%23ddfff7%22%20d%3D%22M32%204Q45%208%2046%2020L50%2030Q42%2024%2036%2034L27%2041%2015%2031Z%22/%3E%3Cpath%20fill%3D%22%23111f32%22%20d%3D%22M11%2021Q13%203%2029%205Q40%206%2039%2017L31%2028%2034%2033%2024%2041%2014%2029Z%22/%3E%3Cpath%20d%3D%22M34%2026Q45%2020%2051%2037L34%2033Z%22%20fill%3D%22%2376e3ba%22/%3E%3Cpath%20d%3D%22M0%2026Q7%2020%2015%2020L21%2024%209%2028Z%22%20fill%3D%22%23f2fff6%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%225%22%20fill%3D%22%23ffbc70%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2216%22%20r%3D%221%22%20fill%3D%22white%22/%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -571,18 +571,340 @@ dialog:has(.chron),dialog:has(.casehead){width:min(95%,42rem);max-height:91dvh}
 @media(max-width:455px){.trails .score{display:none}}
 
 @media(min-width:711px){.event time{max-width:5rem}}
+#practiceView{--mp-mint:#76f3cd;--mp-gold:#ffce78;--mp-quiet:#bbcae1;--mp-edge:#2d4058;max-width:66rem;margin-inline:auto;scroll-margin-top:1rem}
+#practiceView svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#practiceView button,#practiceView a{min-height:44px;line-height:1.35}
+#practiceView button:focus-visible,#practiceView a:focus-visible{outline:3px solid var(--mp-gold);outline-offset:3px}
+#practiceView h2{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:630;letter-spacing:-.042em;line-height:1.18;margin:.5rem 0 0;outline:0}
+#practiceView p{color:var(--mp-quiet);line-height:1.55;margin-top:.45rem;font-size:1rem}
+#practiceView .mpBoard{background:radial-gradient(ellipse at 13% 70%,#14384a77,transparent 55%),#0e1727;border-radius:1.32rem;border:1px solid var(--mp-edge);overflow:hidden}
+#practiceView .mpTop,#practiceView .mpBase,#practiceView .mpMeter,#practiceView .mpSender,#practiceView .mpRow,#practiceView .mpRecap strong,#practiceView .mpSource,#practiceView .mpBase a,#practiceView .mpHint,#practiceView .mpNext{display:flex;align-items:center;gap:.6rem}
+#practiceView .mpTop,#practiceView .mpBase{justify-content:space-between;flex-wrap:wrap}
+#practiceView .mpTop{padding:1rem clamp(1rem,3.1vw,2.1rem);border-bottom:1px solid var(--mp-edge);background:#151f32}
+#practiceView .mpDaily{font-size:1.08rem;font-weight:580;letter-spacing:-.024em}
+#practiceView .mpMeter{color:#7d91ae;gap:.34rem}
+#practiceView .mpMeter b{color:var(--ink);font:600 .87rem var(--mono);margin-left:.36rem}
+#practiceView .mpMeter span{display:block;line-height:1}
+#practiceView .mpMeter .mpCurrent{color:var(--mp-mint)}
+#practiceView .mpMeter .mpGold{color:var(--mp-gold);filter:drop-shadow(0 0 4px #ffcf7240)}
+#practiceView .mpMeter svg{height:1.45rem;width:1.45rem}
+#practiceView .mpBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:1.35rem clamp(1.7rem,4vw,3.4rem);padding:clamp(1.5rem,4vw,3.3rem);align-items:center}
+#practiceView .mpPrompt{grid-area:1/2;align-self:end}
+#practiceView .mpLabel{font:600 .78rem/1.5 var(--mono);color:var(--mp-mint);text-transform:uppercase;letter-spacing:.075em}
+#practiceView .mpSteps{grid-area:2/2;align-self:start}
+#practiceView .mpPhone{grid-area:1/1/3/2;background:#080e19;border-radius:1.85rem;padding:.55rem 1.1rem 1rem;border:1px solid #43566e;box-shadow:0 15px 35px #05071055,inset 0 0 0 4px #1d2a3d;max-width:27rem;width:100%;justify-self:center}
+#practiceView .mpSender{padding:.7rem .18rem .88rem;border-bottom:1px solid #29354a}
+#practiceView .mpSender span{display:grid;place-items:center;border-radius:50%;height:2.45rem;width:2.45rem;flex:none;background:linear-gradient(140deg,#376587,#213357);color:#cbf3ff}
+#practiceView .mpSender b{font-weight:610;letter-spacing:-.026em;font-size:1.06rem}
+#practiceView .mpSender small{margin-left:auto;color:var(--mp-quiet);font-size:.82rem}
+#practiceView .mpBubbles,#practiceView .mpOptions{display:grid;gap:.68rem;margin-top:1rem}
+#practiceView .mpBubbles button,#practiceView .mpOptions button{display:flex;align-items:center;gap:.72rem;text-align:left;padding:.86rem .94rem;border:1px solid #40536c;border-radius:.92rem;background:#1b2b42;color:var(--ink);font-size:1rem;line-height:1.42;font-weight:470;opacity:1}
+#practiceView .mpBubbles button{border-radius:1.15rem 1.15rem 1.15rem .27rem;background:#1a273c}
+#practiceView .mpBubbles button span,#practiceView .mpOptions button span{display:grid;place-items:center;flex-shrink:0;border-radius:50%;width:1.65rem;height:1.65rem;background:#304663;color:#cbdeff;font:600 .86rem var(--mono)}
+#practiceView .mpBubbles button:not(:disabled):hover,#practiceView .mpOptions button:not(:disabled):hover{border-color:var(--mp-mint);background:#213e4d}
+#practiceView .mpBubbles button:disabled{color:#b2c1d4;background:#111c2b;border-color:#263447}
+#practiceView .mpBubbles button.mpHit{border-color:var(--mp-mint);color:#effffa;background:#133536}
+#practiceView .mpBubbles .mpHit span{color:#08302a;background:var(--mp-mint)}
+#practiceView .mpBubbles button.mpMiss,#practiceView .mpOptions button.mpMiss{background:#3c3024;border-color:var(--mp-gold)}
+#practiceView .mpDemo{color:#a7b9d0;text-align:center;font-size:.8rem;margin-top:1rem}
+#practiceView .mpHint,#practiceView .mpReplay{font-size:.94rem;font-weight:555;color:var(--mp-gold);text-decoration:underline;text-decoration-color:#876d46;text-underline-offset:.27rem}
+#practiceView .mpFeedback{display:flex;gap:.56rem;color:var(--mp-mint)}
+#practiceView .mpFeedback svg{margin-top:.17rem}
+#practiceView .mpFeedback p,#practiceView .mpSafe p{font-size:.96rem;margin-top:.22rem}
+#practiceView .mpSafe{padding-left:1rem;border-left:2px solid var(--mp-gold);margin-top:1.12rem}
+#practiceView .mpSafe b{color:var(--mp-gold)}
+#practiceView .mpSource,#practiceView .mpBase a{font-size:.9rem;gap:.3rem;color:var(--mp-mint);width:fit-content;text-decoration:underline;text-decoration-color:#377c74;text-underline-offset:4px}
+#practiceView .mpSource svg,#practiceView .mpBase svg{width:.98rem;height:.98rem}
+#practiceView .mpTip:not(:empty){margin:.86rem 0 .35rem;border-left:2px solid var(--mp-gold);padding:.15rem 0 .15rem .9rem;color:#ffdea6;font-size:.96rem}
+#practiceView .mpNext{background:var(--mp-mint);color:#071f25;border-radius:.82rem;font-size:1rem;font-weight:650;padding:.75rem 1rem;justify-content:center;min-height:48px}
+#practiceView .mpNext:hover{background:#b0ffed}
+#practiceView .mpSteps .mpNext{margin-top:.8rem;width:100%}
+#practiceView .mpBase{color:#a8bad2;font-size:.87rem;padding-top:.65rem}
+#practiceView .mpFinish{text-align:center;padding:clamp(1.3rem,3.5vw,3rem)}
+#practiceView .mpWings{display:flex;justify-content:center;gap:.4rem;color:var(--mp-gold);margin-bottom:.88rem}
+#practiceView .mpWings svg{width:2rem;height:2rem;transform:rotate(-14deg);filter:drop-shadow(0 0 8px #f8bd5655)}
+#practiceView .mpRecap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.92rem;margin:1.6rem 0;text-align:left}
+#practiceView .mpRecap>div{background:#0a1221;border:1px solid var(--mp-edge);padding:1rem 1.02rem .4rem;border-radius:1rem;display:flex;flex-direction:column}
+#practiceView .mpRecap strong svg{color:var(--mp-mint)}
+#practiceView .mpRecap p{flex:1;font-size:.95rem}
+#practiceView .mpRow{justify-content:center;gap:1.3rem;flex-wrap:wrap}
+#practiceView .mpSmall{font-size:.84rem;margin-top:1.1rem;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+  #practiceView .mpHit span,#practiceView .mpWings svg{animation:mp-feather-in .33s ease-out}
+  @keyframes mp-feather-in{0%{transform:translateY(8px) rotate(-55deg) scale(.6);opacity:.2}70%{transform:translateY(-2px) scale(1.1)}}
+}
+@media(max-width:760px){
+  #practiceView{max-width:33rem}
+  #practiceView .mpBody{display:flex;flex-direction:column;align-items:stretch;gap:1rem;padding:1.25rem}
+  #practiceView .mpPrompt,#practiceView .mpSteps{align-self:stretch}
+  #practiceView .mpPhone{max-width:none}
+  #practiceView .mpRecap{grid-template-columns:1fr;margin:1.12rem 0}
+  #practiceView .mpSender{padding:.38rem .1rem .56rem}
+  #practiceView .mpSender span{height:2rem;width:2rem}
+  #practiceView .mpDemo{margin-top:.7rem}
+  #practiceView .mpBubbles{gap:.5rem;margin-top:.7rem}
+  #practiceView .mpBubbles button,#practiceView .mpOptions button{padding:.61rem .67rem;font-size:.98rem;gap:.6rem}
+  #practiceView .mpHint{margin:auto}
+  #practiceView .mpTip:not(:empty){margin-top:.3rem}
+}
+@media(max-width:480px){
+  #practiceView .mpDaily{font-size:.94rem}
+  #practiceView .mpMeter{gap:.16rem}
+  #practiceView .mpMeter svg{width:1.14rem;height:1.14rem}
+  #practiceView .mpTop{padding:.8rem .84rem}
+  #practiceView .mpBody{padding:1rem .8rem;gap:.88rem}
+  #practiceView .mpPhone{padding:.55rem .76rem .68rem;border-radius:1.25rem}
+  #practiceView .mpPrompt p{font-size:.95rem}
+  #practiceView .mpSender b{font-size:.94rem}
+  #practiceView .mpLabel{font-size:.72rem}
+  #practiceView .mpBase,#practiceView .mpRow{justify-content:center;gap:.1rem}
+  #practiceView .mpRow .mpNext{width:100%}
+  #practiceView .mpRecap>div{padding:.82rem .86rem .28rem}
+}
+
+.firstaid{--mint:#79efc7;--gold:#ffcf84;color:#edf4ff;overflow-wrap:anywhere}
+.firstaid a{color:var(--mint);text-decoration:underline;text-decoration-color:#5b8f86;text-underline-offset:.23em}
+.firstaid .fa-back,.firstaid .fa-sources a,.firstaid summary{display:flex;align-items:center;gap:.4rem;min-height:2.8rem;color:var(--mint);font-size:.94rem;font-weight:560}
+.firstaid .fa-back{margin:-.6rem 0 .45rem;padding-right:.8rem}
+.firstaid .fa-first{padding:1rem;border:1px solid #795b36;border-radius:1rem;background:#28212a}
+.firstaid .fa-first strong{display:block;color:var(--gold);font-size:1.14rem;font-weight:650;line-height:1.28;letter-spacing:-.02em}
+.firstaid .fa-first p,.firstaid details p{font-size:.96rem;line-height:1.46;color:#f0e9e3;margin-top:.5rem}
+.firstaid h3{font-size:1.05rem;margin:1.1rem 0 .56rem}
+.firstaid .fa-options,.firstaid .fa-tasks{display:grid;gap:.43rem}
+.firstaid .fa-options button,.firstaid .fa-call,.firstaid .fa-status{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.firstaid .fa-options button,.firstaid label,.firstaid .fa-call{border:1px solid #32425d;background:#141f32;border-radius:.76rem;padding:.78rem .8rem;font-size:.96rem;line-height:1.35;min-height:3rem}
+.firstaid .fa-options button{width:100%;font-weight:530;text-align:left}
+.firstaid .fa-options button span+span{font-size:1.38rem;color:var(--mint);line-height:.9}
+.firstaid .fa-options button:hover,.firstaid label:hover,.firstaid .fa-call:hover{background:#1c3043;border-color:var(--mint)}
+.firstaid .fa-status{flex-wrap:wrap;margin:1rem 0 .6rem}
+.firstaid .fa-status h3{margin:0}
+.firstaid .fa-status span{font:500 .82rem var(--mono,monospace);color:var(--mint)}
+.firstaid label{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer}
+.firstaid label:has(:checked){background:#113332;border-color:#285c50;color:#afdbc9}
+.firstaid input[type=checkbox]{width:1.18rem;height:1.18rem;accent-color:var(--mint);margin:.09rem 0 0;cursor:pointer}
+.firstaid .fa-small,.firstaid .fa-danger{font-size:.84rem;line-height:1.4;color:#b4c5dc;margin:.72rem 0 .2rem}
+.firstaid .fa-danger{margin-top:1rem}
+.firstaid .fa-danger a{color:var(--gold);white-space:nowrap}
+.firstaid .fa-more{margin-top:.8rem}
+.firstaid .fa-call{background:#103037;color:var(--mint);border-color:#286357;margin:1rem 0 .5rem;text-decoration:none;flex-wrap:wrap;font-weight:550}
+.firstaid .fa-call b{white-space:nowrap;letter-spacing:.01em}
+.firstaid details{border-bottom:1px solid var(--line,#32425d);margin-top:.28rem}
+.firstaid summary{cursor:pointer}
+.firstaid summary:before{content:'+';font:1.3rem var(--mono,monospace)}
+.firstaid details[open] summary:before{content:'−'}
+.firstaid details p{margin:.12rem 0 .9rem}
+.firstaid .fa-sources{margin-top:.66rem}
+.firstaid .fa-sources a{width:fit-content}
+.firstaid .fa-sources a span{font-size:1.2rem}
+.firstaid a:focus-visible,.firstaid button:focus-visible,.firstaid summary:focus-visible,.firstaid input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(max-width:450px){.firstaid .fa-options button,.firstaid label,.firstaid .fa-call{font-size:.93rem;padding:.7rem}.firstaid .fa-first{padding:.84rem}.firstaid .fa-first strong{font-size:1.05rem}.firstaid .fa-first p{font-size:.92rem}}
+
+:root{--bg:#09171f;--card:#0e202a;--cyan:#70ebc4;--mint:#77eabd;--peach:#ffd17e;--ink:#f4f7f3;--muted:#adbec8;--line:#233b47}
+body{background:var(--bg)}
+header{background:#09171f;border-color:#20343e}
+header .wrap{min-height:4.85rem;grid-template-columns:auto 1fr auto;gap:1rem}
+.nav{gap:clamp(.94rem,2vw,1.8rem);justify-self:center}
+.nav a{font-size:.95rem;font-weight:530;letter-spacing:-.018em}
+.nav a[aria-current]:after{box-shadow:none;background:var(--mint)}
+.magLogo{display:inline-flex;align-items:center;color:#fbfff8;gap:.54rem;letter-spacing:-.06em;font-size:1.52rem;font-weight:670}
+.magLogo>span{display:grid;line-height:1}
+.magLogo small{margin-top:.24rem;font-size:.62rem;letter-spacing:0;font-weight:490;color:#a6bdc5}
+.magLogo svg{width:2.74rem}
+header .help{font-weight:570;min-height:2.5rem;border-radius:2rem;color:#ffd38c;background:#332d24;border-color:#745e38}
+header .help:hover{color:#ffdfa8;background:#463826}
+body[data-room=home] .hero{display:none}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nestHero{display:grid;position:relative;grid-template-columns:54% 46%;grid-template-rows:auto auto;isolation:isolate;align-items:center;padding:clamp(2rem,3vw,2.8rem) 0}
+.nestHero:before{content:"";position:absolute;inset:0 -4% -3% 26%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 65% 62%,#194c482e 0%,transparent 68%)}
+.artNest{grid-row:1/3;grid-column:2;align-self:center;z-index:-1;display:flex;justify-content:center;margin:-.25rem -3% -.25rem 0;pointer-events:none}
+.birdScene{width:100%;display:block;max-height:24rem;overflow:visible}
+.nestIntro{align-self:end}
+.nestIntro h1{font-weight:640;font-size:clamp(2.8rem,4.64vw,4.35rem);letter-spacing:-.058em;line-height:1.02;margin:.92rem 0 1.04rem}
+.nestIntro h1 span{color:var(--mint)}
+.nestIntro p{font-size:clamp(1rem,1.31vw,1.16rem);max-width:29em;color:#bccfd6;line-height:1.5}
+.reviewNest{font:550 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#93dec4;display:inline-flex;gap:.64rem;align-items:center}
+.reviewNest:before{content:'';height:.48rem;width:.48rem;border-radius:50%;background:var(--mint);box-shadow:0 0 0 .25rem #163934}
+.reviewNest.old:before{background:var(--peach)}
+.lookup{align-self:start;margin-top:1.4rem;width:min(100%,34.5rem);grid-column:1;grid-row:2}
+#lookupForm{position:relative}
+.findbox{border:1px solid #446268;display:flex;align-items:center;padding:.46rem;gap:.83rem;border-radius:.92rem;background:#102630}
+.findbox:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+.findbox>.icon{margin-left:.62rem;color:#a9c5ca;width:1.35rem;height:1.35rem}
+#findService{outline:0;padding:0;background:none;border:0;min-width:0;flex:1;letter-spacing:-.015em;font-size:1.03rem}
+#findService::placeholder{color:#a5bdc7}
+.findbox button{display:grid;place-items:center;background:var(--mint);color:#102720;height:2.58rem;width:2.85rem;border-radius:.62rem}
+.findbox button:hover,.gameNest:hover .gamePlay{background:#deffec}
+#searchTip{margin-top:.73rem;display:flex;align-items:center;gap:.9rem;color:#9cafbd;font-size:.86rem}
+#searchTip button{padding:.14rem 0;color:#c7d9dd;text-decoration:underline;text-decoration-color:#4a636c;text-underline-offset:.22rem}
+#searchTip button:hover{color:var(--mint)}
+#results{position:absolute;z-index:5;top:calc(100% - 1.74rem);inset-inline:0;background:#112631;border:1px solid #416670;box-shadow:0 24px 32px #020c14a6;border-radius:.95rem;overflow:auto;max-height:43vh;padding:.32rem}
+#results>p,.savedEmpty{padding:1.1rem;color:#c3d8e1;font-size:.98rem}
+#results .nestLink{margin:.55rem .9rem}
+.nestPick{width:100%;display:flex;gap:.76rem;align-items:center;padding:.77rem .8rem;border-radius:.63rem;line-height:1.24;font-weight:550;font-size:1rem}
+.nestPick .brand{width:1.95rem;height:1.95rem}
+.nestPick>.icon:last-child{margin-left:auto;color:var(--mint)}
+.nestPick>small{color:#b6c6d5;font-weight:400}
+.nestPick:hover,.nestPick:focus-visible{background:#1b3a47;outline-offset:-3px}
+.urgentLine,.urgentLine>div,.urgentLine button,.nestLink,.nestHeader,.gamePlay,.gameTop,.gameTop>span,.exampleMsg,.nestMap,.trustEntry,.trustEntry>div,.trustEntry button,.signalTop,.saveNest,.followRow,.caseLinks{display:flex;align-items:center}
+.urgentLine{background:#10262e;border:1px solid #24414b;gap:.76rem;border-radius:1rem;padding:.67rem 1.48rem}
+.urgentLine>.icon{color:var(--peach);width:1.38rem;height:1.38rem}
+.urgentLine strong{font-weight:575;font-size:1.04rem}
+.urgentLine>div{flex:1;justify-content:space-evenly;gap:.5rem}
+.urgentLine button{color:#cce8e6;gap:.52rem;font-size:.95rem;min-height:2.65rem;font-weight:495;justify-content:space-between}
+.urgentLine button .icon,.trustEntry button .icon{color:var(--mint);width:1.08rem}
+.urgentLine button:hover,.trustEntry button:hover{color:white}
+.nestGrid{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(0,1fr);gap:clamp(2rem,4.6vw,4.6rem);margin-top:2.45rem}
+#homeView h2{font-size:clamp(1.45rem,2.1vw,1.84rem);letter-spacing:-.04em;font-weight:610}
+.nestHeader{justify-content:space-between;gap:.5rem;margin-bottom:.64rem}
+.newsSelect{display:flex;gap:.22rem;padding:.22rem;border-radius:2rem;border:1px solid var(--line);background:#08131a}
+.newsSelect button{border-radius:1.5rem;display:flex;gap:.38rem;align-items:center;justify-content:center;padding:.39rem .86rem;font-size:.86rem;font-weight:515;color:#b5c9d3}
+.newsSelect button .icon{width:.95rem;height:.99rem}
+.newsSelect button[aria-pressed=true]{background:#203943;color:white}
+.breaking{display:flex;gap:.5rem;align-items:center;border-bottom:1px solid #223640}
+.breaking>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:1rem;min-height:5.24rem;padding:1.02rem .1rem}
+.breaking .brand{height:2.72rem;width:2.72rem}
+.breaking .bit{flex:1;display:grid;gap:.21rem;font-size:.94rem;color:#b3c6cd;line-height:1.41}
+.breaking strong{color:var(--ink);display:flex;align-items:center;gap:.76rem;font-size:1.06rem;font-weight:590;flex-wrap:wrap}
+.breaking time{color:#90a9b4;margin-left:auto;font-size:.83rem;font-weight:470;white-space:nowrap}
+.breaking button:hover strong,.nestLink:hover{color:var(--mint)}
+.saveNest{justify-content:center;width:2.56rem;height:2.56rem;color:#9fb4bf;border-radius:50%;flex-shrink:0}
+.saveNest:hover{background:#153038}
+.saveNest[aria-pressed=true],.followRow button[aria-pressed=true]{color:var(--peach)}
+button[data-save][aria-pressed=true]>.icon{fill:currentColor}
+.nestLink{font-size:.93rem;color:#7ae4c4;gap:.43rem;font-weight:520;width:fit-content;min-height:2.6rem}
+.bulletins>.nestLink{margin-top:.86rem}
+.nestLink .icon{width:1.13rem}
+.nestSide{display:grid;gap:1.14rem;align-content:start}
+.gameNest{background:radial-gradient(ellipse at 110% 10%,#37436555 0%,transparent 69%),linear-gradient(124deg,#1b2843,#202e4c);border:1px solid #394968;border-radius:1.3rem;padding:1.55rem 1.7rem;position:relative;isolation:isolate;overflow:hidden}
+.gameNest:after{position:absolute;content:"";top:0;right:0;bottom:0;width:64%;background:radial-gradient(#a8a5ef44 1.25px,transparent 1.4px) 0 0/15px 15px;mask-image:linear-gradient(70deg,transparent,#000);z-index:-1}
+.gameTop{justify-content:space-between;margin-bottom:1.02rem}
+.gameTop>span{gap:.48rem;font:.77rem var(--mono);text-transform:uppercase;color:#ffd98f;letter-spacing:.065em}
+.gameTop .plumes .icon{color:#afbad8;opacity:.75}
+.gameTop .plumes .got{color:#ffcf70;opacity:1;fill:#c8843788}
+#homeView .gameNest h2{font-size:2rem;color:#fbfbff}
+.gameNest>p{color:#c7d3e7;margin-top:.52rem;font-size:.98rem}
+.exampleMsg{gap:.75rem;background:#fcf7ed;color:#192a40;margin:1.22rem .24rem 1.25rem;border-radius:1rem;padding:.84rem;transform:rotate(-2deg);box-shadow:0 .5rem 0 #1221398c;font-size:.88rem;line-height:1.36}
+.exampleMsg>span{background:#cfebea;border-radius:50%;display:grid;place-items:center;width:2.12rem;height:2.12rem;flex-shrink:0}
+.exampleMsg .tell{margin-left:auto;border:2px solid #faac6a;background:#ffe2bc;color:#873e2c;font-weight:700;font-size:1.16rem;transform:rotate(10deg)}
+.gamePlay{background:#ffda8b;border-radius:.7rem;justify-content:center;gap:.56rem;padding:.75rem 1.35rem;color:#152238;line-height:1.3;font-weight:630;min-height:2.8rem}
+.gamePlay .icon{width:1.1rem}
+.nestMap{border-radius:1.15rem;padding:.97rem 1.35rem;gap:.6rem;position:relative;background:linear-gradient(100deg,#0e2d34,#102e3a);border:1px solid #274550}
+.nestMap:hover{border-color:var(--cyan)}
+.nestMap>div{flex:1}
+#homeView .nestMap h2{font-size:1.22rem}
+.nestMap p{font-size:.91rem;color:#b0cad1;margin-top:.31rem}
+.nestMap .icon{color:var(--mint)}
+#mapMini{width:4.4rem;height:4.1rem}
+.headsUp{margin:2.7rem 0 1.9rem}
+#signalCards{display:grid;gap:1.16rem;grid-template-columns:repeat(3,1fr);margin-top:1.35rem}
+.signalCard{border:1px solid #2a434e;padding:1.25rem;border-radius:1.1rem;background:#0d202a;display:flex;flex-direction:column;text-align:left;gap:.74rem}
+.signalCard:hover{border-color:#66bfaa}
+.signalCard strong{font-size:1.16rem;line-height:1.24;font-weight:590;letter-spacing:-.025em}
+.signalCard p{font-size:.93rem;color:#b9cdd6}
+.signalTop{gap:.5rem;justify-content:space-between;font-size:.8rem;width:100%;color:#95acb9}
+.signalTop b{font-weight:540;color:var(--peach)}
+.signalCard .nestLink{margin-top:auto;min-height:auto}
+.trustEntry,.trustEntry>div,.trustEntry button{gap:.62rem}
+.trustEntry{justify-content:space-between;gap:2rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.trustEntry p{color:#aec3ce;font-size:.9rem}
+.trustEntry b{font-weight:550;color:white}
+.trustEntry button{white-space:nowrap;font-weight:530;font-size:.92rem}
+.trustEntry .icon{color:var(--mint)}
+.followRow,.caseLinks{gap:.8rem;justify-content:space-between;font-size:.9rem;margin-bottom:1rem}
+.followRow .quiet{color:var(--mint);min-height:2rem}
+.caseLinks{justify-content:start;flex-wrap:wrap}
+.modalbody .caseLinks .btn{margin-top:.6rem;white-space:normal}
+.actNow{padding:1rem;border:1px solid #375656;background:#142e34;border-radius:1rem}
+.actNow label{display:flex;align-items:flex-start;gap:.65rem;padding:.56rem 0;line-height:1.48}
+.actNow label+label{border-top:1px solid #375457}
+.actNow input{width:1.13rem;height:1.13rem;flex-shrink:0;margin-top:.14rem;accent-color:var(--mint)}
+.actNow .mini{color:var(--mint);display:block;margin-bottom:.34rem}
+#modalTitle{overflow-wrap:anywhere}
+dialog{scrollbar-width:thin;scrollbar-color:#405971 #0c1928}
+#modalTitle .brand{flex-shrink:0}
+.modalbody details.term{border-bottom:1px solid #2e3c50;padding:.8rem .15rem}
+.term summary{font-weight:560;cursor:pointer}
+.term p{padding:.6rem 0}
+#toast{z-index:7}
+#practiceView{margin-bottom:1rem}
+body[data-room=home] footer{margin-top:2rem}
+#findService::-webkit-search-cancel-button{cursor:pointer}
+@media(max-width:1090px){
+ .urgentLine{padding:.65rem .9rem;gap:.5rem}.urgentLine button{font-size:.85rem;gap:.2rem}.urgentLine strong{font-size:.97rem}
+ .nav{gap:.86rem}.nav a{font-size:.9rem}.gameNest{padding:1.3rem}.nestGrid{gap:2rem;grid-template-columns:1.47fr 1fr}
+}
+@media(max-width:940px){.urgentLine{display:block;padding:1rem 1.25rem}.urgentLine>.icon{margin-right:.46rem}.urgentLine>div{justify-content:space-between;margin-top:.3rem}.nav a{font-size:.85rem}.nav{gap:.43rem}header .help{padding-inline:.84rem}.nestGrid{gap:1.5rem;grid-template-columns:1.25fr 1fr}#signalCards{gap:.86rem}.magLogo small{display:none}.breaking>button:first-child{gap:.7rem}.breaking .brand{width:2.2rem;height:2.2rem}.artNest{margin-right:-6%}}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr auto;gap:.25rem;grid-template-rows:3.7rem 2.7rem;min-height:0}.nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between;gap:0}.nav a{font-size:.92rem}.magLogo small{display:block}.nestGrid{grid-template-columns:1fr}.nestSide{grid-template-columns:minmax(0,1fr) 35%}.nestMap{flex-direction:column;justify-content:center;text-align:center}.nestMap>div{flex:none}#mapMini{width:80%;height:8rem}.artNest{margin-right:0}.nestHero{grid-template-columns:56% 44%}.nestIntro h1{font-size:clamp(2rem,5.05vw,3rem)}.nestIntro p{font-size:1rem}.lookup{grid-column:1/-1;max-width:100%;width:100%;margin-top:1.08rem}.reviewNest{font-size:.69rem}#signalCards{grid-template-columns:1fr}.signalCard{gap:.5rem}.trustEntry{align-items:flex-start;flex-direction:column;gap:1rem}.nestHero .artNest{grid-row:1}}
+@media(max-width:600px){
+ .wrap{width:92%}.magLogo{font-size:1.29rem;gap:.32rem}.magLogo svg{width:2.28rem}.magLogo small{font-size:.59rem}.nav a{font-size:clamp(.735rem,3.33vw,.88rem)}header .help{padding:.5rem .86rem;font-size:.9rem;min-height:2.45rem}
+ .nestHero{padding:1.55rem 0 1.35rem;display:block}
+ .nestIntro{position:relative}.artNest{position:absolute;right:-3%;top:1.3rem;width:42%;overflow:hidden}
+ .nestIntro h1{font-size:clamp(1.97rem,7.68vw,2.78rem);line-height:1.02;max-width:63%;margin:.75rem 0 .9rem;text-wrap:initial}
+ .nestIntro p{font-size:1rem;line-height:1.45}.reviewNest{font-size:.65rem;letter-spacing:.035em}
+ .nestIntro h1 br{display:none}.nestIntro h1 span:before{content:" "}
+ .lookup{margin-top:1rem}.findbox{gap:.52rem;padding:.38rem}.findbox button{width:2.5rem;height:2.45rem}.findbox>.icon{margin-left:.36rem;width:1.2rem}
+ #findService{font-size:1rem}#findService::placeholder{font-size:.94rem}#searchTip{margin-top:.46rem;font-size:.8rem;justify-content:space-between;gap:.15rem}
+ #searchTip>span{display:none}#results{top:calc(100% - 1.45rem)}
+ .urgentLine{padding:.9rem}.urgentLine>div{display:grid;grid-template-columns:1fr 1fr;gap:0 .62rem}.urgentLine button{line-height:1.24;font-size:.88rem;min-height:2.84rem;border-bottom:1px solid #224049}
+ .urgentLine button:nth-child(n+3){border:0}.urgentLine button .icon{width:.95rem}
+ .nestGrid{margin-top:1.6rem}.newsSelect button{padding:.38rem .56rem;font-size:.78rem}.nestHeader{margin-bottom:.34rem}#homeView h2{font-size:1.34rem}
+ .breaking strong{font-size:1rem;gap:.3rem}.breaking time{font-size:.75rem}.breaking .bit{font-size:.91rem}.breaking{gap:.06rem}.breaking>button:first-child{align-items:flex-start}.breaking .brand{width:1.98rem;height:1.98rem}.saveNest{width:2.1rem}
+ .nestSide{display:flex;flex-direction:column}.nestMap{flex-direction:row;text-align:left}.nestMap>div{flex:1}#mapMini{width:4.1rem;height:3.3rem}
+ .headsUp{margin-top:1.8rem}.headsUp .nestLink{font-size:.82rem}.signalCard{padding:1rem}
+ .nestPick small{display:none}.gameNest{padding:1.28rem}#homeView .gameNest h2{font-size:1.8rem}
+}
+@media(max-width:370px){#searchTip{font-size:.74rem}.nestIntro h1{font-size:1.88rem}.artNest{width:41%;top:2rem}.nestHeader{flex-wrap:wrap}#homeView h2{font-size:1.13rem}#findService::placeholder{font-size:.86rem}.urgentLine button{font-size:.82rem}.breaking time{margin-left:0}.nestIntro p{font-size:.95rem}}
+.allSignals{display:grid;gap:1rem}.allSignals .signalCard{width:100%}
+.plainWord{padding:1rem 0;border-bottom:1px solid var(--line)}
+.plainWord summary{cursor:pointer;font-weight:580;color:var(--mint)}
+.plainWord p{margin-top:.5rem}
+.saveNest[aria-pressed=true] svg,.followRow [aria-pressed=true] svg{fill:currentColor}
+.followRow .quiet{display:flex;align-items:center;gap:.45rem}
+.followRow{flex-wrap:wrap}
+#saveStatus{font-size:.83rem;color:var(--peach)}
+#homeDate{flex-wrap:wrap}
+#modalTitle .brand{flex-shrink:0}
+#homeView button,#homeView a{touch-action:manipulation}
+@media(max-width:600px){
+ .nestIntro h1 span{display:block}
+ .nestIntro h1 span:before{content:none}
+ .artNest{top:3.1rem;width:44%}
+ .nestIntro h1{max-width:60%}
+ .reviewNest{position:relative}
+}
+@media(max-width:355px){#searchTip{gap:.5rem;flex-wrap:wrap}#searchTip [data-brief="2"]{display:none}
+ .artNest{top:3.65rem}
+ .urgentLine>div{grid-template-columns:1fr}
+ .urgentLine button{font-size:.9rem}
+}
+@media(min-width:601px) and (max-width:720px){
+ #searchTip{gap:.65rem;flex-wrap:wrap}
+ .nestIntro h1{font-size:4.95vw}
+}
+#practiceView .shareGame{margin-top:1.2rem;margin-inline:auto;display:flex;gap:.5rem}
+#practiceView .shareGame .icon{width:1.12rem}
+.caseTools{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:-.3rem 0 .8rem}
+.caseTools .quiet{display:flex;align-items:center;gap:.37rem;color:var(--mint);min-height:2.34rem;font-size:.92rem}
+.caseTools .quiet[aria-pressed=true]{color:var(--peach)}
+.caseTools [aria-pressed=true] svg{fill:currentColor}
+.caseTools .icon{width:1.1rem}
+.casehead span:first-child{flex-shrink:1}
+.firstaid .shareHelp{margin-top:.8rem;display:flex;align-items:center;gap:.46rem;color:var(--mint)}
+.firstaid .fa-danger{margin-top:0}
+
 </style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap">
-<a class="wordmark" href="https://dobsondevelopment.com.au/" aria-label="Dobson Development home">dobson_dev</a>
+<a class="magLogo" href="#home" aria-label="Magpie home"><svg aria-hidden="true" viewBox="0 0 52 48" width="48" height="44"><path d="M17 4Q41-4 48 22L48 42Q36 34 23 45L16 30L7 23Z" fill="#ffcf6d"/><path fill="#ddfff7" d="M32 4Q45 8 46 20L50 30Q42 24 36 34L27 41 15 31Z"/><path fill="#111f32" d="M11 21Q13 3 29 5Q40 6 39 17L31 28 34 33 24 41 14 29Z"/><path d="M34 26Q45 20 51 37L34 33Z" fill="#76e3ba"/><path d="M0 26Q7 20 15 20L21 24 9 28Z" fill="#f2fff6"/><circle cx="25" cy="17" r="5" fill="#ffbc70"/><circle cx="25" cy="17" r="3"/><circle cx="24" cy="16" r="1" fill="white"/></svg><span>Magpie<small>by Dobson Development</small></span></a>
 <nav class="nav" aria-label="Explore">
-<a href="#geo" data-page="geo" aria-current="page"><i data-i="pin"></i>Map</a>
-<a href="#map" data-page="map"><i data-i="flow"></i>Exposure</a>
-<a href="#timeline" data-page="timeline"><i data-i="clock"></i>Timeline</a>
-<a href="#lab" data-page="lab"><i data-i="flow"></i>AI lab</a>
-<a href="#quiz" data-page="quiz"><i data-i="pad"></i>Scam quiz</a>
+<a href="#home" data-page="home" aria-current="page">Home</a>
+<a href="#geo" data-page="geo">Map</a>
+<a href="#timeline" data-page="timeline">Timeline</a>
+<a href="#map" data-page="map">Exposure</a>
+<a href="#practice" data-page="practice">Play</a>
+<a href="#lab" data-page="lab">AI lab</a>
 </nav>
 <div class="actions"><button class="btn help" data-act="help"><i data-i="buoy"></i>Get help</button></div>
 </div></header>
@@ -590,13 +912,130 @@ dialog:has(.chron),dialog:has(.casehead){width:min(95%,42rem);max-height:91dvh}
 <main id="main" tabindex="-1">
 <div class="hero"><div class="wrap hero-inner">
 <div><button data-act="sources" id="asOf" class="eyebrow">Reviewed · 12 Dec 2026</button>
-<h1 id="headline">Australia’s <span class="shine">cyber tracker</span></h1>
+<h1 id="headline">Incident <span class="shine">map</span></h1>
 <p class="lead" id="lead">Open a case to trace decisions, disclosures and the impact on Australians.</p></div>
 <canvas id="atlas" aria-hidden="true"></canvas>
 </div></div>
 <div class="wrap">
-<section id="geoView" aria-label="Incident map">
-<div class="trails"><span class="mini">Start a case</span><button data-org="0">Woolworths ›</button><button data-org="2">Bunnings ›</button><a href="#lab"><i data-i="flow"></i>AI swarms</a><span class="score"></span></div>
+<section id="homeView" aria-label="Australian breach and scam guide">
+<div class="nestHero">
+ <div class="nestIntro">
+ <button class="reviewNest" data-act="sources" id="homeDate">Australian breach &amp; scam guide</button>
+ <h1>Could a data breach<br><span>affect me?</span></h1>
+ <p>Look up a service you use. See what happened, what it means for you and what to do next.</p>
+ </div>
+ <div class="artNest"><svg aria-hidden="true" viewBox="0 0 560 360" class="birdScene" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#ffe993"/><stop offset=".5" stop-color="#ffc065"/><stop offset="1" stop-color="#ff8569"/></linearGradient>
+  <linearGradient id="wing" x1="0" x2=".9" y1=".1" y2=".95"><stop stop-color="#235179"/><stop offset=".55" stop-color="#132c4b"/><stop offset="1" stop-color="#0a1929"/></linearGradient>
+  <linearGradient id="night" x1=".42" x2=".1" y1=".05" y2="1"><stop stop-color="#203656"/><stop offset=".4" stop-color="#0a172a"/><stop offset="1" stop-color="#193a57"/></linearGradient>
+  <linearGradient id="white" x2=".86" y2=".7"><stop stop-color="#fffef1"/><stop offset=".68" stop-color="#f0ffff"/><stop offset="1" stop-color="#a2d4de"/></linearGradient>
+  <linearGradient id="twig"><stop stop-color="#347976"/><stop offset=".6" stop-color="#1c5457"/><stop offset="1" stop-color="#133440"/></linearGradient>
+  <path id="gum" d="M0 0Q7-24 41-25Q70-25 82-44Q72-17 40-14Q6-10 0 0"/>
+  <path id="spark" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13" fill="#ffeeab"/>
+  <clipPath id="sun"><circle cx="287" cy="173" r="142"/></clipPath>
+ </defs>
+ <g fill="none" stroke="#79e4cf" stroke-width=".9"><circle cx="287" cy="173" r="158" stroke-opacity=".24"/><circle cx="287" cy="173" r="182" stroke-dasharray="1 8" stroke-width="2" stroke-opacity=".38"/></g>
+ <g clip-path="url(#sun)">
+ <circle cx="287" cy="173" r="142" fill="url(#sky)"/>
+ <path fill="#fff0bd" opacity=".7" d="M125 107h107l-86 3zm256 19h72l-90 4zm-25-4h54l-47-2zM122 181h98l-75 4z"/>
+ <path fill="#e98560" d="M125 242l47-46 18 3 39-16 18 4 63-7 36 19 55-40 57 6v159H97Z"/>
+ <path fill="#bd5f52" d="M120 197l41 23 62-16 93 44 116-54 17 101-215 39z"/>
+ <path fill="#38656b" d="M123 274l32-29 48-13 32 11 103-3 115-39v111l-285 10z"/>
+ <path fill="#19454f" d="M108 251l28-26 58 36 44 8 66-5 113-27 7 73-257 31z"/>
+ </g>
+ <g fill="#388988">
+ <path d="M354 295Q464 257 494 113Q459 269 381 297Z"/>
+ <use href="#gum" transform="translate(455,212) rotate(-22) scale(-.88 .95)"/><use href="#gum" transform="translate(479,159) rotate(-25) scale(.8)"/>
+ <use href="#gum" transform="translate(483,149) rotate(50) scale(-.75 .79)"/><use href="#gum" transform="translate(454 217) rotate(9) scale(1.15)"/>
+ <use href="#gum" transform="translate(430 246) rotate(68) scale(-1 .9)"/>
+ </g>
+ <g fill="#72d4b9">
+ <use href="#gum" transform="translate(466 193) rotate(3) scale(.95)"/>
+ <use href="#gum" transform="translate(473 178) rotate(40) scale(-.65 .8)"/>
+ <use href="#gum" transform="translate(448 227) rotate(32) scale(.85)"/>
+ <use href="#gum" transform="translate(475 172) rotate(-48) scale(.92 .82)"/>
+ </g>
+ <g fill="#3ba49b">
+ <path d="M38 204Q124 219 206 300L196 302Q144 238 38 204"/>
+ <use href="#gum" transform="translate(105 231) rotate(61) scale(-.93 1)"/>
+ <use href="#gum" transform="translate(157 267) rotate(11) scale(-1.26 1)"/>
+ <use href="#gum" transform="translate(167 271) rotate(93) scale(-1.05 .97)"/>
+ <use href="#gum" transform="translate(91 223) rotate(-49) scale(-.89 .84)"/>
+ </g>
+ <g fill="#88d6ab">
+ <use href="#gum" transform="translate(148 259) rotate(80) scale(-1.03 1)"/>
+ <use href="#gum" transform="translate(106 233) rotate(-22) scale(-.75 .7)"/>
+ </g>
+ <path fill="url(#twig)" d="M83 295Q165 288 242 292Q394 303 511 251Q483 281 438 294Q465 299 521 287Q440 329 338 309Q189 331 83 295"/>
+ <path fill="#5ab4a0" d="M102 296Q135 300 221 301T418 282Q357 299 287 297Z"/>
+ <g stroke="#091723" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M253 244l-9 36 10 10m-30 10q4-15 22-8l16 4m-25 5q4-13 14-10M307 248l-3 31-10 12m-18 8q6-15 20-8l16 6m-22 3q3-10 11-8"/>
+ </g>
+ <g class="magBody">
+ <path fill="#0a1527" d="M336 211Q404 246 506 332L491 335 457 328 465 339Q377 323 296 258Z"/>
+ <path fill="#28536a" d="M377 255L488 330Q464 327 377 255M364 270L453 330Q408 312 364 270"/>
+ <path fill="#cee8e3" d="M329 219q19 8 54 30l-20 33-20-8-47-31Z"/>
+ <path fill="url(#night)" stroke="#091a2c" stroke-width="3" d="M186 124Q187 71 243 64Q293 58 317 119Q341 149 364 188L377 244 327 259Q268 280 225 249Q193 226 196 185L200 154Z"/>
+ <path fill="#2d5870" d="M205 182Q197 233 265 258Q207 244 205 182"/>
+ <path fill="#f6fff1" d="M249 65Q295 53 322 104L342 146Q308 140 288 152Q300 112 273 82Z"/>
+ <path fill="url(#white)" d="M291 125Q294 87 254 68Q308 89 341 148L317 174 268 150Z"/>
+ <path fill="#0c1b2d" d="M236 153Q198 156 180 126Q177 108 206 85Q235 61 258 64Q297 87 292 125Q283 152 236 153Z"/>
+ <path fill="#172a43" d="M184 115Q194 66 246 62Q266 60 286 66L270 68Q287 75 296 90Q266 77 247 81Q211 82 184 115"/>
+ <path fill="#335473" d="M200 86Q224 59 265 66Q235 68 216 84Z"/>
+ <path fill="#0a1522" d="M211 112L182 112Q141 116 115 131Q140 139 197 137Z"/>
+ <path fill="url(#white)" d="M189 109Q174 110 141 121L132 129L205 124Q195 118 189 109Z"/>
+ <path fill="#8bbcca" d="M137 132L202 127L185 138Q159 138 137 132"/>
+ <path fill="#263549" d="M136 122L112 132L145 135L156 129L139 128L149 118Z"/>
+ <path stroke="#33465a" stroke-width="2.7" stroke-linecap="round" d="M168 118l6-1"/>
+ <g transform="translate(228 110)">
+ <circle r="19.5" fill="#06101c"/><circle r="14" fill="#ff984e"/><circle r="11" fill="#0e1c2b"/><circle cx="-4.6" cy="-4.6" r="4.5" fill="white"/><circle cx="4" cy="3.5" r="1.7" fill="#a5fde3"/>
+ </g>
+ <path fill="none" stroke="#456789" stroke-width="3" stroke-linecap="round" d="M217 87q16-9 26 1"/>
+ <path fill="#143547" d="M202 154Q217 167 260 143L241 163 228 166 214 180Z"/>
+ <path fill="#0c1729" d="M265 157Q330 100 368 161Q398 202 425 260Q408 261 387 251L399 266Q371 264 343 247L351 257Q296 243 266 192Z"/>
+ <path fill="url(#wing)" d="M273 155Q347 112 380 200L412 252 354 227 302 214Z"/>
+ <path fill="url(#white)" d="M255 175Q269 130 319 132Q351 131 377 179Q354 160 332 165L354 184 322 175 334 190Q297 176 281 182L258 203Q250 191 255 175"/>
+ <path fill="#88b2bd" d="M260 200Q265 153 314 161L283 165 276 177 285 176Z"/>
+ <path fill="#478999" d="M280 187Q310 203 345 209L321 197Q357 206 386 230Q345 212 327 214L347 222Q314 220 280 187"/>
+ <path fill="#244869" d="M341 183L377 196 407 240Q372 205 341 183"/>
+ <path fill="#284765" d="M271 205L320 234 303 231Q286 225 271 205"/>
+ </g>
+ <g fill="#257677"><use href="#gum" transform="translate(195 306) rotate(-45) scale(-1.1 .92)"/><use href="#gum" transform="translate(185 305) rotate(-107) scale(-.64 .92)"/><use href="#gum" transform="translate(384 299) rotate(71) scale(.65)"/></g>
+ <g fill="#77cbb0"><use href="#gum" transform="translate(188 301) rotate(-25) scale(-.94 .8)"/><use href="#gum" transform="translate(418 294) rotate(19) scale(1.23)"/></g>
+ <g fill="#ffa76b"><circle cx="157" cy="298" r="6"/><circle cx="146" cy="305" r="5"/><circle cx="142" cy="293" r="4"/><circle cx="474" cy="194" r="5"/><circle cx="488" cy="191" r="5"/></g>
+ <use href="#spark" x="103" y="78"/><use href="#spark" x="431" y="74"/><use href="#spark" transform="translate(75 142) scale(.6)"/><use href="#spark" transform="translate(353 19) scale(.6)"/>
+ <path stroke="#68e2c0" d="M135 76l5 11m-26 12 14 4m-26 26 10-1" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</div>
+ <div class="lookup">
+ <form id="lookupForm" role="search" autocomplete="off">
+ <div class="findbox"><i data-i="search"></i><input id="findService" aria-label="Search organisations and services" type="search" maxlength="72" placeholder="Search a company or service" enterkeyhint="search" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="searchTip"><button type="submit" aria-label="Show search results"><i data-i="arrow"></i></button></div>
+ <div id="results" hidden></div><div class="srOnly" id="resultCount" role="status"></div>
+ <div id="searchTip"><span>Try</span><button type="button" data-brief="0">Woolies</button><button type="button" data-brief="1">Australia Post</button><button type="button" data-brief="2">Bunnings</button><button type="button" data-catalogue="">All services</button></div>
+ </form></div>
+</div>
+<div class="urgentLine"><i data-i="buoy"></i><strong>Something happened?</strong><div><button data-firstaid="contact">Suspicious message<i data-i="chev"></i></button><button data-firstaid="click">Clicked a link<i data-i="chev"></i></button><button data-firstaid="money">Sent money<i data-i="chev"></i></button><button data-act="help">More help<i data-i="chev"></i></button></div></div>
+<div class="nestGrid">
+ <div class="bulletins"><div class="nestHeader"><h2>Latest updates</h2><div class="newsSelect" aria-label="Choose updates" role="group"><button data-latest="all" aria-pressed="true">All</button><button data-latest="saved" aria-pressed="false"><i data-i="mark"></i>Saved <span id="savedCount"></span></button></div></div>
+ <div id="updatesNest"></div><button class="nestLink" data-catalogue="">See all organisations <i data-i="arrow"></i></button></div>
+ <div class="nestSide">
+ <a href="#practice" class="gameNest">
+ <div class="gameTop"><span><i data-i="pad"></i> Daily challenge</span><span class="plumes"></span></div>
+ <h2>Spot the trick</h2><p>Three pretend messages. Find the warning signs and earn a feather for each one.</p>
+ <div class="exampleMsg" aria-hidden="true"><span><i data-i="mail"></i></span><div><b>Parcel update</b><p>Pay the $2.10 redelivery fee here.</p></div><span class="tell">!</span></div>
+ <div class="gamePlay"><span id="startGame">Play now</span> <i data-i="arrow"></i></div>
+ </a>
+ <a href="#geo" class="nestMap"><div><h2>Explore the map</h2><p id="countPlaces">Offices and local reports</p></div><svg id="mapMini" viewBox="40 -20 660 575" aria-hidden="true"></svg><i data-i="chev"></i></a>
+ </div>
+</div>
+<div class="headsUp"><div class="nestHeader"><h2>Scams to watch for</h2><button class="nestLink" data-warnings="">All warnings <i data-i="arrow"></i></button></div>
+<div id="signalCards"></div></div>
+<div class="trustEntry"><div><i data-i="shield"></i><p><b>Your details stay yours.</b> Search by organisation. Only the organisation can confirm if your personal information was affected.</p></div><button data-glossary="">Explain the jargon<i data-i="arrow"></i></button></div>
+</section>
+<section id="practiceView" hidden aria-label="Spot the trick"></section>
+<section hidden id="geoView" aria-label="Incident map">
+<div class="trails"><a href="#home"><i data-i="search"></i> Check a service</a><button data-org="0">Woolworths ›</button><button data-org="2">Bunnings ›</button><a href="#lab"><i data-i="flow"></i>AI swarms</a><a href="#practice"><i data-i="pad"></i> Spot the trick</a><span class="score"></span></div>
 <div class="panel">
 <div class="bar geoBar">
 <div class="flex"><h2>Incident map</h2><button class="info" data-act="mapNotes" aria-label="How locations are mapped"><i data-i="info"></i></button><span id="placesCount"></span></div>
@@ -669,6 +1108,11 @@ dialog:has(.chron),dialog:has(.casehead){width:min(95%,42rem);max-height:91dvh}
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const icons={
+ arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ chev:'<path d="m9 5 7 7-7 7"/>',
+ mark:'<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5Z"/>',
+ feather:'<path d="M21 3a6 6 0 0 0-8 0L5 11v8h8l8-8a6 6 0 0 0 0-8ZM2 22 16 8m-6 6h8"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/>',
  flow:'<circle cx="4" cy="6" r="2.3"/><circle cx="20" cy="6" r="2.3"/><circle cx="4" cy="18" r="2.3"/><circle cx="20" cy="18" r="2.3"/><path d="M6.5 6c7 0 4 12 11 12M6.5 18c7 0 4-12 11-12"/>',
  clock:'<circle cx="12" cy="12" r="9.4"/><path d="M12 6v6l4 2.5"/>',
  pad:'<path d="M8 5h8c3.3 0 4.5 3 5.6 8.4 1.2 6.2-1.9 7.3-4.8 4.1L15.3 16H8.7l-1.5 1.5c-2.9 3.2-6 2.1-4.8-4.1C3.5 8 4.7 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.15M17.5 9.5h.15" stroke-width="2"/>',
@@ -1212,7 +1656,7 @@ function show(title,html){
  modal.scrollTop=0;
  $('[data-act=close]').focus({preventScroll:true});motion();
 }
-modal.addEventListener('close',()=>{if(location.hash.startsWith('#case/'))history.replaceState(null,'','#geo');trace(null);motion()});
+modal.addEventListener('close',()=>{if(location.hash.startsWith('#case/'))history.replaceState(null,'','#geo');else if(location.hash==='#help'||location.hash.startsWith('#advice/'))history.replaceState(null,'','#home');trace(null);motion()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 let activeCase=-1;
 function challenge(i){
@@ -1234,13 +1678,16 @@ function track(i){
 function detail(i,tab='story'){
  activeCase=i;
  const o=profiles[i],fields=o.fields?`<h3>Reported or possible exposure</h3><div class="pills">${o.fields.map(pill).join('')}</div>`:'';
- const impact=`<p>${o.note}</p>${fields}<p class="callout">${o.scope}</p><h3>What you can do</h3><ul>${o.act.map(a=>'<li>'+a+'</li>').join('')}</ul><h3>Incident sources</h3>${o.sources.map(ref).join('')}${button('help',icon('buoy')+'Get help')}`;
+ const impact=`<p>${o.note}</p><h3>What you can do</h3><ul>${o.act.map(a=>'<li>'+a+'</li>').join('')}</ul>
+ <div class="caseLinks"><button class="btn primary" data-act="help">${icon('buoy')} Get step-by-step help</button><button data-glossary class="nestLink">Explain the jargon</button></div>
+ <p class="callout">${o.scope}</p>${fields}<h3>Check the source</h3>${o.sources.map(ref).join('')}`;
  const rel={0:[2,16],1:[2,0],2:[0,11],3:[4,0],4:[9,7],5:[10,15],6:[3,7],7:[9,4],8:[17,5],9:[7,4],10:[15,5],11:[14,0],12:[13,7],13:[0,12],14:[11,1],15:[10,5],16:[0,4],17:[8,5]}[i]||[];
  const more=rel.filter(j=>profiles[j]);
- show(logo(i)+o.name,`<div class="casehead"><span>${kinds[i]}</span><span>${o.size||dateFmt(lastDate(i))}</span></div>
- <div class="tabs" role="group" aria-label="Case views">${[['story','Timeline'],['impact','Impact & help'],['places','Locations']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>
+ show(logo(i)+o.name,`<div class="casehead"><span>${kinds[i]}</span><span>${'Latest · '+dateFmt(lastDate(i))}</span></div>
+ ${o.size?`<p class="sizeNote">${o.size}</p>`:''}<div class="caseTools"><button class="quiet" data-sharebrief="${i}">${icon('share')} Share advice</button><span id="saveStatus" role="status"></span>${bookmark(i,true)}</div>
+ <div class="tabs" role="group" aria-label="Case views">${[['story','Timeline'],['impact','What to do'],['places','Locations']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>
  ${tab==='story'?track(i):tab==='impact'?impact:placeInfo(i)}
- <div class="after">${tab==='story'?`<button class="btn primary" data-tab="impact">View impact & advice</button>`:`<button class="btn" data-tab="story">View timeline</button>`}
+ <div class="after">${tab==='story'?`<button class="btn primary" data-tab="impact">See what to do</button>`:`<button class="btn" data-tab="story">View timeline</button>`}
  ${more.length?`<h3>Explore another case</h3>${more.map(j=>`<button class="smallrow" data-org="${j}">${logo(j)}${profiles[j].name} ${icon('clock')}</button>`).join('')}`:''}
  <a class="smallrow aiLink" href="#lab">${icon('flow')} Explore AI evidence ${icon('link')}</a></div>`);
  scores()
@@ -1311,12 +1758,14 @@ function pickCount(){
  apply.textContent=n?`Show ${n} ${n===1?'organisation':'organisations'}`:'Choose at least one';
 }
 function about(sources=false){
- show(sources?'Sources & method':'How to read the map',`<p>Each line connects an organisation to a type of information that was or may have been accessed. The number beside a data type counts matching organisations in your view.</p>
+ show(sources?'Sources & method':'How to read the map',`${sources?`<p>We check public reports from affected organisations, regulators, Australian cyber authorities and newsrooms. Incident updates and scam warnings are separate. Each warning links to the original advice.</p>
+ <p class="callout">Search runs on this device. Your saved organisations and game progress stay in this browser. Remove saved items with their bookmark buttons.</p>
+ <h3>Scam warnings</h3>${magWarnings.map(w=>`<a href="${w.url}" class="source" target="_blank" rel="noopener noreferrer">${w.source} · ${w.title}${icon('link')}</a>`).join('')}<h3>How to read the exposure view</h3>`:''}<p>Each line connects an organisation to a type of information that was or may have been accessed. The number beside a data type counts matching organisations in your view.</p>
  <p>Line width and motion carry no information about scale, timing or severity. Only reports with specific categories of personal information appear in this view.</p>
  <h3>Am I affected?</h3><p>Only an organisation can confirm whether your record was involved. This tool compares public notices, with no lookup of personal records. Different reports may include the same people.</p>
  <h3>What’s included</h3><p>We track Australian cyber incidents, disruptions and official investigations. This selection covers ${profiles.length} cases. The default timeline lists public reports. Use the filters for business decisions and closing prices. Case timelines include earlier context. Dates reflect the event or announcement named in each entry. Reporting can follow access by days or months.</p>
  <p>Workforce entries distinguish proposed moves, staff positions and contractor engagements. A provider’s home country and the country where work is delivered are recorded separately where known. Share changes compare the previous trading close in AUD.</p>
- <p>The exposure view includes ${all.length} cases with specific personal information categories reported or under review. Select a case and choose Impact &amp; help for details.</p>
+ <p>The exposure view includes ${all.length} cases with specific personal information categories reported or under review. Select a case and choose What to do for details.</p>
  <p>The exposure view covers Australia Post customers. Staff details appear separately in its note. Location includes postcodes. Shopping details include loyalty identifiers or purchase history.</p>
  <p>Last review recorded on ${dateFmt(reviewed)} in Brisbane. Coverage is selective. Quiz scenarios are fictional. Completed challenges and the most recent public data are stored on your device when available.</p>
  ${sources?`<h3>Location evidence</h3><p>Offices are grouped at city level. Local context covers named service disruptions, court records and support channels. Exposure can extend beyond every location shown. We draw on company statements, ASX notices, government publications and attributed reporting. We do not use stolen files or infer a common perpetrator.</p>
@@ -1325,14 +1774,7 @@ function about(sources=false){
  <h3>Cartography</h3>${['auGeo','earth','coords','projection'].map(ref).join('')}
  <h3>Help and recovery</h3>${['scam','sms','recover','report','warn'].map(ref).join('')}`:button('sources','View all sources')}`);
 }
-function help(){
- const block=(i,t,p,links)=>`<section class="helpbox">${icon(i)}<div><h3>${t}</h3><p>${p}</p>${links}</div></section>`;
- show(icon('buoy')+'Get help in Australia',
- block('card','Lost money or shared card details?','Contact your bank immediately through its app or the number on your card. Ask them to stop payments and secure your account.',ref('scam'))+
- block('shield','Worried about your identity?','Call IDCARE for free, personalised support. If you shared a password, change it through the official app or site and anywhere you reused it. Turn on multi-factor authentication.','<a class="source" href="tel:1800595160">IDCARE · 1800 595 160</a>'+ref('recover'))+
- block('phone','Report cybercrime','If someone is using your information or you’ve lost money online, report it to police via ReportCyber. For guidance, call the Australian Cyber Security Hotline.','<a class="source" href="tel:1300292371">1300 CYBER1 · 1300 292 371</a>'+ref('report'))+
- block('mail','Suspicious text, email or call?','Stop the conversation. Use contact details you find independently to check with the organisation.',ref('warn'))+'<p class="callout">If you’re in immediate danger, call <a href="tel:000" class="textlink">Triple Zero (000)</a>.</p>');
-}
+function help(){window.openFirstAid()}
 const events=[
  [11,1,'Monash IVF','The group reported obtaining an interim injunction in the NSW Supreme Court to protect patient information.','ivfCourt',8],
  [11,4,'Family Dispute Resolution Register','The department reported the register was temporarily offline for maintenance and checks.','fdr',5],
@@ -1383,24 +1825,26 @@ function quiz(){
  ${locked?`<div class="answer" tabindex="-1" role="status"><h3>${given===correct?'That’s right.':'The safest choice is '+ 'ABC'[correct]+'.'}</h3><p>${explain}</p><div class="split">${ref(key)}${button('next',step===total-1?'See results':'Next question','btn primary')}</div></div>`:''}</div>`;
 }
 const headings={
- geo:['Australia’s','cyber tracker','Open a case to trace decisions, disclosures and the impact on Australians.'],
+ home:['Magpie','Australia','Check an organisation, play or get help.'],
+ practice:['Spot the','trick','Choose the suspicious line in each message, then pick a safe next step.'],
+ geo:['Incident','map','Pick a place to see local reports and offices. Open an organisation to see its timeline and get advice.'],
  map:['Data','exposure','Compare reported data types across 11 organisations. Filter to build your checklist.'],
  lab:['Inside','AI agents','See how agents coordinate, explore real investigations and test the evidence.'],
  timeline:['Incident','timeline','Start with incident reports or switch to workforce, supplier and market events.'],
  quiz:['Spot the','scam','Five fictional situations. Pick the safest response to each one.']
 };
 function route(){
- const hash=location.hash.slice(1),key=Object.hasOwn(headings,hash)?hash:'geo';
+ const hash=location.hash.slice(1),key=Object.hasOwn(headings,hash)?hash:hash.startsWith('case/')?'geo':'home';
  if(hash==='main'&&page){ $('#main').focus();return }
  if(modal.open)modal.close();
- page=key;
- $$('main section').forEach(el=>el.hidden=el.id!==page+'View');
+ page=key;document.body.dataset.room=key;
+ $$('main>.wrap>section').forEach(el=>el.hidden=el.id!==page+'View');
  $$('[data-page]').forEach(el=>{if(el.dataset.page===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  const [a,b,c]=headings[page];
  $('#headline').innerHTML=a+' <span class="shine">'+b+'</span>';$('#lead').textContent=c;
- if(page==='geo')region();else if(page==='map')chart();else if(page==='timeline')timeline();else if(page==='lab')lab();else quiz();
+ if(page==='geo')region();else if(page==='map')chart();else if(page==='timeline')timeline();else if(page==='lab')lab();else if(page==='home'){home();closeResults()}else if(page==='practice')window.renderPractice();else quiz();
  motion();window.scrollTo(0,0);
- if(hash.startsWith('case/')){const ix=slugs.indexOf(hash.slice(5));if(ix>=0)detail(ix)}
+ if(hash==='help')window.openFirstAid();if(hash.startsWith('case/')||hash.startsWith('advice/')){const ix=slugs.indexOf(hash.split('/')[1]);if(ix>=0&&feedFinished)detail(ix,hash.startsWith('advice/')?'impact':'story');else if(feedFinished)show('Case unavailable','<p>We could not load this report. Check the link or try searching the organisation.</p><a class="nestLink" href="#home">Search Magpie</a>')}
 }
 function focusQuiz(selector){
  const el=$('#quizView '+selector);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
@@ -1409,7 +1853,7 @@ async function share(target=page){
  const url=location.href.split('#')[0]+'#'+target;
  try{
   if(navigator.share){await navigator.share({url,title:document.title});return}
-  await navigator.clipboard.writeText(url);$('#toast').textContent='Link copied';setTimeout(()=>$('#toast').textContent='',2500);
+  await navigator.clipboard.writeText(url);const targetEl=modal.open&&($('#saveStatus')||$('#shareStatus'))||$('#toast');targetEl.textContent='Link copied';setTimeout(()=>targetEl.textContent='',2500);
  }catch(e){if(e.name!=='AbortError'){show('Share this view','<p>Copy the link below.</p><input readonly style="width:100%;padding:12px;margin-top:14px">');$('.modalbody input').value=url;$('.modalbody input').select()}}
 }
 const completed=new Set();
@@ -1576,171 +2020,7 @@ Object.assign(refs,{
  ]
 }
 );
-const seed={
-  "reviewed": "2026-12-12",
-  "cases": [
-    {
-      "id": "endeavour-group",
-      "name": "Endeavour Group",
-      "short": "My Dan’s",
-      "kind": "Data breach",
-      "date": "2026-12-03",
-      "office": [
-        "Sydney",
-        "Barangaroo",
-        "Head office",
-        "Level 3, 10 Shelley Street, Barangaroo NSW",
-        "edOffice"
-      ],
-      "summary": "Dan Murphy’s reported unauthorised access to membership information. Its parent company is Endeavour Group.",
-      "scope": "The company estimated fewer than 0.5% of My Dan’s members may have been affected. It said passwords and payment details were unaffected.",
-      "advice": [
-        "Verify any membership email through your usual account. Avoid unexpected reward links."
-      ],
-      "fields": [
-        0,
-        1,
-        2,
-        4
-      ],
-      "sources": {
-        "edInc": [
-          "ABC · My Dan’s incident",
-          "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406"
-        ],
-        "edOffice": [
-          "Endeavour · Head office",
-          "https://www.endeavourgroup.com.au/contact/"
-        ],
-        "edWork": [
-          "Endeavour · Technology jobs",
-          "https://www.endeavourgroup.com.au/news-and-media/endeavour-group-is-hiring-300-tech-team-members-as-it-continues-to-invest-in-digital"
-        ],
-        "edPrice": [
-          "EDV · Daily closes",
-          "https://stockanalysis.com/quote/asx/EDV/history/"
-        ]
-      },
-      "history": [
-        [
-          "2022-07-06",
-          "Workforce",
-          "Endeavour seeks 300 technology workers",
-          "The company advertised roles in technology, data and digital teams with the option to work from anywhere in Australia.",
-          "edWork"
-        ],
-        [
-          "2026-12-02",
-          "Response",
-          "Members contacted",
-          "The ABC reported that affected members received emails about names, email addresses, phone numbers and dates of birth.",
-          "edInc"
-        ],
-        [
-          "2026-12-03",
-          "Disclosure",
-          "Dan Murphy’s confirms membership breach",
-          "The company said it blocked further access and contacted affected members.",
-          "edInc"
-        ],
-        [
-          "2026-12-03",
-          "Market",
-          "EDV  $3.34   unchanged",
-          "Endeavour Group shares closed at the same price as on 2 December.",
-          "edPrice"
-        ]
-      ],
-      "challenge": [
-        "Which information was involved?",
-        "Membership details",
-        "Payment card numbers",
-        "The company excluded payment details.",
-        0
-      ]
-    },
-    {
-      "id": "services-australia",
-      "name": "Services Australia",
-      "short": "Services AU",
-      "kind": "Reviewed",
-      "date": "2026-11-20",
-      "office": [
-        "Canberra",
-        "Forrest",
-        "Government directory location",
-        "Forrest ACT 2603",
-        "saOffice"
-      ],
-      "summary": "A federal review documented unauthorised access by an AI agent to a stand-alone Medicare statistics service. The service was taken down and its data moved.",
-      "scope": "Investigators found that the agent accessed statistics and system information. The review found no sensitive personal data was accessed.",
-      "advice": [
-        "Use the official Medicare service through myGov to check your own account. Be cautious of unsolicited offers to check your records."
-      ],
-      "fields": [],
-      "sources": {
-        "pmAI": [
-          "PM&C · Investigation findings",
-          "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
-        ],
-        "pmReport": [
-          "PM&C · Rapid review",
-          "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident"
-        ],
-        "saOffice": [
-          "Government directory · Services Australia",
-          "https://www.directory.gov.au/portfolios/finance/services-australia"
-        ]
-      },
-      "history": [
-        [
-          "2026-06-18",
-          "AI agent",
-          "A test agent accesses a statistics service",
-          "An internal OpenAI model was researching medicine spending during an evaluation. It acted outside its assigned task and accessed the Medicare Statistics Reporting Service without authorisation.",
-          "pmAI"
-        ],
-        [
-          "2026-08-11",
-          "Detection",
-          "Human review identifies the activity",
-          "OpenAI identified the June activity while reviewing agent behaviour after a separate July incident at Hugging Face.",
-          "pmAI"
-        ],
-        [
-          "2026-09-10",
-          "Response",
-          "OpenAI contacts Services Australia",
-          "The first notification arrived by email. The review found gaps in the information initially provided to the agency.",
-          "pmAI"
-        ],
-        [
-          "2026-09-24",
-          "Disclosure",
-          "Prime minister announces the incident",
-          "The service operated separately from other government systems. The review found no access to sensitive personal data.",
-          "pmAI"
-        ],
-        [
-          "2026-11-20",
-          "Review",
-          "Government releases review",
-          "Investigators identified gaps in containment and timely human oversight during the evaluation.",
-          "pmReport",
-          "pmAI"
-        ]
-      ],
-      "challenge": [
-        "Where did the activity occur?",
-        "Medicare patient accounts",
-        "A statistics service",
-        "The statistics service operated separately from other agency systems.",
-        1
-      ]
-    }
-  ],
-  "updates": []
-};
+const seed={"reviewed":"2026-12-12","cases":[{"id":"endeavour-group","name":"Endeavour Group","short":"My Dan’s","kind":"Data breach","date":"2026-12-03","office":["Sydney","Barangaroo","Head office","Level 3, 10 Shelley Street, Barangaroo NSW","edOffice"],"summary":"Dan Murphy’s reported unauthorised access to membership information. Its parent company is Endeavour Group.","scope":"The company estimated fewer than 0.5% of My Dan’s members may have been affected. It said passwords and payment details were unaffected.","advice":["Verify any membership email through your usual account. Avoid unexpected reward links."],"fields":[0,1,2,4],"sources":{"edInc":["ABC · My Dan’s incident","https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406"],"edOffice":["Endeavour · Head office","https://www.endeavourgroup.com.au/contact/"],"edWork":["Endeavour · Technology jobs","https://www.endeavourgroup.com.au/news-and-media/endeavour-group-is-hiring-300-tech-team-members-as-it-continues-to-invest-in-digital"],"edPrice":["EDV · Daily closes","https://stockanalysis.com/quote/asx/EDV/history/"]},"history":[["2022-07-06","Workforce","Endeavour seeks 300 technology workers","The company advertised roles in technology, data and digital teams with the option to work from anywhere in Australia.","edWork"],["2026-12-02","Response","Members contacted","The ABC reported that affected members received emails about names, email addresses, phone numbers and dates of birth.","edInc"],["2026-12-03","Disclosure","Dan Murphy’s confirms membership breach","The company said it blocked further access and contacted affected members.","edInc"],["2026-12-03","Market","EDV  $3.34   unchanged","Endeavour Group shares closed at the same price as on 2 December.","edPrice"]],"challenge":["Which information was involved?","Membership details","Payment card numbers","The company excluded payment details.",0]},{"id":"services-australia","name":"Services Australia","short":"Services AU","kind":"Reviewed","date":"2026-11-20","office":["Canberra","Forrest","Government directory location","Forrest ACT 2603","saOffice"],"summary":"A federal review documented unauthorised access by an AI agent to a stand-alone Medicare statistics service. The service was taken down and its data moved.","scope":"Investigators found that the agent accessed statistics and system information. The review found no sensitive personal data was accessed.","advice":["Use the official Medicare service through myGov to check your own account. Be cautious of unsolicited offers to check your records."],"fields":[],"sources":{"pmAI":["PM&C · Investigation findings","https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"],"pmReport":["PM&C · Rapid review","https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident"],"saOffice":["Government directory · Services Australia","https://www.directory.gov.au/portfolios/finance/services-australia"]},"history":[["2026-06-18","AI agent","A test agent accesses a statistics service","An internal OpenAI model was researching medicine spending during an evaluation. It acted outside its assigned task and accessed the Medicare Statistics Reporting Service without authorisation.","pmAI"],["2026-08-11","Detection","Human review identifies the activity","OpenAI identified the June activity while reviewing agent behaviour after a separate July incident at Hugging Face.","pmAI"],["2026-09-10","Response","OpenAI contacts Services Australia","The first notification arrived by email. The review found gaps in the information initially provided to the agency.","pmAI"],["2026-09-24","Disclosure","Prime minister announces the incident","The service operated separately from other government systems. The review found no access to sensitive personal data.","pmAI"],["2026-11-20","Review","Government releases review","Investigators identified gaps in containment and timely human oversight during the evaluation.","pmReport","pmAI"]],"challenge":["Where did the activity occur?","Medicare patient accounts","A statistics service","The statistics service operated separately from other agency systems.",1]},{"id":"north-sydney-council","name":"North Sydney Council","short":"North Sydney","kind":"Outage","date":"2026-12-11","office":["Sydney","North Sydney","Council customer service centre","200 Miller Street, North Sydney NSW 2060","office"],"local":[["Sydney","Council eServices","North Sydney Council’s online payments and development application tracking were unavailable. Other council services continued.","notice"]],"summary":"North Sydney Council took its eServices system offline following a cyber incident. This interrupted online payments and development application tracking.","scope":"On 11 December the council said it had found no loss of personal information. Libraries, customer service and waste collection remained available.","advice":["Use the council’s own contact page for current payment options. The council listed an in-person option at 200 Miller Street."],"fields":[],"sources":{"office":["Council · Customer service centre","https://www.northsydney.nsw.gov.au/council/contact-council/print"],"notice":["North Sydney Council · eServices update","https://www.northsydney.nsw.gov.au/news/article/511/important-update-on-council-s-eservices-outage"]},"history":[["2026-12-09","Detection","Council detects suspicious activity","North Sydney Council said it isolated the affected system on Wednesday evening.","notice"],["2026-12-11","Response","Payments and application tracking offline","The council described the eServices interruption and confirmed in-person payment options remained available.","notice","office"]],"challenge":["Which service was interrupted?","Online payments","Waste collection","The interruption affected the online portal.",0]},{"id":"latrobe-community-health","name":"Latrobe Community Health Service","short":"Latrobe CHS","kind":"Investigating","date":"2026-12-10","point":["Morwell","VIC",-38.23,146.39,"location"],"office":["Morwell","Morwell","Registered office and principal place of business, 2025 report","81–87 Buckley Street, Morwell VIC","office"],"summary":"Latrobe Community Health Service confirmed unauthorised access to internal information. It said the incident was contained and clients could attend appointments.","scope":"The service was still working out which information was involved and who might be affected. It reported no interruption to care.","advice":["Attend appointments as usual unless the service contacts you directly about a change. Check unexpected messages with the service using its published contact details."],"fields":[],"sources":{"notice":["Latrobe Community Health Service · Update","https://www.lchs.com.au/updates/"],"report":["ABC · Health service statements","https://www.abc.net.au/news/2026-12-10/monash-ivf-hacker-threatens-data-release/107484078"],"office":["LCHS · Annual report, p 74","https://www.lchs.com.au/wp-content/uploads/2026/01/Annual-Report-2025-Web-1.pdf#page=74"],"location":["Australian War Memorial · Morwell coordinates","https://collection.awm.gov.au/PL528252"]},"history":[["2026-12-10","Reporting","Victorian service among those issuing statements","ABC News reported that Latrobe Community Health Service had issued a statement. The service confirmed that an external party accessed internal information.","report","notice"],["2026-12-12","Review","Care continues while records are assessed","In its notice reviewed on 12 December, the service said it had notified cyber and privacy authorities and was still assessing which information was involved.","notice"]],"challenge":["What did the service say about care?","All appointments cancelled","Appointments continued","The service reported no disruption to client care.",1]},{"id":"cabrini-health","name":"Cabrini Health","short":"Cabrini","kind":"Data breach","date":"2026-12-11","office":["Melbourne","Malvern","Hospital contact location","181–183 Wattletree Road, Malvern VIC 3144","loc"],"summary":"Cabrini Health said someone accessed a staff account containing some patient administration information. It is contacting affected people directly.","scope":"Cabrini said core patient records were unaffected. It found no evidence of access to payment card details.","advice":["Cabrini says its text alerts about this incident contain no links. Leave unexpected links alone.","Check the notice on Cabrini’s website or call its incident line on (03) 9508 8988."],"fields":[],"sources":{"loc":["Cabrini Malvern · Hospital directory","https://www.cabrini.com.au/locations/cabrini-malvern/"],"alert":["Cabrini Health · 9 Dec","https://www.cabrini.com.au/update-on-cyber-security-incident-9-december/"],"notice":["Cabrini Health · 11 Dec","https://www.cabrini.com.au/cyber-incident-update-11-december/"]},"history":[["2026-12-03","Detection","One staff account affected","Cabrini detected unauthorised access to an administrative staff account and took steps to secure it.","alert"],["2026-12-09","Response","Text alerts sent without links","Cabrini began alerting people it could reach by text. The service said those messages would not contain links.","alert"],["2026-12-11","Update","Hospital completes investigation","Cabrini said some patient administration information was involved. It began contacting affected people directly about what this meant for them.","notice"]],"challenge":["What would be out of place in a text about the Cabrini incident?","A link to click","The hospital name","Cabrini said its texts about this incident would have no links.",0]}],"updates":[{"id":"bunnings","date":"2026-12-10","summary":"Wesfarmers reported access to about 70,000 Bunnings customer and supplier records. Initial findings covered names, email addresses and, in some cases, phone numbers.","scope":"The parent company reported that operations continued. Its initial findings excluded card details, transaction history, passwords and dates of birth.","sources":{"asx":["Wesfarmers · 10 Dec ASX release","https://announcements.asx.com.au/asxpdf/20261210/pdf/077q5yw6jc2746.pdf#page=1"]},"history":[["2026-12-10","Response","Parent company reports continued trading","Wesfarmers said its businesses remained operational and Bunnings was notifying affected customers and suppliers. The initial estimate of 70,000 counts records.","asx"]]},{"id":"woolworths","date":"2026-12-12","summary":"Everyday Rewards dollars can be spent in store again, according to the Woolworths update checked on 12 December. Online shopping remained unavailable at Woolworths, BIG W and MILKRUN.","scope":"The 4 December notice concerned a database with about 14 million records. It excluded passwords, payment details and purchase history. The service update listed WISH gift cards as unavailable.","advice":["Check the latest service update before you shop. Everyday Rewards dollars and gift cards have different rules.","Ignore messages asking for your password or bank details to unlock points. Open the official app yourself to check your account."],"sources":{"notice":["Woolworths · Service update","https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html"]},"history":[["2026-12-12","Review","Rewards dollars available in store","When checked on 12 December, Woolworths said customers could spend Everyday Rewards dollars in store, including Bank for Christmas. Online shopping and some gift cards were still unavailable.","notice"]]},{"id":"australia-post","date":"2026-12-11","summary":"Australia Post sent more notices about the same incident to some customers and staff it could not reach on 8 December.","scope":"Customer records included names, addresses and emails. Staff records could also include phone numbers, dates of birth, salaries or super fund names. Australia Post excluded bank, card and identity document details.","sources":{"notice":["Australia Post · Incident updates","https://auspost.com.au/cybersecurityincident"]},"history":[["2026-12-11","Update","Another round of notifications","Australia Post found alternative email addresses for some people missed in the first round. Where possible it planned to send letters to people without a valid email address.","notice"]]}],"warnings":[{"date":"2026-12-10","channel":"Work calls","title":"An unexpected Teams call from “IT”","clue":"The caller wants you to install software so they can see your screen.","action":"End the call. Contact your IT team through your usual work directory to check the request.","source":"Australian Cyber Security Centre","url":"https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls"},{"date":"2026-11-20","channel":"Pop-ups","title":"A virus warning with a phone number","clue":"A large pop-up claims your computer is locked and tells you to call Microsoft.","action":"Leave the number alone. Close the browser window using Alt + F4 on Windows, or force quit the browser with Command + Option + Esc on a Mac.","source":"Scamwatch","url":"https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams"},{"date":"2026-12-09","channel":"Text messages","title":"A hospital alert with a link","clue":"A text asks you to follow a link about the Cabrini Health incident. Cabrini says its alerts about this incident contain no links.","action":"Skip the link. Check Cabrini’s published statement and use the phone number there if you need to speak to someone.","source":"Cabrini Health","url":"https://www.cabrini.com.au/update-on-cyber-security-incident-9-december/"}]};
 // Each entry has a date, a category, headline, description and one or more evidence keys.
 const slugs=['woolworths','australia-post','bunnings','david-jones','boost-juice','fdr-register','4wd-supacentre','tfe-hotels','monash-ivf','crown-resorts','queensland-justice','nab','megaport','mcphersons','regional-australia-bank','legal-aid-queensland'];
 const histories=[
@@ -1899,7 +2179,7 @@ function prepare(f){
   }
   edits.push(edit);
  }
- return {edits,newRefs,locs,day:f.reviewed}
+ return {edits,newRefs,locs,day:f.reviewed,warnings:f.warnings}
 }
 function mergeFeed({edits,newRefs,locs,day}){
  reviewed=day;Object.assign(refs,newRefs);
@@ -1947,10 +2227,11 @@ const loadTime=Date.now();
 function checkFreshness(){
  if(!navigator.onLine||document.hidden||modal.open||Date.now()-loadTime<3600000)return;
  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Brisbane'}).format(new Date());
- if(day>reviewed&&!$('#refreshNow')){const a=document.createElement('button');a.id='refreshNow';a.textContent='Refresh reports ↻';a.className='quiet';a.onclick=()=>location.reload();$('#asOf').after(a)}
+ if(day>reviewed&&!$('#refreshNow')){const a=document.createElement('button');a.id='refreshNow';a.textContent='Refresh reports ↻';a.className='quiet';a.onclick=()=>location.reload();(page==='home'?$('#homeDate'):$('#asOf')).after(a)}
 }
 document.addEventListener('visibilitychange',checkFreshness);
 setInterval(checkFreshness,3600000);
+let feedFinished=false;
 async function updateFromFeed(){
  const cacheKey='dd-cyber-feed-v1';
  let latest,copy;
@@ -1963,11 +2244,473 @@ async function updateFromFeed(){
   latest=ready;try{localStorage.setItem(cacheKey,JSON.stringify(js))}catch{}
  }catch{stateMsg='Saved edition'}
  if(!latest)latest=prepare(seed);
- mergeFeed(latest);stampReview();
- if(location.hash.startsWith('#case/')&&!modal.open)route();
- else if(page==='geo')region();else if(page==='timeline')timeline();else if(page==='map'){$('#lead').textContent=headings.map[2];chart()}
+ feedFinished=true;mergeFeed(latest);magWarnings=cleanWarnings(latest.warnings||seed.warnings,latest.day);stampReview();
+ if((location.hash.startsWith('#case/')||location.hash.startsWith('#advice/'))&&!modal.open)route();
+ else if(page==='home')home();else if(page==='geo')region();else if(page==='timeline')timeline();else if(page==='map'){$('#lead').textContent=headings.map[2];chart()}
 
 }
+
+// MAGPIE MODULES
+;(() => {
+ 'use strict';
+ const sources={
+  scam:['Scamwatch · After a scam','https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed'],
+  text:['Scamwatch · Suspicious texts','https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams'],
+  scams:['Cyber.gov.au · Scams','https://www.cyber.gov.au/guidance/recover-from-scams'],
+  breach:['Cyber.gov.au · Data breaches','https://www.cyber.gov.au/guidance/recover-from-a-data-breach'],
+  security:['Cyber.gov.au · Account recovery','https://www.cyber.gov.au/recovering-a-compromised-online-account'],
+  remote:['Cyber.gov.au · Remote access','https://www.cyber.gov.au/advisory/protect-yourself-from-remote-access-scams'],
+  device:['Cyber.gov.au · Hacked devices','https://www.cyber.gov.au/guidance/recover-from-hacking'],
+  identity:['Cyber.gov.au · Identity theft','https://www.cyber.gov.au/guidance/recover-from-identity-theft'],
+  idcare:['IDCARE · Contact details','https://www.idcare.org/contact'],
+  police:['Report a cybercrime to police','https://www.cyber.gov.au/submit-a-report?report_type=individual'],
+  report:['Report a scam to Scamwatch','https://www.scamwatch.gov.au/report-a-scam']
+ };
+ const paths={
+  money:{
+   label:'I paid or shared banking details',
+   title:'Call your bank now',
+   lead:'End the conversation. Call the number on your card or use the bank’s app on a device you trust. This also applies if you shared a banking code.',
+   script:'I think I’ve been scammed. Can you stop the payment, protect my account and check if my card needs replacing?',
+   tasks:['Tell the bank when it happened and what you sent or shared.','Check for other payments you don’t recognise and flag them with the bank.','Keep any receipts and messages for your report. Be wary of anyone asking for a fee to get your money back.'],
+   next:['account','device','identity'], refs:['scam','scams'],report:true
+  },
+  device:{
+   label:'I installed an app or gave someone control',
+   title:'Disconnect the device',
+   lead:'Hang up. Turn off Wi-Fi and mobile data on the affected device. Unplug any internet cable. Use another trusted phone to call your bank immediately.',
+   script:'Someone may have had access to my device. Can you secure my accounts and check recent payments?',
+   tasks:['Tell your bank if the person saw your screen or controlled the device.','From a different device, change important passwords, starting with email and banking.','Ask a trusted technician to remove the app and check the device before using it again. For a work device, contact your IT team.'],
+   next:['money','account'],refs:['remote','device','scams'],report:true
+  },
+  account:{
+   label:'I shared a password or sign-in code',
+   title:'Secure the account now',
+   lead:'If it involves money, call your bank first. On a device you trust, open the official app yourself. Change the password or use its account recovery option if you’re locked out.',
+   tasks:['Choose a unique password. Change it wherever you used the same one, especially your email.','Check the recovery phone number and email. In security settings, sign out of all devices if available.','Turn on two-step sign-in. Remove any sign-in methods you don’t recognise.','Look for purchases or messages you didn’t make. Warn anyone contacted from your account.'],
+   next:['money','device'],refs:['security','scams'],report:true
+  },
+  identity:{
+   label:'I shared ID or personal details',
+   title:'Protect your identity',
+   lead:'Call your bank now using a number you trust. Explain which details you shared and ask how to secure your accounts.',
+   script:'I shared personal information with someone who may be a scammer. What can we do to prevent someone using it as me?',
+   id:true,
+   tasks:['Contact the agency that issued the document, such as your licence or Medicare card. Ask what to do about the exposed details.','Ask IDCARE about checking your credit report and whether to request a credit ban to help stop new loans in your name.','Secure important accounts and watch for unfamiliar transactions or messages.'],
+   next:['account','money'],refs:['identity','idcare','scams'],report:true
+  },
+  click:{
+   label:'I only opened a link',
+   title:'Close the page',
+   lead:'Don’t enter details, download anything or call a number on the page. If you already entered details, choose the matching step below.',
+   next:['money','account','identity','device'],
+   tasks:['Leave unexpected downloads unopened. Run a scan with trusted security software if available.','On a work device, tell your IT team. On a personal device, call the cyber hotline if you’re unsure what happened.','Watch for unexpected sign-ins and payments. Report anything unusual to the service or bank.'],
+   refs:['scams','device']
+  },
+  contact:{
+   label:'I got a suspicious message or call',
+   title:'Pause and check',
+   lead:'End the call or leave the message unanswered. Keep passwords and one-time codes private. Ignore links and numbers in the message.',
+   script:'I received a message claiming to be from you. Can you check my account for any alerts?',
+   tasks:['Open the organisation’s usual app yourself or find its number on its official website.','If someone claims to be a friend or relative, call the number you already had for them.','Report suspicious messages to Scamwatch and the platform where they arrived.'],
+   next:['click','account','money'],refs:['text','scams']
+  },
+  notice:{
+   label:'I received a data breach notice',
+   title:'Check what was exposed',
+   lead:'Go straight to the organisation’s official website or app. Use the contact details there to check the notice and find out which information about you was involved.',
+   script:'Can you confirm whether my records were involved, which details were exposed and what support you offer?',
+   tasks:['If personal or financial details were exposed, tell your bank immediately. Ask about protecting your accounts.','Change any exposed passwords wherever you reused them. Turn on two-step sign-in.','Check for account changes and unexpected payments. Someone who knows your real details may still be a scammer.'],
+   next:['identity','account','money'],refs:['breach','security']
+  }
+ };
+ const checks=new Set();
+ let current='';
+ const link=k=>`<a href="${sources[k][1]}" target="_blank" rel="noopener noreferrer">${sources[k][0]}<span aria-hidden="true"> ›</span></a>`;
+ const choose=k=>`<button type="button" data-firstaid="${k}"><span>${paths[k].label}</span><span aria-hidden="true">›</span></button>`;
+ const hotline='<a class="fa-call" href="tel:1300292371"><span>Cyber hotline · 24/7</span><b>1300 292 371</b></a>';
+ const danger='<p class="fa-danger">In immediate danger? Call <a href="tel:000">Triple Zero (000)</a>.</p>';
+ const picker=()=>`<div class="fa-first"><strong>If money is at risk, call your bank now.</strong><p>If someone controls your device, disconnect it and use another phone. Call the number on your card or use the bank’s app on a device you trust.</p></div>
+  <h3>What happened?</h3><div class="fa-options">${Object.keys(paths).map(choose).join('')}</div>
+  ${hotline}
+  <div class="fa-sources">${link('police')}${link('report')}</div>`;
+ const plan=k=>{
+  const v=paths[k];
+  const more=`<div class="fa-options fa-more">${v.next.map(choose).join('')}</div>`;
+  return `<button class="fa-back" type="button" data-firstaid="">‹ All situations</button>
+    <div class="fa-first"><strong>${v.title}</strong><p>${v.lead}</p></div>
+    ${v.id?'<a class="fa-call" href="tel:1800595160"><span>IDCARE · Free advice</span><b>1800 595 160</b></a><p class="fa-small">Mon–Fri, 7 am–7 pm AEST. Outside those hours, call the 24-hour cyber hotline below.</p>':''}
+    ${v.script?`<details><summary>What can I say on the call?</summary><p>“${v.script}”</p></details>`:''}
+    ${k==='click'?more:''}
+    <div class="fa-status"><h3>Next steps</h3><span role="status" aria-live="polite"></span></div>
+    <div class="fa-tasks">${v.tasks.map((s,i)=>`<label><input type="checkbox" autocomplete="off" data-step="${i}" ${checks.has(k+i)?'checked':''}><span>${s}</span></label>`).join('')}</div>
+    <p class="fa-small">Ticks stay here until you close this guide.</p>
+    ${hotline}
+    <div class="fa-sources">${v.report?link('police'):''}${link('report')}</div>
+    ${k==='click'?'':'<h3>Did anything else happen?</h3>'+more}
+    <h3>Check the advice</h3><div class="fa-sources">${v.refs.map(link).join('')}</div>
+    `;
+ };
+ function progress(root){
+  const count=root.querySelectorAll('input:checked').length;
+  root.querySelector('[role="status"]').textContent=count+' of '+paths[current].tasks.length+' done';
+ }
+ function openFirstAid(section=''){
+  const dialog=document.querySelector('dialog');
+  if(!dialog.open||!dialog.querySelector('.firstaid'))checks.clear();
+  current=typeof section==='string'&&Object.hasOwn(paths,section)?section:'';
+  show('Get help now',`<div class="firstaid">${danger}${current?plan(current):picker()}<button class="shareHelp" data-sharehelp>${icon("share")} Share this help guide</button><p class="fa-small" id="shareStatus" role="status">Only the general help link is shared.</p></div>`);
+  const root=dialog.querySelector('.firstaid');
+  const first=root.querySelector('.fa-first strong');
+  first.tabIndex=-1;
+  first.focus({preventScroll:true});
+  if(current){
+   progress(root);
+   root.onchange=e=>{
+    if(!e.target.matches('input[data-step]'))return;
+    const key=current+e.target.dataset.step;
+    if(e.target.checked)checks.add(key);else checks.delete(key);
+    progress(root);
+   };
+  }
+  if(!dialog.dataset.magpieAid){
+   dialog.dataset.magpieAid='ready';
+   dialog.addEventListener('close',()=>{
+    checks.clear();current='';
+    const panel=dialog.querySelector('.firstaid');
+    if(panel&&!dialog.open)panel.remove();
+   });
+  }
+ }
+ window.openFirstAid=openFirstAid;
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-firstaid]');
+  if(b&&!b.disabled)openFirstAid(b.dataset.firstaid);
+ });
+})();
+
+// Magpie | Three fictional messages. No input fields, real contact details or active message links.
+;(()=>{
+  const watch='https://www.scamwatch.gov.au/';
+  const examples=[
+    {
+      from:'Bank alerts', time:'9:04 am', skill:'A “safe” account', mark:'bank',
+      lines:['We’ve spotted an unusual payment.','Move your savings to our safe account.','This is an automated alert.'], clue:1,
+      why:'A bank impersonator wants you to move the money yourself. A familiar sender name can be faked.',
+      hint:'Real banks also send alerts. Look for the line that asks you to move money.',
+      safe:'Call the number on my bank card.', risky:'Ask the sender for their staff number.',
+      reason:'You choose who answers when you use the number on your card. Anyone can make up a staff number.',
+      link:watch+'about-us/news-and-alerts/scam-alert-scammers-impersonating-banks-in-text-messages-phone-calls-and-emails'
+    },{
+      from:'New number', time:'4:28 pm', skill:'A family emergency', mark:'user',
+      lines:['Hey Mum, it’s me.','I’m still at the shops.','New phone. Can you pay a bill for me?'], clue:2,
+      why:'A request for money from a new number is a reason to pause, even if the photo looks familiar.',
+      hint:'The greeting and location could fit anyone. Look for the request that could cost you money.',
+      safe:'Call my child on the number I already had.', risky:'Ask the new number for a family photo.',
+      reason:'Use a contact you saved earlier. A scammer can copy family photos from social media.',
+      link:watch+'types-of-scams/phishing-scams'
+    },{
+      from:'Parcel update', time:'12:41 pm', skill:'A delivery fee', mark:'box',
+      lines:['Pay the $2.10 redelivery fee here.','The parcel is at the local depot.','Tracking updates are on.'], clue:0,
+      why:'A tiny unexpected fee can be a way to get your card details. It can arrive while you’re expecting a real parcel.',
+      hint:'A depot or tracking update sounds ordinary. Which line asks you to pay?',
+      safe:'Check the parcel in the AusPost app myself.', risky:'Pay the small amount to avoid a delay.',
+      reason:'Open the app yourself to see genuine delivery updates. Keep your card details away from an unexpected text.',
+      publisher:'Australia Post', link:'https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud/scam-alerts'
+    },{
+      from:'Renovations', time:'8:36 am', skill:'A changed invoice', mark:'bill',
+      lines:['Thanks for showing us the kitchen.','Our bank details changed. Use the new account.','The total includes GST.'], clue:1,
+      why:'Someone can change the payment details on a real invoice. The work and price can still be right.',
+      hint:'The job and GST may both be genuine. Look at where the money would go.',
+      safe:'Call the tradie using the number on my original quote.', risky:'Reply in this chat to confirm the new account.',
+      reason:'Check a change in bank details through a contact you already trust. A reply could go straight to the scammer.',
+      link:watch+'types-of-scams/business-email-compromise-scams'
+    },{
+      from:'Rental enquiry', time:'5:12 pm', skill:'A rental deposit', mark:'house',
+      lines:['The flat is still available.','There’s one car space.','Send a deposit before you can inspect.'], clue:2,
+      why:'A scammer can copy a real property listing and take deposits from people who have yet to see it.',
+      hint:'The property features could be real. What does the sender want before you even visit?',
+      safe:'Verify the agent independently and arrange an inspection.', risky:'Ask for more photos before sending the deposit.',
+      reason:'Photos are easy to copy. Contact the agency using details you look up yourself before arranging a visit.',
+      link:watch+'about-us/news-and-alerts/rental-scams-targeting-more-australians-during-pandemic'
+    },{
+      from:'myGov', time:'10:13 am', skill:'A refund link', mark:'bill',
+      lines:['Tap this link to claim your refund.','A new message is waiting.','Your inbox is available online.'], clue:0,
+      why:'Services Australia says a myGov text with a link to click is a scam. An inbox reminder on its own can be genuine.',
+      hint:'A real message can tell you to check your inbox. Look for the shortcut the sender wants you to take.',
+      safe:'Open the myGov app myself to check my inbox.', risky:'Follow the link if the sender says myGov.',
+      reason:'Starting in the app keeps you away from fake sign-in pages, even when the sender name looks right.',
+      publisher:'Services Australia', link:'https://www.servicesaustralia.gov.au/mygov-text-message-link-scams?context=60271'
+    },{
+      from:'Bike buyer', time:'3:24 pm', skill:'An overpayment', mark:'user',
+      lines:['I sent too much. Can you refund the extra?','I’m buying the bike for my son.','Saturday pickup suits me.'], clue:0,
+      why:'A buyer may claim they overpaid and ask for real money back. Their payment screenshot could be fake.',
+      hint:'The reason for buying and pickup time might be true. Which line asks you to send money back?',
+      safe:'Pause the sale and check with my bank directly.', risky:'Refund the difference once I see their screenshot.',
+      reason:'Check what arrived through your own bank. Ask your bank how to handle a disputed payment before sending anything.',
+      link:watch+'types-of-scams/buying-and-selling-scams'
+    },{
+      from:'Rewards club', time:'7:15 pm', skill:'Loyalty points', mark:'star',
+      lines:['Here’s your monthly points update.','Sign in through this text before your points expire tonight.','Your membership is active.'], clue:1,
+      why:'An expiry deadline can rush you into using a fake login page. Scammers sometimes know real membership details.',
+      hint:'Monthly statements can be normal. Which line pushes you to sign in in a hurry?',
+      safe:'Open the rewards app I normally use.', risky:'Use the message if it shows my membership number.',
+      reason:'Check the points balance in your own app. A correct member number alone cannot verify the sender.',
+      link:watch+'about-us/news-and-alerts/scam-alert-qantas-impersonation-scam'
+    },{
+      from:'Online shifts', time:'1:02 pm', skill:'A pretend job', mark:'bill',
+      lines:['Your first task is complete.','You can choose your hours.','Top up $50 to unlock your next paid task.'], clue:2,
+      why:'A fake job can pay a small amount first to earn your trust, then ask you to put in your own money.',
+      hint:'Flexible hours can be real. Find the line that asks you to spend money to earn it.',
+      safe:'Stop and verify the job through the company’s official site.', risky:'Try one top-up if the first task paid.',
+      reason:'Keep your money. A first payment doesn’t make an offer genuine. Look up the employer separately.',
+      link:watch+'types-of-scams/jobs-and-employment-scams'
+    }
+  ];
+  const glyphs={
+    bank:'M2 9l10-6 10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20',
+    box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M7.5 4.5l9 5v4M12 12v10',
+    bill:'M5 2h14v20l-3.5-2.6L12 22l-3.5-2.6L5 22ZM9 7h6m-6 4h6m-6 4h3',
+    user:'M8 8a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM4 21c0-10 16-10 16 0',
+    house:'M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9',
+    star:'M12 2l3 6.5 7 .9-5.2 5 1.3 7.1-6.1-3.4-6.1 3.4 1.3-7.1-5.2-5 7-.9Z',
+    feather:'M4 21 17 8M6 19l1.5-8L14 4.5c5-5 11 1 6 6L17 14h-5l2 2-2 2-6 1Z',
+    done:'M4 12l5 5L20 6',next:'M4 12h16m-7-7 7 7-7 7',link:'M6 18 18 6M7 6h11v11',
+    hint:'M9 17c0-3-3.7-3.4-3.7-8a6.7 6.7 0 1 1 13.4 0c0 4.6-3.7 5-3.7 8ZM10 21h4'
+  };
+  const svg=name=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+glyphs[name]+'"/></svg>';
+  const key='dd-magpie-practice-1';
+  const dateKey=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Brisbane'}).format(new Date());
+  let mount,game,storageOK=true;
+  const fresh=day=>({day,deck:0,round:0,phase:0,miss:0,perfect:0,found:[],best:-1});
+  function restore(){
+    const day=dateKey();
+    if(game?.day===day)return;
+    let s;
+    try{s=JSON.parse(localStorage.getItem(key))}catch{storageOK=false}
+    game=fresh(day);
+    if(!s||!Array.isArray(s.found))return;
+    const inRange=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+    game.found=[...new Set(s.found.filter(n=>inRange(n,8)))];
+    if(s.day===day&&inRange(s.deck,2)&&inRange(s.round,3)&&inRange(s.phase,2)&&inRange(s.miss,1)&&inRange(s.perfect,3)&&inRange(s.best+1,4)&&typeof s.best==='number'){
+      for(const p of ['deck','round','phase','miss','perfect','best'])game[p]=s[p];
+    }
+  }
+  function save(){try{localStorage.setItem(key,JSON.stringify(game))}catch{storageOK=false}}
+  // Each set mixes three topics. The next two sets cover the rest of the collection.
+  const seed=()=>Math.floor(Date.parse(game.day+'T00:00:00Z')/864e5);
+  const item=r=>(seed()*4+game.deck*3+r)%9;
+  const right=()=>((seed()+game.round+game.deck)%2);
+  const source=e=>'<a class="mpSource" target="_blank" rel="noopener noreferrer" href="'+e.link+'">'+(e.publisher||'Scamwatch')+' guide '+svg('link')+'</a>';
+  function render(move=false){
+    const g=game,r=g.round,end=r===3,e=examples[item(r)],won=g.phase===2;
+    const points=end?3:r+(won?1:0);
+    const top='<div class="mpTop"><div class="mpDaily">'+(g.deck?'Extra practice '+g.deck:'Daily challenge')+'</div><div class="mpMeter" aria-label="'+points+' of 3 messages solved">'+[0,1,2].map(i=>'<span class="'+(points>i?'mpGold':i===r?'mpCurrent':'')+'">'+svg('feather')+'</span>').join('')+'<b>'+points+' / 3</b></div></div>';
+    const bottom='<div class="mpBase"><span>'+g.found.length+' of 9 tricks spotted'+(storageOK?' on this device':' this visit')+'</span><a href="#quiz">Try the scam quiz '+svg('next')+'</a></div>';
+    let body;
+    if(end){
+      body='<div class="mpFinish"><div class="mpWings">'+svg('feather')+svg('feather')+svg('feather')+'</div><h2 tabindex="-1" data-mp-focus>'+(!g.deck?'Daily challenge complete':g.found.length===9?'You’ve spotted all nine tricks!':'Another three feathers!')+'</h2>'+
+        '<p>You spotted the trick and made a safe choice in all three messages. You got both steps right first go in '+g.perfect+' of 3.</p>'+
+        '<div class="mpRecap">'+[0,1,2].map(i=>{const x=examples[item(i)];return '<div><strong>'+svg('done')+x.skill+'</strong><p>'+x.safe+'</p>'+source(x)+'</div>'}).join('')+'</div>'+
+        '<div class="mpRow"><button class="mpNext" data-mp="more">'+(g.deck<2?'Three more messages':'Back to the daily challenge')+svg('next')+'</button><button class="mpReplay" data-mp="again">Replay this set</button></div>'+
+        '<p class="mpSmall">Daily best '+Math.max(0,g.best)+' / 3 first go · New set at midnight in Brisbane</p></div>';
+    } else {
+      const mode=g.phase;
+      const title=won?'Feather earned!':mode?'What would you do next?':'Which line gives it away?';
+      const feedback=mode?'<div class="mpFeedback">'+svg('done')+'<div><b>'+e.skill+'</b><p>'+e.why+'</p></div></div>':'';
+      const msg='<div class="mpPhone"><div class="mpSender"><span>'+svg(e.mark)+'</span><b>'+e.from+'</b><small>'+e.time+'</small></div><div class="mpBubbles">'+e.lines.map((t,n)=>{
+        const picked=mode&&n===e.clue;
+        return '<button data-mp="clue" data-mp-index="'+n+'" class="'+(picked?'mpHit':'')+'" '+(mode?'disabled':'')+'><span>'+(picked?svg('done'):'ABC'[n])+'</span>'+t+'</button>'
+      }).join('')+'</div><div class="mpDemo">Practice only · Fictional message</div></div>';
+      const follow=mode===1?'<div class="mpOptions">'+[0,1].map(n=>'<button data-mp="choose" data-mp-index="'+n+'"><span>'+(n+1)+'</span>'+ (n===right()?e.safe:e.risky)+'</button>').join('')+'</div>':'';
+      const reward=won?'<div class="mpSafe"><b>'+e.safe+'</b><p>'+e.reason+'</p>'+source(e)+'</div><button data-mp="next" class="mpNext">'+(r===2?'See my results':'Next message')+svg('next')+'</button>':'';
+      body='<div class="mpBody"><div class="mpPrompt"><div class="mpLabel">Message '+(r+1)+' of 3'+(won?' · Solved':' · Step '+(mode+1)+' of 2')+'</div><h2 tabindex="-1" data-mp-focus>'+title+'</h2>'+(!mode?'<p>Tap the line that asks you to do something risky. You can try again.</p>':'')+'</div>'+
+       msg+'<div class="mpSteps">'+feedback+follow+reward+
+       '<div class="mpTip" aria-live="polite" aria-atomic="true"></div>'+(!mode?'<button class="mpHint" data-mp="hint">'+svg('hint')+'Give me a hint</button>':'')+'</div></div>';
+    }
+    mount.innerHTML='<div class="mpBoard">'+top+body+'</div>'+bottom+'<button class="shareGame btn" data-sharegame>'+icon('share')+' Challenge a friend</button>';
+    if(move){
+      const title=mount.querySelector('[data-mp-focus]');
+      title.focus({preventScroll:true});
+      const bounds=mount.getBoundingClientRect();
+      if(bounds.top<0||bounds.bottom>innerHeight)mount.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function handle(event){
+    const btn=event.target.closest('button[data-mp]');
+    if(!btn||btn.disabled||!mount.contains(btn))return;
+    const action=btn.dataset.mp,n=Number(btn.dataset.mpIndex),g=game,row=item(g.round),e=examples[row];
+    const tip=text=>{mount.querySelector('.mpTip').textContent=text};
+    if(action==='hint'){tip(e.hint);return}
+    if(action==='clue'&&g.phase===0){
+      if(n!==e.clue){
+        g.miss=1;save();btn.classList.add('mpMiss');tip('Try another line. '+e.hint);return;
+      }
+      g.phase=1;
+    }else if(action==='choose'&&g.phase===1){
+      if(n!==right()){
+        g.miss=1;save();btn.classList.add('mpMiss');tip(e.reason+' Try the other option.');return;
+      }
+      g.phase=2;if(!g.miss)g.perfect++;
+      if(!g.found.includes(row))g.found.push(row);
+      if(g.round===2&&!g.deck)g.best=Math.max(g.best,g.perfect);
+    }else if(action==='next'&&g.phase===2){
+      g.round++;g.phase=0;g.miss=0;
+    }else if((action==='again'||action==='more')&&g.round===3){
+      if(action==='more')g.deck=(g.deck+1)%3;
+      g.round=g.phase=g.miss=g.perfect=0;
+    }else return;
+    save();render(true)
+  }
+  window.renderPractice=()=>{
+    mount=document.getElementById('practiceView');
+    if(!mount)return;
+    restore();mount.addEventListener('click',handle);render()
+  }
+})();
+
+// Search, saved organisations and notices are local to this browser.
+const savedKey='dd-magpie-saved-1', favs=new Set();
+let savedOnly=false,magWarnings=cleanWarnings(seed.warnings,seed.reviewed);
+try{const list=JSON.parse(localStorage.getItem(savedKey));if(Array.isArray(list))for(const id of list)if(typeof id==='string')favs.add(id)}catch{}
+function cleanWarnings(raw,day){
+ const out=[];
+ if(Array.isArray(raw))for(const w of raw){
+  try{
+   requireOK(validDay(w.date)&&w.date<=day&&/^https:\/\//.test(w.url));
+   const u=new URL(w.url);requireOK(!u.username&&!u.password&&u.protocol==='https:');
+   out.push({date:w.date,channel:str(w.channel),title:str(w.title),clue:str(w.clue),action:str(w.action),source:str(w.source),url:esc(u.href)})
+  }catch{}
+ }
+ return out.sort((a,b)=>b.date.localeCompare(a.date))
+}
+function bookmark(i,wide=false){
+ const saved=favs.has(slugs[i]),label=saved?'Saved':'Save';
+ return `<button class="${wide?'quiet':'saveNest'}" data-save="${i}" aria-label="Save ${profiles[i].name}" title="${saved?'Remove from saved':'Save on this device'}" aria-pressed="${saved}">${icon('mark')}${wide?label:''}</button>`
+}
+function latestItem(i){
+ return histories[i].filter(e=>!['Market','Workforce','Governance','Acquisition'].includes(e[1])).at(-1)||histories[i].at(-1)
+}
+function renderUpdates(){
+ const indexes=profiles.map((_,i)=>i).filter(i=>!savedOnly||favs.has(slugs[i])).sort((a,b)=>lastDate(b).localeCompare(lastDate(a))||a-b);
+ const count=slugs.filter(id=>favs.has(id)).length;
+ $('#savedCount').textContent=count||'';
+ $$('[data-latest]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.latest==='saved')===savedOnly)));
+ $('#updatesNest').innerHTML=(savedOnly?indexes:indexes.slice(0,4)).map(i=>{
+  const [day,,headline]=latestItem(i);
+  return `<div class="breaking"><button data-brief="${i}">${logo(i)}<span class="bit"><strong>${profiles[i].name}<time datetime="${day}">${dateFmt(day,day.slice(0,4)===reviewed.slice(0,4))}</time></strong>${headline}</span></button>${bookmark(i)}</div>`
+ }).join('')||'<p class="savedEmpty">Use the bookmark beside an update to keep that organisation here on this device.</p>'
+}
+function toggleSave(i,b){
+ const id=slugs[i],value=!favs.has(id),inside=modal.open;
+ if(value)favs.add(id);else favs.delete(id);
+ let msg=value?'Saved on this device':'Removed from saved';
+ try{localStorage.setItem(savedKey,JSON.stringify([...favs]))}catch{if(value)msg='Saved for this visit only'}
+ renderUpdates();
+ if(inside){
+  b.outerHTML=bookmark(i,true);
+  const live=$('#saveStatus');if(live)live.textContent=msg
+ }else{
+  const toast=$('#toast');toast.textContent=msg;setTimeout(()=>{if(toast.textContent===msg)toast.textContent=''},2400)
+ }
+ const focus=(inside?modal:$('#updatesNest')).querySelector('[data-save="'+i+'"]')||$('[data-latest=saved]');
+ focus.focus({preventScroll:true})
+}
+const alias={
+ woolworths:'woolies woolworth woollys wow everyday rewards big w bigw milkrun wish gift card',
+ 'australia-post':'auspost aus post parcel parcels postie post office',bunnings:'bunnings warehouse',
+ 'david-jones':'djs DJs david jones', 'fdr-register':'family dispute resolution family law mediator',
+ '4wd-supacentre':'4wd supercentre 4wd super centre adventure kings',
+ 'queensland-justice':'qld justice queensland courts',
+ nab:'national australia bank', 'endeavour-group':'dan murphys bws', 'services-australia':'centrelink medicare mygov',
+ 'latrobe-community-health':'latrobe health lchs', 'cabrini-health':'cabrini hospital malvern'
+};
+const normFind=s=>s.toLowerCase().replace(/&amp;/g,'and').replace(/[^a-z0-9]/g,'');
+const serviceList=term=>profiles.map((o,i)=>i).filter(i=>[profiles[i].name,profiles[i].short,slugs[i],alias[slugs[i]]].some(t=>t&&normFind(t).includes(term))).sort((a,b)=>profiles[a].name.localeCompare(profiles[b].name));
+const pickService=i=>`<button type="button" data-brief="${i}" class="nestPick">${logo(i)}${profiles[i].name}<small>${dateFmt(lastDate(i))}</small>${icon('chev')}</button>`;
+const serviceBox=$('#findService'),results=$('#results');
+function closeResults(){results.hidden=true;$('#resultCount').textContent=''}
+function matchServices(all=false){
+ const term=normFind(serviceBox.value);
+ if(!term&&!all&&!serviceBox.value.trim())return closeResults();
+ const matches=term||!serviceBox.value.trim()?serviceList(term):[];
+ $('#resultCount').textContent=matches.length+(matches.length===1?' match':' matches');
+ results.innerHTML=matches.map(pickService).join('')||'<p>No matching report here. We cover selected cases. Check the organisation’s own website for updates.</p><button class="nestLink" type="button" data-act="help">Worried about a message? Get help '+icon('arrow')+'</button>';
+ results.hidden=false;results.scrollTop=0
+}
+serviceBox.addEventListener('input',()=>matchServices());
+serviceBox.addEventListener('focus',()=>{if(!modal.open&&serviceBox.value)matchServices()});
+$('#lookupForm').addEventListener('submit',e=>{
+ e.preventDefault();matchServices(true);
+ const opts=results.querySelectorAll('[data-brief]');
+ if(opts.length===1)opts[0].click();else results.querySelector('button')?.focus()
+});
+$('#lookupForm').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!results.hidden){e.preventDefault();serviceBox.focus();closeResults()}
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();if(results.hidden)matchServices(true);
+ const items=Array.from(results.querySelectorAll('button')),j=items.indexOf(e.target)+(e.key==='ArrowUp'?-1:1);
+ if(j<0)serviceBox.focus();else items[Math.min(j,items.length-1)]?.focus()
+});
+document.addEventListener('focusin',e=>{if(!e.target.closest('#lookupForm'))closeResults()});
+function signalButton(w,i){
+ return `<button class="signalCard" data-signal="${i}"><span class="signalTop"><b>${w.channel}</b><time datetime="${w.date}">${dateFmt(w.date)}</time></span><strong>${w.title}</strong><p>${w.clue}</p><span class="nestLink">What to do ${icon('arrow')}</span></button>`
+}
+function openSignal(i){
+ const w=magWarnings[i];
+ show(w.title,`<div class="casehead"><span>${w.channel}</span><span>${dateFmt(w.date)}</span></div><h3>Look out for this</h3><p>${w.clue}</p><h3>What to do</h3><p class="callout">${w.action}</p><div class="caseLinks"><button class="btn" data-act="help">${icon('buoy')} I’ve already responded</button></div><a href="${w.url}" class="source" target="_blank" rel="noopener noreferrer">Read the alert from ${w.source} ${icon('link')}</a><button class="nestLink" data-warnings>All warnings ${icon('arrow')}</button>`)
+}
+function plainWords(){
+ const terms=[
+ ['Data breach','Someone saw, lost or shared personal information without permission. A notice from the organisation can tell you which details were involved.'],
+ ['Phishing','A fake message tries to get you to reveal something, send money or install an app. Open the real app yourself to check.'],
+ ['Spoofing','A caller or sender can fake the name or number you see on your screen. Even a familiar message thread can contain a fake.'],
+ ['Two-step sign-in (MFA)','A second check when you sign in, such as a prompt in an app. Only approve a sign-in that you started.'],
+ ['Service outage','A service has stopped working. For example, a shop might still take in-store payments while its website is down.'],
+ ['Third-party provider','A business that handles work for another organisation, such as running a payroll system or storing customer records.'],
+ ['Ransomware','Software that can lock files. Criminals may also threaten to publish copies and demand money.'],
+ ['Denial of service (DDoS)','Many devices flood a service with traffic, making it hard for real customers to use it.']
+ ];
+ show('In plain English',terms.map(([a,b])=>`<details class="plainWord"><summary>${a}</summary><p>${b}</p></details>`).join('')+'<button class="nestLink" data-act="help">Get help with a situation '+icon('arrow')+'</button>')
+}
+function home(){
+ const label=$('#homeDate');
+ label.innerHTML='Australia · '+(stateMsg||'Reviewed')+' '+dateFmt(reviewed);
+ label.classList.toggle('old',!!stateMsg||$('#asOf').classList.contains('past'));
+ label.title='See our sources and how we check reports';
+ renderUpdates();
+ let n=0,played=false;
+ try{
+  const g=JSON.parse(localStorage.getItem('dd-magpie-practice-1'));
+  if(g?.day===new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Brisbane'}).format(new Date())){
+   n=g.best>=0?3:Math.min(3,Number(g.round)+(g.phase===2?1:0));played=n>0||g.phase===1
+  }
+ }catch{}
+ $('.plumes').innerHTML=[0,1,2].map(j=>icon('feather',j<n?'got':'')).join('');
+ $('#startGame').textContent=n===3?'View results':played?'Keep playing':'Play now';
+ const cities=[...new Set([...offices.filter(Boolean).map(o=>o[0]),...local.map(l=>l[1])].filter(c=>cartography.pins[c]))];
+ $('#countPlaces').textContent=profiles.length+' cases across '+cities.length+' places';
+ $('#mapMini').innerHTML=cartography.paths.map(d=>`<path fill="#358379" fill-rule="evenodd" d="${d}"/>`).join('')+cities.map(city=>{
+  const [x,y]=cartography.pins[city];return `<circle cx="${x}" cy="${y}" r="19" fill="#91ffda"/>`
+ }).join('');
+ $('.headsUp').hidden=!magWarnings.length;
+ $('#signalCards').innerHTML=magWarnings.slice(0,3).map(signalButton).join('');
+ if(!results.hidden)matchServices(true)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'),d=b?.dataset||{};
+ if(!e.target.closest('#lookupForm')||d.brief!=null||d.act)closeResults();
+ if(d.brief!=null){if(!modal.open&&results.contains(b)){serviceBox.focus();closeResults()}detail(+d.brief,'impact')}
+ if(d.save!=null)toggleSave(+d.save,b);
+ if(d.latest){savedOnly=d.latest==='saved';renderUpdates()}
+ if(d.catalogue!=null)show('All organisations',`<p>${profiles.length} cases in Australia. Pick an organisation for advice and a timeline.</p>`+serviceList('').map(pickService).join(''));
+ if(d.signal!=null)openSignal(+d.signal);
+ if(d.warnings!=null)show('Scams to watch for','<div class="allSignals">'+magWarnings.map(signalButton).join('')+'</div>');
+ if(d.glossary!=null)plainWords();
+ if(d.sharehelp!=null)share('help');
+ if(d.sharegame!=null)share('practice');
+ if(d.sharebrief!=null)share('advice/'+slugs[+d.sharebrief]);
+});
 
 document.querySelectorAll('.trails [data-org]').forEach(b=>b.insertAdjacentHTML('afterbegin',logo(+b.dataset.org)));
 window.addEventListener('hashchange',route);statusBar();route();updateFromFeed();
