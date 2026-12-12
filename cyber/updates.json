@@ -290,6 +290,71 @@
         "The service reported no disruption to client care.",
         1
       ]
+    },
+    {
+      "id": "cabrini-health",
+      "name": "Cabrini Health",
+      "short": "Cabrini",
+      "kind": "Data breach",
+      "date": "2026-12-11",
+      "office": [
+        "Melbourne",
+        "Malvern",
+        "Hospital contact location",
+        "181–183 Wattletree Road, Malvern VIC 3144",
+        "loc"
+      ],
+      "summary": "Cabrini Health said someone accessed a staff account containing some patient administration information. It is contacting affected people directly.",
+      "scope": "Cabrini said core patient records were unaffected. It found no evidence of access to payment card details.",
+      "advice": [
+        "Cabrini says its text alerts about this incident contain no links. Leave unexpected links alone.",
+        "Check the notice on Cabrini’s website or call its incident line on (03) 9508 8988."
+      ],
+      "fields": [],
+      "sources": {
+        "loc": [
+          "Cabrini Malvern · Hospital directory",
+          "https://www.cabrini.com.au/locations/cabrini-malvern/"
+        ],
+        "alert": [
+          "Cabrini Health · 9 Dec",
+          "https://www.cabrini.com.au/update-on-cyber-security-incident-9-december/"
+        ],
+        "notice": [
+          "Cabrini Health · 11 Dec",
+          "https://www.cabrini.com.au/cyber-incident-update-11-december/"
+        ]
+      },
+      "history": [
+        [
+          "2026-12-03",
+          "Detection",
+          "One staff account affected",
+          "Cabrini detected unauthorised access to an administrative staff account and took steps to secure it.",
+          "alert"
+        ],
+        [
+          "2026-12-09",
+          "Response",
+          "Text alerts sent without links",
+          "Cabrini began alerting people it could reach by text. The service said those messages would not contain links.",
+          "alert"
+        ],
+        [
+          "2026-12-11",
+          "Update",
+          "Hospital completes investigation",
+          "Cabrini said some patient administration information was involved. It began contacting affected people directly about what this meant for them.",
+          "notice"
+        ]
+      ],
+      "challenge": [
+        "What would be out of place in a text about the Cabrini incident?",
+        "A link to click",
+        "The hospital name",
+        "Cabrini said its texts about this incident would have no links.",
+        0
+      ]
     }
   ],
   "updates": [
@@ -313,6 +378,81 @@
           "asx"
         ]
       ]
+    },
+    {
+      "id": "woolworths",
+      "date": "2026-12-12",
+      "summary": "Everyday Rewards dollars can be spent in store again, according to the Woolworths update checked on 12 December. Online shopping remained unavailable at Woolworths, BIG W and MILKRUN.",
+      "scope": "The 4 December notice concerned a database with about 14 million records. It excluded passwords, payment details and purchase history. The service update listed WISH gift cards as unavailable.",
+      "advice": [
+        "Check the latest service update before you shop. Everyday Rewards dollars and gift cards have different rules.",
+        "Ignore messages asking for your password or bank details to unlock points. Open the official app yourself to check your account."
+      ],
+      "sources": {
+        "notice": [
+          "Woolworths · Service update",
+          "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html"
+        ]
+      },
+      "history": [
+        [
+          "2026-12-12",
+          "Review",
+          "Rewards dollars available in store",
+          "When checked on 12 December, Woolworths said customers could spend Everyday Rewards dollars in store, including Bank for Christmas. Online shopping and some gift cards were still unavailable.",
+          "notice"
+        ]
+      ]
+    },
+    {
+      "id": "australia-post",
+      "date": "2026-12-11",
+      "summary": "Australia Post sent more notices about the same incident to some customers and staff it could not reach on 8 December.",
+      "scope": "Customer records included names, addresses and emails. Staff records could also include phone numbers, dates of birth, salaries or super fund names. Australia Post excluded bank, card and identity document details.",
+      "sources": {
+        "notice": [
+          "Australia Post · Incident updates",
+          "https://auspost.com.au/cybersecurityincident"
+        ]
+      },
+      "history": [
+        [
+          "2026-12-11",
+          "Update",
+          "Another round of notifications",
+          "Australia Post found alternative email addresses for some people missed in the first round. Where possible it planned to send letters to people without a valid email address.",
+          "notice"
+        ]
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "date": "2026-12-10",
+      "channel": "Work calls",
+      "title": "An unexpected Teams call from “IT”",
+      "clue": "The caller wants you to install software so they can see your screen.",
+      "action": "End the call. Contact your IT team through your usual work directory to check the request.",
+      "source": "Australian Cyber Security Centre",
+      "url": "https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls"
+    },
+    {
+      "date": "2026-11-20",
+      "channel": "Pop-ups",
+      "title": "A virus warning with a phone number",
+      "clue": "A large pop-up claims your computer is locked and tells you to call Microsoft.",
+      "action": "Leave the number alone. Close the browser window using Alt + F4 on Windows, or force quit the browser with Command + Option + Esc on a Mac.",
+      "source": "Scamwatch",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams"
+    },
+    {
+      "date": "2026-12-09",
+      "channel": "Text messages",
+      "title": "A hospital alert with a link",
+      "clue": "A text asks you to follow a link about the Cabrini Health incident. Cabrini says its alerts about this incident contain no links.",
+      "action": "Skip the link. Check Cabrini’s published statement and use the phone number there if you need to speak to someone.",
+      "source": "Cabrini Health",
+      "url": "https://www.cabrini.com.au/update-on-cyber-security-incident-9-december/"
     }
   ]
 }
