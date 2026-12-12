@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09171f">
 <title>Magpie · Australian breach and scam guide | Dobson Development</title>
-<meta name="description" content="Check Australian data breaches, get help after a suspicious message and play Spot the trick. No personal details needed.">
+<meta name="description" content="How could someone take out a loan in your name? Follow the story, check Australian breach reports and find out what to do about an unfamiliar debt.">
 <link rel="canonical" href="https://dobsondevelopment.com.au/cyber/">
 <meta property="og:title" content="Magpie · Australian breach and scam guide">
-<meta property="og:description" content="Explore a growing collection of Australian cyber incident timelines. Check reported data types, get practical help and try the scam quiz.">
+<meta property="og:description" content="Follow one fictional phone call through real Australian exposure reports and learn what to do about an unfamiliar debt.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2052%2048%22%20width%3D%2248%22%20height%3D%2244%22%3E%3Cpath%20d%3D%22M17%204Q41-4%2048%2022L48%2042Q36%2034%2023%2045L16%2030L7%2023Z%22%20fill%3D%22%23ffcf6d%22/%3E%3Cpath%20fill%3D%22%23ddfff7%22%20d%3D%22M32%204Q45%208%2046%2020L50%2030Q42%2024%2036%2034L27%2041%2015%2031Z%22/%3E%3Cpath%20fill%3D%22%23111f32%22%20d%3D%22M11%2021Q13%203%2029%205Q40%206%2039%2017L31%2028%2034%2033%2024%2041%2014%2029Z%22/%3E%3Cpath%20d%3D%22M34%2026Q45%2020%2051%2037L34%2033Z%22%20fill%3D%22%2376e3ba%22/%3E%3Cpath%20d%3D%22M0%2026Q7%2020%2015%2020L21%2024%209%2028Z%22%20fill%3D%22%23f2fff6%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%225%22%20fill%3D%22%23ffbc70%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2216%22%20r%3D%221%22%20fill%3D%22white%22/%3E%3C/svg%3E" type="image/svg+xml">
@@ -905,39 +905,164 @@ body[data-room=home] footer{margin-top:2rem}
 .msgExample small{color:#c2d0ed;font-size:.82rem}
 .msgExample p{margin:.35rem 0 0}
 @media(max-width:355px){#findService::placeholder{font-size:.79rem}}
+/* Scroll story */
+:root{--top:4.3rem}
+html{scroll-padding-top:calc(var(--top) + 1rem)}
+header{position:sticky;top:0;z-index:9;background:#09171ff7}
+header .wrap{display:flex;justify-content:space-between;min-height:var(--top);gap:.72rem}
+header .help{font-size:.94rem}
+#readProgress{position:absolute;bottom:-1px;left:0;height:2px;width:100%;transform-origin:left;background:var(--mint);transform:scaleX(0)}
+#main{outline:0}
+#homeView{position:relative}
+.opening{display:grid;grid-template-columns:1.08fr 1fr;gap:4%;align-items:center;padding:clamp(2.2rem,5vw,5rem) 0 3.3rem}
+.opening h1{font-size:clamp(3.1rem,5.9vw,5rem);font-weight:625;line-height:1.015;margin:1.4rem 0 1.65rem;letter-spacing:-.066em}
+.opening em,.reading em{color:var(--mint);font-style:normal}
+.folio,.memory small,.guide small,.scene small,.captionLine{display:block;font:550 .78rem/1.48 var(--mono);color:var(--peach);text-transform:uppercase;letter-spacing:.09em}
+.folio{display:flex;align-items:center;gap:.75rem}
+.folio:before{content:"";width:2rem;height:2px;background:currentColor;flex-shrink:0}
+.folio>span{display:none}
+.introWords p,.reading>p,.memory p,.guide p{font-size:clamp(1.05rem,1.47vw,1.23rem);line-height:1.57;color:#c1d2d9;letter-spacing:-.013em;margin-top:.86rem;text-wrap:pretty}
+.introWords p{max-width:28em}
+.introWords strong,.reading strong,.turning strong{color:#f7fff9;font-weight:590}
+.scene{position:relative;align-self:center;padding-bottom:2rem}
+.scene figcaption{display:flex;gap:1rem;align-items:center;max-width:96%;width:fit-content;margin:-1.7rem auto -1.7rem;position:relative;padding:1.08rem 1.43rem 1.1rem 1rem;background:#f7f3e8;color:#142633;box-shadow:0 8px 40px #010c1680;border-radius:1.34rem;font-weight:590;letter-spacing:-.022em;font-size:1.08rem;line-height:1.32}
+.scene small{color:#556369;font-size:.7rem;margin-bottom:.26rem;letter-spacing:.07em}
+.ring{display:grid;place-items:center;flex-shrink:0;width:2.8rem;height:2.8rem;border-radius:50%;background:#ffd493;color:#4c3827}
+.openingLinks{display:flex;align-items:center;justify-content:space-between;padding:1.35rem 0;border-block:1px solid #28404a;color:#afc3cc;font-size:.98rem;gap:.8rem}
+.openingLinks strong,.rewind{color:var(--mint);font-weight:540}
+.rewind{display:flex;gap:.6rem;align-items:center}.rewind svg{transform:rotate(90deg)}
+.openingLinks a:hover,.byline a:hover,.reading a:hover{text-decoration:underline}
+.chapter{padding:clamp(3.8rem,6.7vw,6.2rem) 0;border-bottom:1px solid #243c47}
+.reading,.newsColumn,.turning,.featureMore{max-width:46rem;margin:auto}
+.reading>h2,.build h2{font-size:clamp(2.15rem,4vw,3.45rem);font-weight:605;line-height:1.075;letter-spacing:-.053em;margin:1rem 0 1.25rem;text-wrap:balance}
+.storyGrid{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start}
+.build{position:sticky;top:calc(var(--top) + 11vh)}
+.strands{display:grid;grid-template-columns:auto 1fr 19%;grid-template-rows:repeat(3,1fr);height:12rem;margin:2.5rem 0 1rem;align-items:center}
+.strands div{grid-column:1;display:flex;gap:.7rem;align-items:center;border-radius:2rem;padding:.56rem 1.1rem;background:#132a33;color:#70ebc4;border:1px solid #31505b;font-weight:550}
+.strands div:nth-child(2){color:#7bc8ff}.strands div:nth-child(3){color:#ffbe85}
+.strands>svg{grid-row:1/4;grid-column:2;height:100%;width:100%;min-width:0;fill:none;stroke:#70ebc4;stroke-width:2.8}
+.strands path:nth-child(2){stroke:#7bc8ff}.strands path:nth-child(3){stroke:#ffbe85}
+.person{grid-column:3;grid-row:1/4;border-radius:50%;background:#09212c;border:2px solid var(--mint);display:grid;place-items:center;aspect-ratio:1;box-shadow:0 0 0 7px #6ad5b31a,0 0 4rem #6ad5b32a}
+.person svg{width:50%;height:50%;color:var(--mint)}
+.strands div,.strands path,.memory li:before{transition:opacity .42s,background .42s}
+.strands .later{opacity:.26}
+.captionLine{font-size:.71rem;color:#a4bac5}
+.memory,.guide{list-style:none;position:relative;padding:0;margin:0}
+.memory li,.guide li{position:relative;border-left:1px solid #335863;padding:0 0 3rem 2.1rem}
+.memory li:last-child,.guide li:last-child{border-color:transparent;padding-bottom:0}
+.memory li:before,.guide li:before{content:'';position:absolute;top:0;left:-.4rem;width:.75rem;aspect-ratio:1;border-radius:50%;background:var(--mint);box-shadow:0 0 0 .39rem #15343c}
+.memory small{margin-bottom:.45rem;color:var(--mint)}
+.memory li:nth-child(2) small{color:#7bc8ff}.memory li:nth-child(3) small{color:#ffbe85}
+.memory li:nth-child(2):before{background:#7bc8ff}.memory li:nth-child(3):before{background:#ffbe85}
+.memory h3,.guide h3,.assistance h3{font-size:clamp(1.29rem,2vw,1.6rem);letter-spacing:-.036em;line-height:1.2}
+.memory p,.guide p{font-size:clamp(1.03rem,1.36vw,1.16rem);margin-top:.6rem}
+.turning{margin-top:clamp(3rem,6vw,5rem)}
+.turning>p{color:#c3d5db;font-size:clamp(1.35rem,2.42vw,1.86rem);line-height:1.4;letter-spacing:-.032em}
+.byline,.tinyPrint{color:#98afbb;font-size:.9rem;line-height:1.65;margin-top:1rem}
+.byline a,.guide a{color:var(--mint);text-decoration:underline;text-underline-offset:.21em;text-decoration-color:#458d81}
+#mapView,.newsColumn,.featureMore,#practiceView{margin-top:2.1rem}
+#mapView{margin-inline:auto;max-width:67rem}
+.afterMap{margin-top:1.7rem}
+#reports .lookup{width:100%;margin-top:.85rem}
+#reports .findTitle{font-size:1.4rem;letter-spacing:-.028em;font-weight:560;margin-top:2.15rem}
+#reports .breaking .bit{font-size:1rem;line-height:1.5;gap:.5rem;color:#c1d2d9}
+#reports .breaking button:first-child{align-items:flex-start;padding:1.25rem .1rem}
+#reports .breaking strong{font-size:1.13rem}
+#reports .breaking .saveNest{align-self:flex-start;margin-top:1rem}
+.featureMore details{border-top:1px solid #31505c}
+.featureMore details:last-child{border-bottom:1px solid #31505c}
+.featureMore details[open]{padding-bottom:1.5rem}
+.featureMore summary{list-style:none;display:grid;align-items:center;grid-template-columns:1fr auto auto;color:var(--mint);cursor:pointer;gap:.9rem;padding:1.12rem .1rem;font-weight:530}
+.featureMore summary::-webkit-details-marker{display:none}
+.featureMore summary span+span{font-size:.88rem;font-weight:400;color:#b2c6ce}
+.featureMore summary:after{content:"+";font-size:1.35rem}
+.featureMore details[open]>summary:after{content:"−"}
+.featureMore:has(#geo[open],#lab[open],#quiz[open]){max-width:100%}
+.featureMore .headsUp{margin:0}
+#nearby{overscroll-behavior:auto}
+#geoView .score{display:block;margin:.85rem 0}
+.guide{margin:2.5rem 0 2rem .56rem;counter-reset:step}
+.guide li{counter-increment:step;padding-left:2.45rem}
+.guide li:before{content:counter(step);left:-.9rem;width:1.8rem;color:#09212c;display:grid;place-items:center;font-size:.92rem;font-weight:660}
+.guide blockquote{background:#142e36;border-radius:1rem;border-left:3px solid var(--peach);font-size:clamp(1.1rem,1.8vw,1.34rem);letter-spacing:-.024em;padding:1.4rem;margin:1.2rem 0}
+.guide small{margin-bottom:.5rem}
+.assistance{padding:1.5rem;border-radius:1.15rem;background:#112933;border:1px solid #2f5057}
+.assistance h3{margin-bottom:.65rem}
+.assistance a{display:flex;justify-content:space-between;gap:.3rem;padding:.84rem 0;border-bottom:1px solid #27444d;flex-wrap:wrap}
+.assistance b{font-weight:550;color:var(--mint);white-space:nowrap}
+.assistance button{margin-top:1.3rem;white-space:normal}
+.closing{margin-top:4rem;text-align:center}
+.closing>.icon{color:var(--mint);width:2.8rem;height:2.8rem}
+.closing>div{display:flex;justify-content:center;gap:.8rem;margin-top:1.5rem;flex-wrap:wrap}
+.foot .actions{flex-wrap:wrap}
+@media(max-width:820px){
+.opening{grid-template-columns:1.12fr 1fr;gap:2%}
+.opening h1{font-size:5.8vw}
+.scene figcaption{padding:.85rem;gap:.64rem;font-size:.98rem;margin-top:-.45rem}
+.storyGrid{gap:6%}.strands div{font-size:.88rem;padding:.5rem .7rem}
+.memory li{padding-left:1.34rem}
+}
+@media(max-width:690px){
+:root{--top:3.8rem}
+.opening{display:flex;flex-direction:column;align-items:stretch;padding:2.05rem 0 1.55rem}
+.introWords{display:contents}
+.opening h1{font-size:clamp(2.54rem,11.5vw,4.3rem);margin:1rem 0 .4rem}
+.scene{order:1;width:100%;padding-bottom:.55rem}
+.scene svg.birdScene{max-height:clamp(10rem,49vw,15rem)}
+.scene figcaption{margin:-.58rem auto 0;font-size:1rem;max-width:23rem;padding:.9rem 1rem}
+.scene small{font-size:.66rem}
+.introWords p{order:2;font-size:1.06rem;line-height:1.48;max-width:none}
+.openingLinks{align-items:flex-start;flex-direction:column-reverse;font-size:.95rem;padding:1rem 0;gap:.68rem}
+.openingLinks a{padding:.3rem 0}
+.folio{font-size:.7rem;letter-spacing:.055em;gap:.58rem}.folio:before{width:1.42rem}
+.storyGrid{display:block}
+.build{position:static}
+.strands{max-width:28rem;height:10.5rem;margin:1.5rem auto .9rem}
+.strands .later{opacity:1}
+.memory{margin:2.1rem .6rem 0}
+.memory li{padding-bottom:2.15rem}
+.chapter{padding:3rem 0}
+.featureMore summary{grid-template-columns:1fr auto;gap:.21rem;font-size:1rem}
+.featureMore summary:after{grid-column:2;grid-row:1/3}
+.featureMore summary span+span{grid-column:1}
+.guide li{padding-left:1.65rem;padding-bottom:2.25rem}
+.guide li:last-child{padding-bottom:0}
+.guide blockquote,.assistance{padding:1rem}
+#reports .breaking .bit{font-size:.97rem}
+#reports .breaking strong{gap:.4rem}
+#reports .reviewNest{font-size:.69rem;letter-spacing:0}
+#reports .nestHeader{flex-wrap:wrap}
+#reports .breaking .saveNest{width:2rem}
+#reports .breaking .brand{width:1.85rem;height:1.85rem}
+#reports .breaking button:first-child{gap:.6rem}
+#homeDate{min-height:2.3rem}
+#practice .closing{margin-top:2.7rem}
+#mapView .bar{flex-wrap:wrap}
+}
+@media(max-height:580px){.build{position:static}.strands .later{opacity:1}}
+@media(prefers-reduced-motion:reduce){.strands .later{opacity:1}.strands div,.strands path{transition:none}}
+
 </style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap">
 <a class="magLogo" href="#home" aria-label="Magpie home"><svg aria-hidden="true" viewBox="0 0 52 48" width="48" height="44"><path d="M17 4Q41-4 48 22L48 42Q36 34 23 45L16 30L7 23Z" fill="#ffcf6d"/><path fill="#ddfff7" d="M32 4Q45 8 46 20L50 30Q42 24 36 34L27 41 15 31Z"/><path fill="#111f32" d="M11 21Q13 3 29 5Q40 6 39 17L31 28 34 33 24 41 14 29Z"/><path d="M34 26Q45 20 51 37L34 33Z" fill="#76e3ba"/><path d="M0 26Q7 20 15 20L21 24 9 28Z" fill="#f2fff6"/><circle cx="25" cy="17" r="5" fill="#ffbc70"/><circle cx="25" cy="17" r="3"/><circle cx="24" cy="16" r="1" fill="white"/></svg><span>Magpie<small>by Dobson Development</small></span></a>
-<nav class="nav" aria-label="Explore">
-<a href="#home" data-page="home" aria-current="page">Home</a>
-<a href="#geo" data-page="geo">Map</a>
-<a href="#timeline" data-page="timeline">Timeline</a>
-<a href="#map" data-page="map">Exposure</a>
-<a href="#practice" data-page="practice">Play</a>
-<a href="#lab" data-page="lab">AI lab</a>
-</nav>
 <div class="actions"><button class="btn help" data-act="help"><i data-i="buoy"></i>Get help</button></div>
-</div></header>
+</div><div id="readProgress" aria-hidden="true"></div></header>
 <div id="offline" hidden>You’re offline. Showing the last saved edition. Reconnect to open sources.</div>
 <main id="main" tabindex="-1">
-<div class="hero"><div class="wrap hero-inner">
-<div><button data-act="sources" id="asOf" class="eyebrow">Reviewed · 12 Dec 2026</button>
-<h1 id="headline">Incident <span class="shine">map</span></h1>
-<p class="lead" id="lead">Open a case to trace decisions, disclosures and the impact on Australians.</p></div>
-<canvas id="atlas" aria-hidden="true"></canvas>
-</div></div>
 <div class="wrap">
-<section id="homeView" aria-label="Australian breach and scam guide">
-<div class="nestHero">
- <div class="nestIntro">
- <button class="reviewNest" data-act="sources" id="homeDate">Australian breach &amp; scam guide</button>
- <h1>Could a data breach<br><span>affect me?</span></h1>
- <p>Look up a service you use. See what happened, what it means for you and what to do next.</p>
+<section id="homeView" aria-label="How identity theft can happen">
+<div class="opening">
+ <div class="introWords">
+  <div class="folio"><span></span> A fictional story about identity theft</div>
+  <h1>The loan you<br><em>never took out.</em></h1>
+  <p>It’s Tuesday morning. A debt collector rings about a missed repayment. They know your name and your old address.</p>
+  <p><strong>This is the first you’ve heard of the loan.</strong> You never applied for it. So where did they get your details?</p>
  </div>
- <div class="artNest"><svg aria-hidden="true" viewBox="0 0 560 360" class="birdScene" xmlns="http://www.w3.org/2000/svg">
+ <figure class="scene">
+  <svg aria-hidden="true" viewBox="0 0 560 360" class="birdScene" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <linearGradient id="sky" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#ffe993"/><stop offset=".5" stop-color="#ffc065"/><stop offset="1" stop-color="#ff8569"/></linearGradient>
   <linearGradient id="wing" x1="0" x2=".9" y1=".1" y2=".95"><stop stop-color="#235179"/><stop offset=".55" stop-color="#132c4b"/><stop offset="1" stop-color="#0a1929"/></linearGradient>
@@ -1020,35 +1145,82 @@ body[data-room=home] footer{margin-top:2rem}
  <use href="#spark" x="103" y="78"/><use href="#spark" x="431" y="74"/><use href="#spark" transform="translate(75 142) scale(.6)"/><use href="#spark" transform="translate(353 19) scale(.6)"/>
  <path stroke="#68e2c0" d="M135 76l5 11m-26 12 14 4m-26 26 10-1" stroke-width="4" stroke-linecap="round"/>
 </svg>
+
+  <figcaption><span class="ring"><i data-i="phone"></i></span><div><small>8:12 am · Unknown caller</small>“I’m calling about your overdue loan.”</div></figcaption>
+ </figure>
 </div>
+<div class="openingLinks"><a href="#pieces" class="rewind"><i data-i="arrow"></i> Rewind a few years</a><a href="#debt">Had a call like this? <strong>What to do now</strong></a></div>
+</section>
+<section id="pieces" class="chapter" aria-label="How separate records can fit together">
+ <div class="storyGrid">
+  <div class="build">
+   <div class="folio">The same person, different records</div>
+   <h2>A little more of you<br>in every leak.</h2>
+   <div class="strands" aria-hidden="true">
+    <div><i data-i="mail"></i><span>Name + email</span></div>
+    <div><i data-i="pin"></i><span>Home address</span></div>
+    <div><i data-i="calendar"></i><span>Birth date + ID</span></div>
+    <svg viewBox="0 0 210 180" preserveAspectRatio="none"><path d="M0 30C98 30 78 90 210 90"/><path d="M0 90H210"/><path d="M0 150C98 150 78 90 210 90"/></svg>
+    <span class="person"><i data-i="user"></i></span>
+   </div>
+   <div class="captionLine">Illustration · One possible sequence</div>
+  </div>
+  <ol class="memory">
+   <li><small>Years ago</small><h3>You signed up for a discount.</h3><p>A shop you’ve almost forgotten about lost a customer list. Your name and email were on it. You changed your password and moved on.</p></li>
+   <li><small>Months later</small><h3>A parcel went to your old flat.</h3><p>Another breach exposed delivery records. The same email appeared beside your address. That shared detail could connect the two lists.</p></li>
+   <li><small>More recently</small><h3>A third notice mentioned ID.</h3><p>A service you used to verify your identity reported that your date of birth and an ID number were exposed. Changing a password can’t change your birthday.</p></li>
+  </ol>
+ </div>
+ <div class="turning"><p>Someone could use those details to pose as you. In this story, a lender accepts a fraudulent application. The money goes to someone else. <strong>The overdue notice comes to you.</strong></p>
+ <div class="byline">Inspired by <a target="_blank" rel="noopener noreferrer" href="https://www.barefootinvestor.com/articles/youre-an-easy-target">Scott Pape, 10 December 2026</a> · How information can overlap <a target="_blank" rel="noopener noreferrer" href="https://www.nsw.gov.au/departments-and-agencies/id-support-nsw/learn/news/your-personal-information-has-been-exposed-a-data-breach-now-what">ID Support NSW</a></div></div>
+</section>
+<section class="chapter flowChapter" id="map" aria-label="Real Australian exposure reports">
+ <div class="reading"><div class="folio">Australian reports</div><h2>Which details turn up again?</h2>
+ <p>Follow the lines from each organisation to the kinds of information its notice mentions. Look at <strong>email</strong> first. It appears in <strong id="emailCount"></strong> reports below.</p></div>
+ <section id="mapView" aria-label="Exposure">
+<div class="panel">
+<div class="bar">
+<div class="flex"><h2>Exposure map</h2><button class="info" data-act="about" aria-label="How to read the map"><i data-i="info"></i></button></div>
+<div class="actions"><button class="btn" id="filter" data-act="filter" title="Select organisations for a checklist" aria-label="Filter organisations"><i data-i="filter"></i><span class="hide">Filter</span><span id="num" hidden></span></button>
+<div class="viewset" role="group" aria-label="Display as">
+<button data-view="flow" aria-pressed="true" aria-label="Flow view"><i data-i="flow"></i><span class="hide">Flow</span></button>
+<button data-view="list" aria-pressed="false" aria-label="List view"><i data-i="list"></i><span class="hide">List</span></button>
+</div></div>
+</div>
+<div id="chart" class="chart">
+<div class="heads"><div class="caption">Organisations <span class="count" id="norg"></span></div><div class="caption">Data types <span class="count" id="ntype"></span></div></div>
+<div class="graph">
+<div class="nodes orgs" role="group" aria-label="Organisations"></div>
+<div class="flowfield" aria-hidden="true"><svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div class="nodes types" role="group" aria-label="Data types"></div>
+</div>
+</div>
+<div id="list" hidden></div>
+<div class="chartfoot split"><button class="btn primary" data-act="plan" id="plan" hidden><i data-i="shield"></i>My checklist</button><div class="flex" id="mapguide"><i data-i="pointer"></i><span id="hint">Select an organisation or data type for details and advice.</span></div>
+<div class="actions"><button class="quiet" id="clear" data-act="clear" hidden>Show all</button><button class="quiet" id="motion" aria-label="Pause animation" data-act="motion"><i data-i="pause"></i></button></div>
+</div>
+</div>
+
+</section>
+ <div class="reading afterMap"><p>Each line means a type of detail was exposed or may have been involved. We can count the reports. Only the organisation can tell you whether your own record was affected.</p></div>
+</section>
+<section class="chapter" id="reports" aria-label="Australian cases and services">
+ <div class="reading"><div class="folio">Your own accounts</div><h2>What did your services say?</h2><p>A notice can tell you which details to watch for. Here’s what that looks like in the latest Australian reports.</p></div>
+ <div class="newsColumn">
+ <div class="bulletins"><div class="nestHeader"><button class="reviewNest" id="homeDate" data-act="sources">Australian reports</button><div class="newsSelect" aria-label="Choose updates" role="group"><button data-latest="all" aria-pressed="true">Latest</button><button data-latest="saved" aria-pressed="false"><i data-i="mark"></i>Saved <span id="savedCount"></span></button></div></div>
+ <div id="updatesNest"></div></div>
+ <div class="findTitle">Check a service you use</div>
  <div class="lookup">
  <form id="lookupForm" role="search" autocomplete="off">
  <div class="findbox"><i data-i="search"></i><input id="findService" aria-label="Search organisations and services" type="search" maxlength="72" placeholder="Search a company or app" enterkeyhint="search" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="searchTip"><button type="submit" aria-label="Show search results"><i data-i="arrow"></i></button></div>
  <div id="results" hidden></div><div class="srOnly" id="resultCount" role="status"></div>
  <div id="searchTip"><span>Try</span><button type="button" data-brief="0">Woolies</button><button type="button" data-brief="1">Australia Post</button><button type="button" data-brief="2">Bunnings</button><button type="button" data-catalogue="">All services</button></div>
  </form></div>
-</div>
-<div class="urgentLine"><i data-i="buoy"></i><strong>Something happened?</strong><div><button data-checktopic="">Suspicious message<i data-i="chev"></i></button><button data-firstaid="click">Clicked a link<i data-i="chev"></i></button><button data-firstaid="money">Sent money<i data-i="chev"></i></button><button data-act="help">More help<i data-i="chev"></i></button></div></div>
-<div class="nestGrid">
- <div class="bulletins"><div class="nestHeader"><h2>Latest updates</h2><div class="newsSelect" aria-label="Choose updates" role="group"><button data-latest="all" aria-pressed="true">All</button><button data-latest="saved" aria-pressed="false"><i data-i="mark"></i>Saved <span id="savedCount"></span></button></div></div>
- <div id="updatesNest"></div><button class="nestLink" data-catalogue="">See all organisations <i data-i="arrow"></i></button></div>
- <div class="nestSide">
- <a href="#practice" class="gameNest">
- <div class="gameTop"><span><i data-i="pad"></i> Daily challenge</span><span class="plumes"></span></div>
- <h2>Spot the trick</h2><p>Three pretend messages. Find the warning signs and earn a feather for each one.</p>
- <div class="exampleMsg" aria-hidden="true"><span><i data-i="mail"></i></span><div><b>Parcel update</b><p>Pay the $2.10 redelivery fee here.</p></div><span class="tell">!</span></div>
- <div class="gamePlay"><span id="startGame">Play now</span> <i data-i="arrow"></i></div>
- </a>
- <a href="#geo" class="nestMap"><div><h2>Explore the map</h2><p id="countPlaces">Offices and local reports</p></div><svg id="mapMini" viewBox="40 -20 660 575" aria-hidden="true"></svg><i data-i="chev"></i></a>
+ <p class="tinyPrint">Search by organisation. Your search stays on this device.</p>
  </div>
-</div>
-<div class="headsUp"><div class="nestHeader"><h2>Scams to watch for</h2><button class="nestLink" data-warnings="">All warnings <i data-i="arrow"></i></button></div>
-<div id="signalCards"></div></div>
-<div class="trustEntry"><div><i data-i="shield"></i><p><b>Your details stay yours.</b> Search by organisation. Only the organisation can confirm if your personal information was affected.</p></div><button data-glossary="">Explain the jargon<i data-i="arrow"></i></button></div>
-</section>
-<section id="practiceView" hidden aria-label="Spot the trick"></section>
-<section hidden id="geoView" aria-label="Incident map">
-<div class="trails"><a href="#home"><i data-i="search"></i> Check a service</a><button data-org="0">Woolworths ›</button><button data-org="2">Bunnings ›</button><a href="#lab"><i data-i="flow"></i>AI swarms</a><a href="#practice"><i data-i="pad"></i> Spot the trick</a><span class="score"></span></div>
+ <div class="featureMore">
+ <details id="geo"><summary><span>Where were incidents reported?</span><span id="countPlaces"></span></summary><section id="geoView" aria-label="Incident map">
+<span class="score"></span>
 <div class="panel">
 <div class="bar geoBar">
 <div class="flex"><h2>Incident map</h2><button class="info" data-act="mapNotes" aria-label="How locations are mapped"><i data-i="info"></i></button><span id="placesCount"></span></div>
@@ -1074,45 +1246,43 @@ body[data-room=home] footer{margin-top:2rem}
 <p><i data-i="info"></i>Numbers count organisations linked to each place. These points do not locate attackers or individual victims.</p>
 </div>
 </div>
-<aside class="panel ribboncard split"><div class="flex"><i data-i="flow"></i><div><h2>What information was exposed?</h2><p>Compare data types and build a checklist for the services you use.</p></div></div>
-<a class="btn" href="#map">Explore exposure</a></aside>
-</section>
-<section id="mapView" aria-label="Exposure" hidden>
-<div class="panel">
-<div class="bar">
-<div class="flex"><h2>Exposure map</h2><button class="info" data-act="about" aria-label="How to read the map"><i data-i="info"></i></button></div>
-<div class="actions"><button class="btn" id="filter" data-act="filter" title="Select organisations for a checklist" aria-label="Filter organisations"><i data-i="filter"></i><span class="hide">Filter</span><span id="num" hidden></span></button>
-<div class="viewset" role="group" aria-label="Display as">
-<button data-view="flow" aria-pressed="true" aria-label="Flow view"><i data-i="flow"></i><span class="hide">Flow</span></button>
-<button data-view="list" aria-pressed="false" aria-label="List view"><i data-i="list"></i><span class="hide">List</span></button>
-</div></div>
-</div>
-<div id="chart" class="chart">
-<div class="heads"><div class="caption">Organisations <span class="count" id="norg"></span></div><div class="caption">Data types <span class="count" id="ntype"></span></div></div>
-<div class="graph">
-<div class="nodes orgs" role="group" aria-label="Organisations"></div>
-<div class="flowfield" aria-hidden="true"><svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div class="nodes types" role="group" aria-label="Data types"></div>
-</div>
-</div>
-<div id="list" hidden></div>
-<div class="chartfoot split"><button class="btn primary" data-act="plan" id="plan" hidden><i data-i="shield"></i>My checklist</button><div class="flex" id="mapguide"><i data-i="pointer"></i><span id="hint">Select an organisation or data type for details and advice.</span></div>
-<div class="actions"><button class="quiet" id="clear" data-act="clear" hidden>Show all</button><button class="quiet" id="motion" aria-label="Pause animation" data-act="motion"><i data-i="pause"></i></button></div>
-</div>
-</div>
-<aside class="panel ribboncard split"><div class="flex"><span class="mascot" aria-hidden="true"></span><div><h2>Can you spot the scam?</h2><p>Try five scenarios inspired by reported incidents.</p></div></div>
-<a class="btn" href="#quiz"><i data-i="pad"></i>Play the quiz</a></aside>
-</section>
-<section id="timelineView" hidden aria-label="Incident timeline">
+
+</section></details>
+ <details id="timeline"><summary><span>What happened and when?</span><span>Incidents, suppliers, jobs and markets</span></summary><section id="timelineView" aria-label="Incident timeline">
 <div class="toolbar" role="group" aria-label="Filter by incident type"></div><div class="timeline"></div>
+</section></details>
+ </div>
 </section>
-<section id="labView" hidden aria-label="AI lab"></section>
-<section id="quizView" hidden aria-label="Scam quiz" class="panel"></section>
+<section id="debt" class="chapter" aria-label="What to do about an unfamiliar debt">
+ <div class="reading"><div class="folio">Back to that phone call</div><h2>They know your name.<br><em>Who are they?</em></h2>
+ <p>The caller could be a scammer. A real collector could also be chasing a loan someone else took out. You don’t have to work that out while they’re on the line.</p>
+ <ol class="guide">
+ <li><h3>Hang up and check independently.</h3><p>Keep your details and security codes private. Look up the lender’s number yourself. Use it to check whether the loan exists before paying anything.</p></li>
+ <li><h3>If it’s real and you didn’t take it out, dispute it.</h3><p>Contact the lender’s fraud team straight away. Ask the verified collector for the loan documents and a pause while it’s investigated.</p>
+ <blockquote><small>Words you can use</small>“I didn’t take out this loan. I dispute the debt. Please pause collection and send me the loan agreement.”</blockquote>
+ <p>Keep copies of the messages and report the fraud to police through <a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/submit-a-report?report_type=individual">ReportCyber</a>. Save your report number.</p></li>
+ <li><h3>Look for anything else in your name.</h3><p>Check your <a target="_blank" rel="noopener noreferrer" href="https://moneysmart.gov.au/managing-debt/credit-scores-and-credit-reports">credit reports</a> for unfamiliar applications and accounts. A copy is free every three months. If you suspect fraud, a <a target="_blank" rel="noopener noreferrer" href="https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report">free credit ban</a> restricts access to your credit report for 21 days initially. You can request an extension. It may delay your own credit applications.</p></li>
+ </ol>
+ <div class="assistance"><h3>Want someone to talk it through?</h3><a href="tel:1800007007">National Debt Helpline <b>1800 007 007</b></a><a href="tel:1800595160">IDCARE <b>1800 595 160</b></a>
+ <button data-firstaid="debt" class="btn primary">Open the debt checklist <i data-i="arrow"></i></button></div>
+ <div class="byline">Guidance from <a target="_blank" rel="noopener noreferrer" href="https://ndh.org.au/complex-situations/scams/debt-from-id-theft/">the National Debt Helpline</a>, <a target="_blank" rel="noopener noreferrer" href="https://moneysmart.gov.au/managing-debt/dealing-with-debt-collectors">Moneysmart</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/guidance/recover-from-identity-theft">the Australian Cyber Security Centre</a></div>
+ </div>
+</section>
+<section class="chapter" id="practice" aria-label="Practise spotting scams">
+ <div class="reading"><div class="folio">Next time the phone lights up</div><h2>Can you spot the trick?</h2><p>A real detail can make a fake message feel convincing. Try three fictional messages. Find the warning sign, then decide how you’d check the request.</p></div>
+ <section id="practiceView" aria-label="Spot the trick"></section>
+ <div class="featureMore">
+ <details id="quiz"><summary><span>Try five more situations</span><span>Scam quiz</span></summary><section id="quizView" aria-label="Scam quiz" class="panel"></section></details>
+ <details id="lab"><summary><span>Where does AI fit in?</span><span>Explore AI agents and evidence</span></summary><section id="labView" aria-label="AI lab"></section></details>
+ <details class="headsUp"><summary><span>Which scams are circulating?</span><span>Official alerts</span></summary><div id="signalCards"></div><button class="nestLink" data-warnings>All warnings <i data-i="arrow"></i></button></details>
+ </div>
+ <div class="reading closing"><i data-i="shield"></i><h2>One habit to take away</h2><p>If someone contacts you unexpectedly, stop and reach them another way. <strong>You choose the number you call back.</strong></p><div><button class="btn" data-checktopic="">Check a message</button> <button class="btn" data-act="share"><i data-i="share"></i> Share this story</button></div></div>
+</section>
 </div>
 </main>
 <footer class="wrap foot">
 <a href="https://dobsondevelopment.com.au/">© 2026 Dobson Development Pty Ltd</a>
-<div class="actions"><button data-act="sources">Sources &amp; method</button><button data-act="share" class="quiet"><i data-i="share"></i>Share</button></div>
+<div class="actions"><button data-glossary>Explain the jargon</button><button data-act="sources">Sources &amp; method</button><button data-act="share" class="quiet"><i data-i="share"></i>Share</button></div>
 </footer>
 <div id="toast" role="status"></div>
 <dialog aria-labelledby="modalTitle"><div class="modalbar split"><h2 id="modalTitle"></h2><button class="quiet btn square" data-act="close" aria-label="Close"><i data-i="x"></i></button></div><div class="modalbody"></div></dialog>
@@ -1153,10 +1323,6 @@ const icons={
 };
 const icon=(id,cls='')=>`<svg viewBox="0 0 24 24" class="icon ${cls}" aria-hidden="true">${icons[id]}</svg>`;
 $$('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
-const pixel=`<svg viewBox="0 0 18 16" class="pixel" aria-hidden="true" shape-rendering="crispEdges"><path fill="#7557df" d="M3 3h12v3h2v7h-3v2h-3v-3H7v3H4v-2H1V6h2Z"/><path fill="#b9a7ff" d="M4 1h2v2H4zm8 0h2v2h-2zM6 3h6v1h3v2h2v2h1v4h-2v-2h-1v2H3v-2H2v2H0V8h1V6h2V4h3ZM3 13h3v1H3zm9 0h3v1h-3z"/><path fill="#29204b" d="M5 6h2v3H5zm6 0h2v3h-2zm-4 4h4v1H7Z"/><path fill="#76faff" d="M5 6h1v1H5zm6 0h1v1h-1z"/></svg>`;
-$('.mascot').innerHTML=pixel;
-
-
 // Each field is scoped to the population in the incident note. Lines carry no volume.
 const refs={
  ww:['Woolworths Group · 4 Dec','https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html'],
@@ -1467,6 +1633,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 let moving=!reduce.matches;
 function chart(){
  const ids=types.map((_,j)=>j).filter(j=>selected.some(i=>profiles[i].fields.includes(j)));
+ $('#emailCount').textContent=selected.filter(i=>profiles[i].fields.includes(1)).length+' of '+selected.length;
  $('#norg').textContent=selected.length;
  $('#ntype').textContent=ids.length;
  const filtered=selected.length!==all.length;
@@ -1490,7 +1657,7 @@ function chart(){
  draw();
 }
 function draw(){
- if(view!=='flow'||page!=='map')return;
+ if(view!=='flow')return;
  const svg=$('#wires'),box=svg.getBoundingClientRect(),w=box.width,h=box.height;
  if(!w||!h)return;
  const cy=b=>{const r=b.getBoundingClientRect();return r.top-box.top+r.height/2};
@@ -1521,7 +1688,7 @@ function motion(){
  const b=$('#motion'),s=$('#wires');
  const name=moving?'Pause animation':'Play animation';
  b.innerHTML=icon(moving?'pause':'play');b.setAttribute('aria-label',name);b.title=name;
- if(!moving||page!=='map'||view!=='flow'||document.hidden||$('dialog').open)s.pauseAnimations();else s.unpauseAnimations();
+ if(!moving||!flowVisible||view!=='flow'||document.hidden||$('dialog').open)s.pauseAnimations();else s.unpauseAnimations();
 }
 function trace(el){
  const org=el?.dataset.org,type=el?.dataset.type;
@@ -1627,7 +1794,7 @@ function region(){
  $('#placesCount').textContent=unique(recs).length+(unique(recs).length===1?' organisation':' organisations')+' · '+mapped+(mapped===1?' place':' places');
 }
 let lastSize='';
-new ResizeObserver(()=>{if(page!=='geo')return;let size=matchMedia('(max-width:575px)').matches?'mobile':field.clientWidth<535?'narrow':'wide';if(size!==lastSize){lastSize=size;region()}}).observe(field);
+new ResizeObserver(()=>{if(!$('#geo').open)return;let size=matchMedia('(max-width:575px)').matches?'mobile':field.clientWidth<535?'narrow':'wide';if(size!==lastSize){lastSize=size;region()}}).observe(field);
 $('#mapQuery').addEventListener('input',e=>{activeCity='';searchTerm=e.target.value;region()});
 function chooseCity(city){
  activeCity=activeCity===city?'':city;
@@ -1643,24 +1810,6 @@ function mapNotes(){
  <h3>Geography</h3><p>City points use approximate Australian locality coordinates. Entries without a sourced place remain in the national list. Office links open a map search at the precision given by each directory. The boundaries come from Natural Earth at 1:50 million. Both use the Australia Albers projection. Labels have been moved for readability and connect to their city points.</p>
  ${ref('earth')}${ref('coords')}${ref('projection')}${button('sources','All sources & method')}`);
 }
-// A decorative wave in the heading. The map itself uses projected boundaries.
-function atlas(){
- const e=$('#atlas'),w=e.clientWidth,h=e.clientHeight,d=Math.min(2,devicePixelRatio);
- if(!w||!h)return;
- e.width=w*d;e.height=h*d;const c=e.getContext('2d');c.scale(d,d);
- const g=c.createLinearGradient(0,0,w,0);
- g.addColorStop(0,'#1950ab');g.addColorStop(.35,'#49e4fd');g.addColorStop(.64,'#638bff');g.addColorStop(1,'#bc69ff');
- c.fillStyle=g;
- for(let j=0;j<33;j++)for(let i=0;i<162;i++){
-  const u=i/161,v=j/32;
-  const y=.44+.16*Math.sin(6.8*u+v*2.1)+.20*Math.sin(12*u-1.8*v)*Math.sin(3*u)+(v-.5)*.34;
-  c.globalAlpha=(.20+.63*Math.sin(Math.PI*v))*Math.pow(Math.sin(Math.PI*u),.8);
-  c.beginPath();c.arc(w*u,h*y,.46+v*.81,0,Math.PI*2);c.fill()
- }
-}
-new ResizeObserver(atlas).observe($('#atlas'));
-
-
 const modal=$('dialog');
 function show(title,html){
  $('#modalTitle').innerHTML=title;
@@ -1669,7 +1818,7 @@ function show(title,html){
  modal.scrollTop=0;
  $('[data-act=close]').focus({preventScroll:true});motion();
 }
-modal.addEventListener('close',()=>{if(modal.open)return;if(location.hash.startsWith('#case/'))history.replaceState(null,'','#geo');else if(location.hash==='#help'||location.hash.startsWith('#advice/')||location.hash==='#check'||location.hash.startsWith('#check/'))history.replaceState(null,'','#home');trace(null);motion()});
+modal.addEventListener('close',()=>{if(modal.open)return;if(location.hash.startsWith('#case/'))history.replaceState(null,'','#home');else if(location.hash==='#help'||location.hash.startsWith('#advice/')||location.hash==='#check'||location.hash.startsWith('#check/'))history.replaceState(null,'','#home');trace(null);motion()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 let activeCase=-1;
 function challenge(i){
@@ -1755,8 +1904,8 @@ document.addEventListener('click',async e=>{
  }
 });
 function dataDetail(j){
- const t=types[j],list=(page==='map'?selected:all).filter(i=>profiles[i].fields.includes(j));
- show(`<span style="--c:${t[3]}">${icon(t[2],'typeicon')}</span> ${t[0]}`,`<p>${t[4]}</p><h3>${page==='map'&&selected.length<all.length?'Matching reports in this view':'Reports for this data type'} (${list.length})</h3>${list.map(i=>`<button class="smallrow" data-org="${i}">${logo(i)}${profiles[i].name}${icon('info')}</button>`).join('')}<h3>Recovery advice</h3>${ref('recover')}${button('help',icon('buoy')+'Get help')}`)
+ const t=types[j],list=(selected).filter(i=>profiles[i].fields.includes(j));
+ show(`<span style="--c:${t[3]}">${icon(t[2],'typeicon')}</span> ${t[0]}`,`<p>${t[4]}</p><h3>${selected.length<all.length?'Matching reports in this view':'Reports for this data type'} (${list.length})</h3>${list.map(i=>`<button class="smallrow" data-org="${i}">${logo(i)}${profiles[i].name}${icon('info')}</button>`).join('')}<h3>Recovery advice</h3>${ref('recover')}${button('help',icon('buoy')+'Get help')}`)
 }
 function filter(){
  show('Filter organisations',`<p>Choose the services you use to compare reports and build a checklist. Your selection stays in this tab.</p>
@@ -1847,20 +1996,49 @@ const headings={
  quiz:['Spot the','scam','Five fictional situations. Pick the safest response to each one.']
 };
 function route(){
- const hash=location.hash.slice(1),key=Object.hasOwn(headings,hash)?hash:hash.startsWith('case/')?'geo':'home';
- if(hash==='main'&&page){ $('#main').focus();return }
+ const hash=location.hash.slice(1);
  if(modal.open)modal.close();
- page=key;document.body.dataset.room=key;
- $$('main>.wrap>section').forEach(el=>el.hidden=el.id!==page+'View');
- $$('[data-page]').forEach(el=>{if(el.dataset.page===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
- const [a,b,c]=headings[page];
- $('#headline').innerHTML=a+' <span class="shine">'+b+'</span>';$('#lead').textContent=c;
- if(page==='geo')region();else if(page==='map')chart();else if(page==='timeline')timeline();else if(page==='lab')lab();else if(page==='home'){home();closeResults()}else if(page==='practice')window.renderPractice();else quiz();
- motion();window.scrollTo(0,0);
+ if(!page){
+  page='home';document.body.dataset.room='home';
+  home();chart();window.renderPractice();quiz();lab();timeline();
+  for(const id of ['geo','timeline','lab','quiz']){
+   const part=document.getElementById(id);
+   part.addEventListener('toggle',()=>{if(id==='geo'&&part.open)region();readAlong()})
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{flowVisible=entries[0].isIntersecting;motion()}).observe($('#chart'));
+  readAlong()
+ }
+ closeResults();
+ const target=['pieces','reports','debt','map','geo','timeline','practice','quiz','lab','main','home'].includes(hash)?hash:'';
+ if(target){
+  const el=document.getElementById(target==='home'?'main':target);
+  if(el.tagName==='DETAILS'){el.open=true;if(target==='geo')region()}
+  el.tabIndex=-1;el.focus({preventScroll:true});
+  if(el.id==='main')window.scrollTo(0,0);else el.scrollIntoView({block:'start'});
+  readAlong()
+ }
  if(hash==='help')window.openFirstAid();
  if(hash==='check'||hash.startsWith('check/'))messageGuide(hash.split('/')[1]);
- if(hash.startsWith('case/')||hash.startsWith('advice/')){const ix=slugs.indexOf(hash.split('/')[1]);if(ix>=0)detail(ix,hash.startsWith('advice/')?'impact':'story');else if(feedFinished)show('Case unavailable','<p>We could not load this report. Check the link or try searching the organisation.</p><a class="nestLink" href="#home">Search Magpie</a>')}
+ if(hash.startsWith('case/')||hash.startsWith('advice/')){
+  const ix=slugs.indexOf(hash.split('/')[1]);
+  if(ix>=0)detail(ix,hash.startsWith('advice/')?'impact':'story');
+  else if(feedFinished)show('Case unavailable','<p>We could not load this report. Check the link or search the organisation.</p><a class="nestLink" href="#reports">Search Magpie</a>')
+ }
 }
+let flowVisible=true,readingFrame=0;
+function readAlong(){
+ if(readingFrame)return;
+ readingFrame=requestAnimationFrame(()=>{
+  readingFrame=0;
+  const height=document.documentElement.scrollHeight-innerHeight;
+  $('#readProgress').style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,height)))+')';
+  const entries=$$('.memory li'),strands=$$('.strands div'),lines=$$('.strands path');
+  const stage=Math.max(1,entries.filter(li=>li.getBoundingClientRect().top<innerHeight*.72).length);
+  strands.forEach((row,i)=>{row.classList.toggle('later',i>=stage);lines[i].classList.toggle('later',i>=stage)})
+ })
+}
+window.addEventListener('scroll',readAlong,{passive:true});
+window.addEventListener('resize',readAlong);
 function focusQuiz(selector){
  const el=$('#quizView '+selector);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
 }
@@ -1894,7 +2072,7 @@ document.addEventListener('click',e=>{
  if(!b||b.disabled)return;
  if(b.matches('a[href^="#"]')&&b.hash!=='#main'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
   e.preventDefault();if(b.hash!==location.hash)history.pushState(null,'',b.hash);
-  route();$('#main').focus({preventScroll:true});return
+  route();return
  }
  const d=b.dataset;
  if(d.act)actions[d.act]();
@@ -2232,17 +2410,12 @@ function pinLabel(city,px,py,narrow,reserved){
  if(best)reserved.push(best);
  return best||[Math.max(22,Math.min(738,px)),Math.max(20,Math.min(510,py)),true];
 }
-function stampReview(){
- $('#asOf').textContent=(stateMsg||'Reviewed')+' · '+dateFmt(reviewed);
- $('#asOf').classList.toggle('past',!!stateMsg||Date.now()-Date.parse(reviewed+'T00:00:00+10:00')>172800000);
- $('#asOf').title='Brisbane time. Select for sources and coverage.';
- scores()
-}
+function stampReview(){homeDateLabel();scores()}
 const loadTime=Date.now();
 function checkFreshness(){
  if(!navigator.onLine||document.hidden||modal.open||Date.now()-loadTime<3600000)return;
  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Brisbane'}).format(new Date());
- if(day>reviewed&&!$('#refreshNow')){const a=document.createElement('button');a.id='refreshNow';a.textContent='Refresh reports ↻';a.className='quiet';a.onclick=()=>location.reload();(page==='home'?$('#homeDate'):$('#asOf')).after(a)}
+ if(day>reviewed&&!$('#refreshNow')){const a=document.createElement('button');a.id='refreshNow';a.textContent='Refresh reports ↻';a.className='quiet';a.onclick=()=>location.reload();$('#homeDate').after(a)}
 }
 document.addEventListener('visibilitychange',checkFreshness);
 setInterval(checkFreshness,3600000);
@@ -2267,10 +2440,7 @@ function replaceEdition(next){
  magWarnings=cleanWarnings(next.warnings||seed.warnings,next.day);
 }
 function refreshRoom(){
- if(page==='home')home();
- else if(page==='geo')region();
- else if(page==='timeline')timeline();
- else if(page==='map'){$('#lead').textContent=headings.map[2];chart()}
+ home();chart();timeline();if($('#geo').open)region();readAlong()
 }
 function validEdition(v,previous){
  const bulletin=prepare(v);
@@ -2302,9 +2472,8 @@ async function updateFromFeed(){
  function finish(){
   if(changed)replaceEdition(changed);
   stampReview();
-  if(!modal.open&&(location.hash.startsWith('#case/')||location.hash.startsWith('#advice/')))route();
-  else if(changed)refreshRoom();
-  else if(page==='home')homeDateLabel()
+  if(changed)refreshRoom();
+  if(!modal.open&&(location.hash.startsWith('#case/')||location.hash.startsWith('#advice/')))route()
  }
  // Keep the open guide, case questions and checked boxes stable as data arrives.
  if(changed&&modal.open)modal.addEventListener('close',finish,{once:true});
@@ -2315,6 +2484,10 @@ async function updateFromFeed(){
 ;(() => {
  'use strict';
  const sources={
+  debt:['National Debt Helpline · Identity theft','https://ndh.org.au/complex-situations/scams/debt-from-id-theft/'],
+  collector:['Moneysmart · Debt collectors','https://moneysmart.gov.au/managing-debt/dealing-with-debt-collectors'],
+  credit:['Moneysmart · Credit reports','https://moneysmart.gov.au/managing-debt/credit-scores-and-credit-reports'],
+  ban:['OAIC · Credit bans','https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report'],
   scam:['Scamwatch · After a scam','https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed'],
   text:['Scamwatch · Suspicious texts','https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams'],
   scams:['Cyber.gov.au · Scams','https://www.cyber.gov.au/guidance/recover-from-scams'],
@@ -2335,6 +2508,14 @@ async function updateFromFeed(){
    script:'I think I’ve been scammed. Can you stop the payment, protect my account and check if my card needs replacing?',
    tasks:['Tell the bank when it happened and what you sent or shared.','Check for other payments you don’t recognise and flag them with the bank.','Keep any receipts and messages for your report. Be wary of anyone asking for a fee to get your money back.'],
    next:['account','device','identity'], refs:['scam','scams'],report:true
+  },
+  debt:{
+   label:'Someone says I owe money on a loan I never took out',
+   title:'Hang up and check with the lender',
+   lead:'Look up the lender’s number yourself. Ask their fraud team whether a loan exists. Don’t share security codes or make a payment on the incoming call.',
+   script:'I didn’t take out this loan. I dispute the debt. Please pause collection and send me the loan agreement.',
+   tasks:['If the loan exists, dispute it with the lender and ask the verified collector to pause while it’s investigated.','Save the correspondence. Report identity fraud through ReportCyber and keep the report number.','Check your credit reports for unfamiliar applications. If you suspect fraud, consider requesting a free credit ban. It starts at 21 days and may delay your own applications.'],
+   next:['money','identity'],refs:['debt','collector','credit','ban'],report:true
   },
   device:{
    label:'I installed an app or gave someone control',
@@ -2374,7 +2555,7 @@ async function updateFromFeed(){
    lead:'End the call or leave the message unanswered. Keep passwords and one-time codes private. Ignore links and numbers in the message.',
    script:'I received a message claiming to be from you. Can you check my account for any alerts?',
    tasks:['Open the organisation’s usual app yourself or find its number on its official website.','If someone claims to be a friend or relative, call the number you already had for them.','Report suspicious messages to Scamwatch and the platform where they arrived.'],
-   next:['click','account','money'],refs:['text','scams']
+   next:['debt','click','account','money'],refs:['text','scams']
   },
   notice:{
    label:'I received a data breach notice',
@@ -2382,7 +2563,7 @@ async function updateFromFeed(){
    lead:'Go straight to the organisation’s official website or app. Use the contact details there to check the notice and find out which information about you was involved.',
    script:'Can you confirm whether my records were involved, which details were exposed and what support you offer?',
    tasks:['If personal or financial details were exposed, tell your bank immediately. Ask about protecting your accounts.','Change any exposed passwords wherever you reused them. Turn on two-step sign-in.','Check for account changes and unexpected payments. Someone who knows your real details may still be a scammer.'],
-   next:['identity','account','money'],refs:['breach','security']
+   next:['debt','identity','account','money'],refs:['breach','security']
   }
  };
  const checks=new Set();
@@ -2400,6 +2581,7 @@ async function updateFromFeed(){
   const more=`<div class="fa-options fa-more">${v.next.map(choose).join('')}</div>`;
   return `<button class="fa-back" type="button" data-firstaid="">‹ All situations</button>
     <div class="fa-first"><strong>${v.title}</strong><p>${v.lead}</p></div>
+    ${k==='debt'?'<a class="fa-call" href="tel:1800007007"><span>National Debt Helpline</span><b>1800 007 007</b></a>':''}
     ${v.id?'<a class="fa-call" href="tel:1800595160"><span>IDCARE · Free advice</span><b>1800 595 160</b></a><p class="fa-small">Mon–Fri, 7 am–7 pm AEST. Outside those hours, call the 24-hour cyber hotline below.</p>':''}
     ${v.script?`<details><summary>What can I say on the call?</summary><p>“${v.script}”</p></details>`:''}
     ${k==='click'?more:''}
@@ -2658,9 +2840,9 @@ function renderUpdates(){
  const count=slugs.filter(id=>favs.has(id)).length;
  $('#savedCount').textContent=count||'';
  $$('[data-latest]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.latest==='saved')===savedOnly)));
- $('#updatesNest').innerHTML=(savedOnly?indexes:indexes.slice(0,4)).map(i=>{
-  const [day,,headline]=latestItem(i);
-  return `<div class="breaking"><button data-brief="${i}">${logo(i)}<span class="bit"><strong>${profiles[i].name}<time datetime="${day}">${dateFmt(day,day.slice(0,4)===reviewed.slice(0,4))}</time></strong>${headline}</span></button>${bookmark(i)}</div>`
+ $('#updatesNest').innerHTML=(savedOnly?indexes:indexes.slice(0,3)).map(i=>{
+  const [day,,headline,report]=latestItem(i);
+  return `<div class="breaking"><button data-brief="${i}">${logo(i)}<span class="bit"><strong>${profiles[i].name}<time datetime="${day}">${dateFmt(day,day.slice(0,4)===reviewed.slice(0,4))}</time></strong>${report||headline}</span></button>${bookmark(i)}</div>`
  }).join('')||'<p class="savedEmpty">Use the bookmark beside an update to keep that organisation here on this device.</p>'
 }
 function toggleSave(i,b){
@@ -2738,25 +2920,13 @@ function plainWords(){
 function homeDateLabel(){
  const label=$('#homeDate');
  label.innerHTML='Australia · '+(stateMsg||'Reviewed')+' '+dateFmt(reviewed);
- label.classList.toggle('old',!!stateMsg||$('#asOf').classList.contains('past'));
+ label.classList.toggle('old',stateMsg==='Saved edition'||Date.now()-Date.parse(reviewed+'T00:00:00+10:00')>172800000);
  label.title='See our sources and how we check reports';
 }
 function home(){
  homeDateLabel();renderUpdates();
- let n=0,played=false;
- try{
-  const g=JSON.parse(localStorage.getItem('dd-magpie-practice-1'));
-  if(g?.day===new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Brisbane'}).format(new Date())){
-   n=g.best>=0?3:Math.min(3,Number(g.round)+(g.phase===2?1:0));played=n>0||g.phase===1
-  }
- }catch{}
- $('.plumes').innerHTML=[0,1,2].map(j=>icon('feather',j<n?'got':'')).join('');
- $('#startGame').textContent=n===3?'View results':played?'Keep playing':'Play now';
  const cities=[...new Set([...offices.filter(Boolean).map(o=>o[0]),...local.map(l=>l[1])].filter(c=>cartography.pins[c]))];
  $('#countPlaces').textContent=profiles.length+' cases across '+cities.length+' places';
- $('#mapMini').innerHTML=cartography.paths.map(d=>`<path fill="#358379" fill-rule="evenodd" d="${d}"/>`).join('')+cities.map(city=>{
-  const [x,y]=cartography.pins[city];return `<circle cx="${x}" cy="${y}" r="19" fill="#91ffda"/>`
- }).join('');
  $('.headsUp').hidden=!magWarnings.length;
  $('#signalCards').innerHTML=magWarnings.slice(0,3).map(signalButton).join('');
  if(!results.hidden)matchServices(true)
@@ -2824,6 +2994,7 @@ function messageGuide(topic=''){
    <button class="nestLink" data-firstaid="money">Already paid or shared card details? ${icon('chev')}</button>
    <h3>Who does it claim to be?</h3>
    <div class="fa-options">${Object.entries(messageChecks).map(([key,item])=>`<button data-checktopic="${key}">${icon(item.icon)}<span>${item.label}</span>${icon('chev')}</button>`).join('')}
+   <button data-firstaid="debt">${icon('phone')}<span>A debt collector about an unfamiliar loan</span>${icon('chev')}</button>
    <button data-firstaid="contact">${icon('mail')}<span>Someone else or I’m unsure</span>${icon('chev')}</button></div>
    <p class="fa-small">Choose a topic. Your message stays private.</p>${shareBtn}</div>`);
   return
@@ -2844,7 +3015,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.sendguide!=null)share(b.dataset.sendguide?'check/'+b.dataset.sendguide:'check')
 });
 
-document.querySelectorAll('.trails [data-org]').forEach(b=>b.insertAdjacentHTML('afterbegin',logo(+b.dataset.org)));
+
 window.addEventListener('hashchange',route);statusBar();updateFromFeed();
 
 if('serviceWorker' in navigator && location.hostname==='dobsondevelopment.com.au'){
