@@ -892,6 +892,19 @@ body[data-room=home] footer{margin-top:2rem}
 .firstaid .shareHelp{margin-top:.8rem;display:flex;align-items:center;gap:.46rem;color:var(--mint)}
 .firstaid .fa-danger{margin-top:0}
 
+.msgCheck .fa-options button>span{flex:1}
+.msgCheck .fa-options button>.icon{width:1.25rem;flex-shrink:0;color:var(--mint)}
+.msgCheck .fa-options button>.icon:last-child{width:1rem}
+.msgCheck .fa-first{margin:.45rem 0 .32rem}
+.msgCheck .nestLink{font-size:.97rem;text-align:left;line-height:1.4;margin:.64rem 0}
+.msgCheck .nestLink .icon{flex-shrink:0}
+.msgCheck .caseTools{margin:.8rem 0 0}
+.msgCheck h3{margin-top:1.15rem}
+.msgCheck .source{margin:.6rem 0 1.2rem}
+.msgExample{padding:.7rem 1rem .9rem;color:#e9f1ff;border-radius:.81rem .81rem .81rem 0;background:#1c304c;margin:.6rem 0 1rem}
+.msgExample small{color:#c2d0ed;font-size:.82rem}
+.msgExample p{margin:.35rem 0 0}
+@media(max-width:355px){#findService::placeholder{font-size:.79rem}}
 </style>
 </head>
 <body>
@@ -1010,12 +1023,12 @@ body[data-room=home] footer{margin-top:2rem}
 </div>
  <div class="lookup">
  <form id="lookupForm" role="search" autocomplete="off">
- <div class="findbox"><i data-i="search"></i><input id="findService" aria-label="Search organisations and services" type="search" maxlength="72" placeholder="Search a company or service" enterkeyhint="search" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="searchTip"><button type="submit" aria-label="Show search results"><i data-i="arrow"></i></button></div>
+ <div class="findbox"><i data-i="search"></i><input id="findService" aria-label="Search organisations and services" type="search" maxlength="72" placeholder="Search a company or app" enterkeyhint="search" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="searchTip"><button type="submit" aria-label="Show search results"><i data-i="arrow"></i></button></div>
  <div id="results" hidden></div><div class="srOnly" id="resultCount" role="status"></div>
  <div id="searchTip"><span>Try</span><button type="button" data-brief="0">Woolies</button><button type="button" data-brief="1">Australia Post</button><button type="button" data-brief="2">Bunnings</button><button type="button" data-catalogue="">All services</button></div>
  </form></div>
 </div>
-<div class="urgentLine"><i data-i="buoy"></i><strong>Something happened?</strong><div><button data-firstaid="contact">Suspicious message<i data-i="chev"></i></button><button data-firstaid="click">Clicked a link<i data-i="chev"></i></button><button data-firstaid="money">Sent money<i data-i="chev"></i></button><button data-act="help">More help<i data-i="chev"></i></button></div></div>
+<div class="urgentLine"><i data-i="buoy"></i><strong>Something happened?</strong><div><button data-checktopic="">Suspicious message<i data-i="chev"></i></button><button data-firstaid="click">Clicked a link<i data-i="chev"></i></button><button data-firstaid="money">Sent money<i data-i="chev"></i></button><button data-act="help">More help<i data-i="chev"></i></button></div></div>
 <div class="nestGrid">
  <div class="bulletins"><div class="nestHeader"><h2>Latest updates</h2><div class="newsSelect" aria-label="Choose updates" role="group"><button data-latest="all" aria-pressed="true">All</button><button data-latest="saved" aria-pressed="false"><i data-i="mark"></i>Saved <span id="savedCount"></span></button></div></div>
  <div id="updatesNest"></div><button class="nestLink" data-catalogue="">See all organisations <i data-i="arrow"></i></button></div>
@@ -1656,7 +1669,7 @@ function show(title,html){
  modal.scrollTop=0;
  $('[data-act=close]').focus({preventScroll:true});motion();
 }
-modal.addEventListener('close',()=>{if(location.hash.startsWith('#case/'))history.replaceState(null,'','#geo');else if(location.hash==='#help'||location.hash.startsWith('#advice/'))history.replaceState(null,'','#home');trace(null);motion()});
+modal.addEventListener('close',()=>{if(modal.open)return;if(location.hash.startsWith('#case/'))history.replaceState(null,'','#geo');else if(location.hash==='#help'||location.hash.startsWith('#advice/')||location.hash==='#check'||location.hash.startsWith('#check/'))history.replaceState(null,'','#home');trace(null);motion()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 let activeCase=-1;
 function challenge(i){
@@ -1844,7 +1857,9 @@ function route(){
  $('#headline').innerHTML=a+' <span class="shine">'+b+'</span>';$('#lead').textContent=c;
  if(page==='geo')region();else if(page==='map')chart();else if(page==='timeline')timeline();else if(page==='lab')lab();else if(page==='home'){home();closeResults()}else if(page==='practice')window.renderPractice();else quiz();
  motion();window.scrollTo(0,0);
- if(hash==='help')window.openFirstAid();if(hash.startsWith('case/')||hash.startsWith('advice/')){const ix=slugs.indexOf(hash.split('/')[1]);if(ix>=0&&feedFinished)detail(ix,hash.startsWith('advice/')?'impact':'story');else if(feedFinished)show('Case unavailable','<p>We could not load this report. Check the link or try searching the organisation.</p><a class="nestLink" href="#home">Search Magpie</a>')}
+ if(hash==='help')window.openFirstAid();
+ if(hash==='check'||hash.startsWith('check/'))messageGuide(hash.split('/')[1]);
+ if(hash.startsWith('case/')||hash.startsWith('advice/')){const ix=slugs.indexOf(hash.split('/')[1]);if(ix>=0&&feedFinished)detail(ix,hash.startsWith('advice/')?'impact':'story');else if(feedFinished)show('Case unavailable','<p>We could not load this report. Check the link or try searching the organisation.</p><a class="nestLink" href="#home">Search Magpie</a>')}
 }
 function focusQuiz(selector){
  const el=$('#quizView '+selector);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
@@ -2331,7 +2346,7 @@ async function updateFromFeed(){
  const hotline='<a class="fa-call" href="tel:1300292371"><span>Cyber hotline · 24/7</span><b>1300 292 371</b></a>';
  const danger='<p class="fa-danger">In immediate danger? Call <a href="tel:000">Triple Zero (000)</a>.</p>';
  const picker=()=>`<div class="fa-first"><strong>If money is at risk, call your bank now.</strong><p>If someone controls your device, disconnect it and use another phone. Call the number on your card or use the bank’s app on a device you trust.</p></div>
-  <h3>What happened?</h3><div class="fa-options">${Object.keys(paths).map(choose).join('')}</div>
+  <h3>What happened?</h3><div class="fa-options">${Object.keys(paths).map(k=>k==='contact'?'<button data-checktopic=""><span>I got a suspicious message or call</span><span aria-hidden="true">›</span></button>':choose(k)).join('')}</div>
   ${hotline}
   <div class="fa-sources">${link('police')}${link('report')}</div>`;
  const plan=k=>{
@@ -2376,6 +2391,7 @@ async function updateFromFeed(){
   if(!dialog.dataset.magpieAid){
    dialog.dataset.magpieAid='ready';
    dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
     checks.clear();current='';
     const panel=dialog.querySelector('.firstaid');
     if(panel&&!dialog.open)panel.remove();
@@ -2710,6 +2726,74 @@ document.addEventListener('click',e=>{
  if(d.sharehelp!=null)share('help');
  if(d.sharegame!=null)share('practice');
  if(d.sharebrief!=null)share('advice/'+slugs[+d.sharebrief]);
+});
+
+// A topic picker, with no facility to receive messages, phone numbers or links.
+const messageChecks={
+ bank:{label:'My bank',icon:'bank',example:'We’ve stopped a payment. Move your money to a safe account.',
+  clue:'Moving money for “safety” is the trick. Even a call that displays your bank’s number can be fake.',
+  act:'End the conversation. Call the number printed on your bank card, or contact the bank through its app on a trusted device. Keep sign-in codes to yourself.',
+  line:'Did you flag a payment on my account? I’ve had a request to move my money.',
+  next:'money',urgent:'I sent money or gave bank details',
+  source:'Scamwatch',url:'https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-impersonating-banks-in-text-messages-phone-calls-and-emails'},
+ parcel:{label:'Australia Post or a courier',icon:'bag',example:'Delivery failed. Pay a small fee here to get your parcel tomorrow.',
+  clue:'A small fee or a request to fix your address can lead to a fake page that asks for card details.',
+  act:'Leave the link alone. For Australia Post, open the AusPost app yourself. For another courier, use the tracking details from your original order in its official app or website.',
+  line:'Can you check the delivery status against my original order?',
+  next:'money',urgent:'I entered card details',
+  source:'Australia Post',url:'https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud/scam-alerts'},
+ family:{label:'A friend or family member',icon:'user',example:'Hi Mum, this is my new number. I need you to pay a bill today.',
+  clue:'A sudden change of number and a rush to pay are both reasons to stop.',
+  act:'Call the number you already had for them. If they don’t answer, try another way you normally reach them or ask a trusted relative. Wait until you have checked before sending money.',
+  line:'I got a message from a new number. Was that you? Can we talk?',
+  next:'money',urgent:'I already sent money',
+  source:'Scamwatch',url:'https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams'},
+ government:{label:'myGov, Centrelink or Medicare',icon:'card',example:'Your myGov payment is on hold. Sign in using this link to release it.',
+  clue:'Services Australia says a text claiming to be from myGov that includes a link is a scam.',
+  act:'Open the myGov app yourself or type my.gov.au into your browser. Check your inbox there. If you’re still unsure, use your service’s published contact details.',
+  line:'I got a text about a payment. Is there anything I actually need to do?',
+  next:'account',urgent:'I entered a password or code',
+  source:'Services Australia',url:'https://www.servicesaustralia.gov.au/mygov-text-message-link-scams?context=60271'},
+ support:{label:'Someone offering tech support',icon:'phone',example:'It’s IT support. Let me connect to your computer so I can fix a security issue.',
+  clue:'A stranger wants access to your screen or asks you to install an app. A name and photo on Teams can look familiar.',
+  act:'End the call. Leave the app uninstalled. At work, contact IT through your usual help desk. At home, use a support number you find independently.',
+  line:'Someone just called about my computer. Did your team ask for remote access?',
+  next:'device',urgent:'I installed an app or gave access',
+  source:'Australian Cyber Security Centre',url:'https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls'},
+ notice:{label:'An organisation reporting a breach',icon:'shield',example:'Your details were leaked. Our team needs your password to check your record.',
+  clue:'A real incident can give a scammer a convincing story. Someone asking for your password or security code is a warning sign.',
+  act:'Check the notice on the organisation’s own website. Use the contact number listed there to ask which details were affected.',
+  line:'Can you confirm whether I was affected and what support you offer?',
+  next:'notice',urgent:'I received a breach notice',
+  source:'Australian Cyber Security Centre',url:'https://www.cyber.gov.au/guidance/recover-from-a-data-breach'}
+};
+function messageGuide(topic=''){
+ const t=Object.hasOwn(messageChecks,topic)&&messageChecks[topic];
+ const shareBtn=`<div class="caseTools"><button class="quiet" data-sendguide="${t?topic:''}">${icon('share')} Share this guide</button><span id="shareStatus" role="status"></span></div>`;
+ if(!t){
+  show('Check a message',`<div class="firstaid msgCheck">
+   <p class="fa-first"><strong>Pause before you reply.</strong> Leave any links and phone numbers in the message alone.</p>
+   <button class="nestLink" data-firstaid="money">Already paid or shared card details? ${icon('chev')}</button>
+   <h3>Who does it claim to be?</h3>
+   <div class="fa-options">${Object.entries(messageChecks).map(([key,item])=>`<button data-checktopic="${key}">${icon(item.icon)}<span>${item.label}</span>${icon('chev')}</button>`).join('')}
+   <button data-firstaid="contact">${icon('mail')}<span>Someone else or I’m unsure</span>${icon('chev')}</button></div>
+   <p class="fa-small">Choose a topic. Your message stays private.</p>${shareBtn}</div>`);
+  return
+ }
+ show(t.label,`<div class="firstaid msgCheck">
+  <button class="fa-back" data-checktopic="">‹ Choose a different sender</button>
+  <div class="fa-first"><strong>How to check</strong><p>${t.act}</p></div>
+  <button class="nestLink" data-firstaid="${t.next}">${t.urgent} ${icon('chev')}</button>
+  <details><summary>What can I say when I contact them?</summary><p>“${t.line}”</p></details>
+  <h3>What to look for</h3><div class="msgExample"><small>Fictional example</small><p>${t.example}</p></div>
+  <p>${t.clue}</p><a class="source" target="_blank" rel="noopener noreferrer" href="${t.url}">Read the advice from ${t.source} ${icon('link')}</a>
+  <div class="fa-options"><button data-firstaid="click">I opened a link ${icon('chev')}</button><button data-firstaid="">Other ways to get help ${icon('chev')}</button></div>
+  ${shareBtn}</div>`)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.checktopic!=null)messageGuide(b.dataset.checktopic);
+ if(b.dataset.sendguide!=null)share(b.dataset.sendguide?'check/'+b.dataset.sendguide:'check')
 });
 
 document.querySelectorAll('.trails [data-org]').forEach(b=>b.insertAdjacentHTML('afterbegin',logo(+b.dataset.org)));
