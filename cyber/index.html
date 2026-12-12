@@ -796,14 +796,19 @@ button[data-save][aria-pressed=true]>.icon{fill:currentColor}
 .nestMap .icon{color:var(--mint)}
 #mapMini{width:4.4rem;height:4.1rem}
 .headsUp{margin:2.7rem 0 1.9rem}
-#signalCards{display:grid;gap:1.16rem;grid-template-columns:repeat(3,1fr);margin-top:1.35rem}
+#signalCards{display:grid;gap:1.16rem;grid-template-columns:minmax(0,1fr);margin-top:1rem}
 .signalCard{border:1px solid #2a434e;padding:1.25rem;border-radius:1.1rem;background:#0d202a;display:flex;flex-direction:column;text-align:left;gap:.74rem}
-.signalCard:hover{border-color:#66bfaa}
-.signalCard strong{font-size:1.16rem;line-height:1.24;font-weight:590;letter-spacing:-.025em}
+.signalCard{overflow-wrap:anywhere}
+.signalCard .signalTop{flex-wrap:wrap}
+.signalCard .source{min-height:44px;max-width:100%;line-height:1.45}
+.signalCard .response{color:#e5eff2;line-height:1.55}
+.signalCard .response b{color:var(--mint);font-weight:600}
+.headsUp .btn{margin-top:1rem;white-space:normal}
+#noticeDate{color:#b2c6ce;font-size:.92rem}
+.signalCard h3{font-size:1.16rem;line-height:1.24;font-weight:590;letter-spacing:-.025em}
 .signalCard p{font-size:.93rem;color:#b9cdd6}
 .signalTop{gap:.5rem;justify-content:space-between;font-size:.8rem;width:100%;color:#95acb9}
 .signalTop b{font-weight:540;color:var(--peach)}
-.signalCard .nestLink{margin-top:auto;min-height:auto}
 .trustEntry,.trustEntry>div,.trustEntry button{gap:.62rem}
 .trustEntry{justify-content:space-between;gap:2rem;border-top:1px solid var(--line);padding-top:1.5rem}
 .trustEntry p{color:#aec3ce;font-size:.9rem}
@@ -854,7 +859,6 @@ body[data-room=home] footer{margin-top:2rem}
  .nestPick small{display:none}.gameNest{padding:1.28rem}#homeView .gameNest h2{font-size:1.8rem}
 }
 @media(max-width:370px){#searchTip{font-size:.74rem}.nestIntro h1{font-size:1.88rem}.artNest{width:41%;top:2rem}.nestHeader{flex-wrap:wrap}#homeView h2{font-size:1.13rem}#findService::placeholder{font-size:.86rem}.urgentLine button{font-size:.82rem}.breaking time{margin-left:0}.nestIntro p{font-size:.95rem}}
-.allSignals{display:grid;gap:1rem}.allSignals .signalCard{width:100%}
 .plainWord{padding:1rem 0;border-bottom:1px solid var(--line)}
 .plainWord summary{cursor:pointer;font-weight:580;color:var(--mint)}
 .plainWord p{margin-top:.5rem}
@@ -1274,7 +1278,12 @@ header .help{font-size:.94rem}
  <div class="featureMore">
  <details id="quiz"><summary><span>Try five more situations</span><span>Scam quiz</span></summary><section id="quizView" aria-label="Scam quiz" class="panel"></section></details>
  <details id="lab"><summary><span>Where does AI fit in?</span><span>Explore AI agents and evidence</span></summary><section id="labView" aria-label="AI lab"></section></details>
- <details class="headsUp"><summary><span>Which scams are circulating?</span><span>Official alerts</span></summary><div id="signalCards"></div><button class="nestLink" data-warnings>All warnings <i data-i="arrow"></i></button></details>
+ <details class="headsUp">
+  <summary><span>Which warning signs should I look for?</span><span>Official advice</span></summary>
+  <p id="noticeDate"></p>
+  <div id="signalCards"></div>
+  <button class="btn" data-act="help"><i data-i="buoy"></i> I’ve already responded</button>
+ </details>
  </div>
  <div class="reading closing"><i data-i="shield"></i><h2>One habit to take away</h2><p>If someone contacts you unexpectedly, stop and reach them another way. <strong>You choose the number you call back.</strong></p><div><button class="btn" data-checktopic="">Check a message</button> <button class="btn" data-act="share"><i data-i="share"></i> Share this story</button></div></div>
 </section>
@@ -2897,12 +2906,14 @@ $('#lookupForm').addEventListener('keydown',e=>{
  if(j<0)serviceBox.focus();else items[Math.min(j,items.length-1)]?.focus()
 });
 document.addEventListener('focusin',e=>{if(!e.target.closest('#lookupForm'))closeResults()});
-function signalButton(w,i){
- return `<button class="signalCard" data-signal="${i}"><span class="signalTop"><b>${w.channel}</b><time datetime="${w.date}">${dateFmt(w.date)}</time></span><strong>${w.title}</strong><p>${w.clue}</p><span class="nestLink">What to do ${icon('arrow')}</span></button>`
-}
-function openSignal(i){
- const w=magWarnings[i];
- show(w.title,`<div class="casehead"><span>${w.channel}</span><span>${dateFmt(w.date)}</span></div><h3>Look out for this</h3><p>${w.clue}</p><h3>What to do</h3><p class="callout">${w.action}</p><div class="caseLinks"><button class="btn" data-act="help">${icon('buoy')} I’ve already responded</button></div><a href="${w.url}" class="source" target="_blank" rel="noopener noreferrer">Read the alert from ${w.source} ${icon('link')}</a><button class="nestLink" data-warnings>All warnings ${icon('arrow')}</button>`)
+function warningCard(w){
+ return `<article class="signalCard">
+  <div class="signalTop"><b>${w.channel}</b><time datetime="${w.date}">${dateFmt(w.date)}</time></div>
+  <h3>${w.title}</h3>
+  <p>${w.clue}</p>
+  <p class="response"><b>What to do</b><br>${w.action}</p>
+  <a class="source" href="${w.url}" target="_blank" rel="noopener noreferrer"><span>Read the notice from ${w.source}</span> ${icon('link')}</a>
+ </article>`
 }
 function plainWords(){
  const terms=[
@@ -2922,13 +2933,16 @@ function homeDateLabel(){
  label.innerHTML='Australia · '+(stateMsg||'Reviewed')+' '+dateFmt(reviewed);
  label.classList.toggle('old',stateMsg==='Saved edition'||Date.now()-Date.parse(reviewed+'T00:00:00+10:00')>172800000);
  label.title='See our sources and how we check reports';
+ $('#noticeDate').textContent=stateMsg==='Saved edition'
+  ? 'Couldn’t check for updates. Showing warnings from the edition dated '+dateFmt(reviewed)+'. Reconnect and reload to check for newer warnings.'
+  : 'Selected warnings · '+(stateMsg||'Reviewed')+' '+dateFmt(reviewed);
 }
 function home(){
  homeDateLabel();renderUpdates();
  const cities=[...new Set([...offices.filter(Boolean).map(o=>o[0]),...local.map(l=>l[1])].filter(c=>cartography.pins[c]))];
  $('#countPlaces').textContent=profiles.length+' cases across '+cities.length+' places';
  $('.headsUp').hidden=!magWarnings.length;
- $('#signalCards').innerHTML=magWarnings.slice(0,3).map(signalButton).join('');
+ $('#signalCards').innerHTML=magWarnings.map(warningCard).join('');
  if(!results.hidden)matchServices(true)
 }
 document.addEventListener('click',e=>{
@@ -2938,8 +2952,6 @@ document.addEventListener('click',e=>{
  if(d.save!=null)toggleSave(+d.save,b);
  if(d.latest){savedOnly=d.latest==='saved';renderUpdates()}
  if(d.catalogue!=null)show('All organisations',`<p>${profiles.length} cases in Australia. Pick an organisation for advice and a timeline.</p>`+serviceList('').map(pickService).join(''));
- if(d.signal!=null)openSignal(+d.signal);
- if(d.warnings!=null)show('Scams to watch for','<div class="allSignals">'+magWarnings.map(signalButton).join('')+'</div>');
  if(d.glossary!=null)plainWords();
  if(d.sharehelp!=null)share('help');
  if(d.sharegame!=null)share('practice');
