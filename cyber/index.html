@@ -1046,6 +1046,31 @@ header .help{font-size:.94rem}
 @media(max-height:580px){.build{position:static}.strands .later{opacity:1}}
 @media(prefers-reduced-motion:reduce){.strands .later{opacity:1}.strands div,.strands path{transition:none}}
 
+/* Read the exposure chart with touch, keyboard or a screen reader. */
+#mapView .bar,#mapView .bar>.flex,#mapView .bar>.actions{flex-wrap:wrap}
+#mapView .bar>.actions{flex-direction:row}
+#mapView .bar .hide{display:inline}
+#mapView .bar button,#mapView .chartfoot button,#list button{min-height:44px;min-width:44px}
+#mapView .bar button:focus-visible,#mapView .node:focus-visible{outline-offset:-2px}
+#mapView #motion{margin-left:.55rem;padding:0 .72rem;gap:.4rem;border-radius:2rem;color:var(--mint);font-size:.9rem}
+#motion .icon{width:1rem;height:1rem}
+#skipExposure:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#skipExposure:focus{display:block;margin:.65rem auto;padding:.65rem 1rem;color:var(--mint);border-radius:.5rem;text-decoration:underline;max-width:90%}
+.afterMap:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+@media(max-width:820px){
+ #mapView .bar{gap:.4rem}
+ #mapView .bar>.flex,#mapView .bar>.actions{width:100%}
+ #mapView #motion{margin-left:auto}
+ #mapView .bar>.actions{justify-content:space-between;gap:.45rem}
+ #mapView .viewset button{padding-inline:.85rem}
+}
+@media(max-width:440px){
+ #mapView .bar .actions .icon{display:none}
+ #mapView .bar button{padding-inline:.65rem}
+ #mapView .bar .info{padding:0}
+ #mapView .bar .viewset{flex:1}
+ #mapView .bar .viewset button{flex:1}
+}
 </style>
 </head>
 <body>
@@ -1184,13 +1209,15 @@ header .help{font-size:.94rem}
  <section id="mapView" aria-label="Exposure">
 <div class="panel">
 <div class="bar">
-<div class="flex"><h2>Exposure map</h2><button class="info" data-act="about" aria-label="How to read the map"><i data-i="info"></i></button></div>
+<div class="flex"><h2>Exposure map</h2><button class="info" data-act="about" aria-label="How to read the map"><i data-i="info"></i></button>
+<button class="quiet" id="motion" aria-label="Pause animation" data-act="motion"><i data-i="pause"></i>Pause</button></div>
 <div class="actions"><button class="btn" id="filter" data-act="filter" title="Select organisations for a checklist" aria-label="Filter organisations"><i data-i="filter"></i><span class="hide">Filter</span><span id="num" hidden></span></button>
 <div class="viewset" role="group" aria-label="Display as">
 <button data-view="flow" aria-pressed="true" aria-label="Flow view"><i data-i="flow"></i><span class="hide">Flow</span></button>
 <button data-view="list" aria-pressed="false" aria-label="List view"><i data-i="list"></i><span class="hide">List</span></button>
 </div></div>
 </div>
+<button id="skipExposure" data-act="skipExposure">Skip map and continue reading</button>
 <div id="chart" class="chart">
 <div class="heads"><div class="caption">Organisations <span class="count" id="norg"></span></div><div class="caption">Data types <span class="count" id="ntype"></span></div></div>
 <div class="graph">
@@ -1201,12 +1228,12 @@ header .help{font-size:.94rem}
 </div>
 <div id="list" hidden></div>
 <div class="chartfoot split"><button class="btn primary" data-act="plan" id="plan" hidden><i data-i="shield"></i>My checklist</button><div class="flex" id="mapguide"><i data-i="pointer"></i><span id="hint">Select an organisation or data type for details and advice.</span></div>
-<div class="actions"><button class="quiet" id="clear" data-act="clear" hidden>Show all</button><button class="quiet" id="motion" aria-label="Pause animation" data-act="motion"><i data-i="pause"></i></button></div>
+<div class="actions"><button class="quiet" id="clear" data-act="clear" hidden>Show all</button></div>
 </div>
 </div>
 
 </section>
- <div class="reading afterMap"><p>Each line means a type of detail was exposed or may have been involved. We can count the reports. Only the organisation can tell you whether your own record was affected.</p></div>
+ <div class="reading afterMap" tabindex="-1"><p>Each line means a type of detail was exposed or may have been involved. We can count the reports. Only the organisation can tell you whether your own record was affected.</p></div>
 </section>
 <section class="chapter" id="reports" aria-label="Australian cases and services">
  <div class="reading"><div class="folio">Your own accounts</div><h2>What did your services say?</h2><p>A notice can tell you which details to watch for. Here’s what that looks like in the latest Australian reports.</p></div>
@@ -1649,6 +1676,7 @@ function chart(){
  $('#clear').hidden=!checklistRequested;$('#clear').textContent=filtered?'Show all':'Reset';$('#num').hidden=!filtered;
  $('#num').textContent=selected.length;
  $('#plan').hidden=!checklistRequested;
+ $('#skipExposure').textContent=checklistRequested?'Skip to my checklist':'Skip map and continue reading';
  $('#mapguide').hidden=checklistRequested;
  $('.graph').style.minHeight='calc('+Math.max(3,ids.length,selected.length)+' * var(--row))';
  $('#filter').classList.toggle('chosen',filtered);
@@ -1662,7 +1690,7 @@ function chart(){
    const num=selected.filter(i=>profiles[i].fields.includes(j)).length,t=types[j];
    return `<button class="node" data-type="${j}" style="--c:${t[3]}" aria-label="${t[0]}, ${num} ${num===1?'organisation':'organisations'}">${icon(t[2],'typeicon')}${label(t[0],t[1])}<span class="count">${num}</span></button>`
  }).join('');
- $('#list').innerHTML=selected.map(i=>`<article class="listrow"><button class="flex" data-org="${i}">${logo(i)}<span><strong>${profiles[i].name}</strong><br><span class="copy" style="font-size:.9rem">${dateFmt(lastDate(i))}</span></span></button><div class="pills">${profiles[i].fields.map(pill).join('')}</div><button class="btn" data-org="${i}">Details</button></article>`).join('');
+ $('#list').innerHTML=selected.map(i=>`<article class="listrow"><button class="flex" data-org="${i}">${logo(i)}<span><strong>${profiles[i].name}</strong><br><span class="copy" style="font-size:.9rem">${dateFmt(lastDate(i))}</span></span></button><div class="pills">${profiles[i].fields.map(pill).join('')}</div><button class="btn" data-org="${i}" aria-label="Details for ${profiles[i].name}">Details</button></article>`).join('');
  draw();
 }
 function draw(){
@@ -1696,7 +1724,7 @@ function draw(){
 function motion(){
  const b=$('#motion'),s=$('#wires');
  const name=moving?'Pause animation':'Play animation';
- b.innerHTML=icon(moving?'pause':'play');b.setAttribute('aria-label',name);b.title=name;
+ b.innerHTML=icon(moving?'pause':'play')+(moving?'Pause':'Play');b.setAttribute('aria-label',name);b.title=name;
  if(!moving||!flowVisible||view!=='flow'||document.hidden||$('dialog').open)s.pauseAnimations();else s.unpauseAnimations();
 }
 function trace(el){
@@ -2071,6 +2099,10 @@ const actions={plan,clearPlace,resetAll,mapNotes,
  close:()=>modal.close(),help,filter,about:()=>about(false),sources:()=>about(true),share,
  clear:()=>{checklistRequested=false;selected=all.slice();chart();$('#filter').focus()},
  motion:()=>{moving=!moving;motion()},
+ skipExposure:()=>{
+  const next=checklistRequested?$('#plan'):$('.afterMap');
+  next.focus({preventScroll:true});next.scrollIntoView({block:'start'})
+ },
  toggleAll:()=>{const check=$$('#picks :checked').length!==all.length;$$('#picks input').forEach(el=>el.checked=check);pickCount()},
  apply:()=>{const picks=$$('#picks :checked').map(b=>+b.value);if(picks.length){checklistRequested=true;selected=picks;modal.close();chart()}},
  next:()=>{if(answers.length!==step+1)return;step++;quiz();focusQuiz('h2')},
