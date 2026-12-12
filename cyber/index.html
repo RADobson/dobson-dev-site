@@ -2718,6 +2718,30 @@ async function updateFromFeed(){
       safe:'Stop and verify the job through the company’s official site.', risky:'Try one top-up if the first task paid.',
       reason:'Keep your money. A first payment doesn’t make an offer genuine. Look up the employer separately.',
       link:watch+'types-of-scams/jobs-and-employment-scams'
+    },{
+      from:'Voicemail', time:'8:12 am', skill:'An unfamiliar loan', mark:'bill',
+      lines:['I’m calling about your overdue loan.','We sent a letter to your old address.','Pay now and we’ll check the paperwork later.'], clue:2,
+      why:'A caller can know your old address and still be wrong about the debt. The pressure to pay before checking is the warning sign.',
+      hint:'Imagine you never took out the loan. Which line pushes you to pay before you can check?',
+      safe:'Look up the lender’s number and call to check the loan.', risky:'Pay a little now while I wait for the paperwork.',
+      reason:'Check directly with the lender. If someone borrowed in your name, say “I didn’t take out this loan. I dispute the debt.” Ask for the loan documents.',
+      publisher:'National Debt Helpline', link:'https://ndh.org.au/complex-situations/scams/debt-from-id-theft/'
+    },{
+      from:'Fraud team', time:'8:23 am', skill:'A one-time code', mark:'bank',
+      lines:['We’re checking a payment.','Read out the code we just sent to cancel it.','Your card ends in 42.'], clue:1,
+      why:'Knowing part of your card number doesn’t prove who’s calling. A real bank code could let someone approve a payment.',
+      hint:'Which line asks for something that only you should see?',
+      safe:'Hang up and call the number on my bank card.', risky:'Read the code if the caller knows my card details.',
+      reason:'Keep the code private. If you already shared it, contact your bank immediately and tell them what happened.',
+      link:watch+'about-us/news-and-alerts/scam-alert-scammers-impersonating-banks-in-text-messages-phone-calls-and-emails'
+    },{
+      from:'Refund desk', time:'2:06 pm', skill:'A second scam', mark:'user',
+      lines:['Pay a $45 release fee to get your money back.','We’ve reviewed the scam you reported.','Your case is still open.'], clue:0,
+      why:'After someone loses money, another scammer may offer to get it back for a fee. It can feel like a lifeline.',
+      hint:'Which line asks you to spend more money to recover what you lost?',
+      safe:'Stop replying and contact my bank directly.', risky:'Ask for proof of the refund, then pay the fee.',
+      reason:'Don’t pay the fee. A document can be faked. Call your bank straight away and ask if it can stop the original payment.',
+      link:watch+'types-of-scams/money-recovery-scams'
     }
   ];
   const glyphs={
@@ -2735,7 +2759,7 @@ async function updateFromFeed(){
   const key='dd-magpie-practice-1';
   const dateKey=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Brisbane'}).format(new Date());
   let mount,game,storageOK=true;
-  const fresh=day=>({day,deck:0,round:0,phase:0,miss:0,perfect:0,found:[],best:-1});
+  const fresh=day=>({day,legacy:false,deck:0,round:0,phase:0,miss:0,perfect:0,found:[],best:-1});
   function restore(){
     const day=dateKey();
     if(game?.day===day)return;
@@ -2744,28 +2768,35 @@ async function updateFromFeed(){
     game=fresh(day);
     if(!s||!Array.isArray(s.found))return;
     const inRange=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
-    game.found=[...new Set(s.found.filter(n=>inRange(n,8)))];
-    if(s.day===day&&inRange(s.deck,2)&&inRange(s.round,3)&&inRange(s.phase,2)&&inRange(s.miss,1)&&inRange(s.perfect,3)&&inRange(s.best+1,4)&&typeof s.best==='number'){
+    game.found=[...new Set(s.found.filter(n=>inRange(n,examples.length-1)))];
+    if(s.day===day&&inRange(s.deck,examples.length/3-1)&&inRange(s.round,3)&&inRange(s.phase,2)&&inRange(s.miss,1)&&inRange(s.perfect,3)&&inRange(s.best+1,4)&&typeof s.best==='number'){
+      // Preserve the order of an unfinished nine-message edition until Brisbane midnight.
+      game.legacy=s.legacy!==false;
       for(const p of ['deck','round','phase','miss','perfect','best'])game[p]=s[p];
     }
   }
   function save(){try{localStorage.setItem(key,JSON.stringify(game))}catch{storageOK=false}}
-  // Each set mixes three topics. The next two sets cover the rest of the collection.
+  // Each group of three starts where the last one ended. Rotate the starting point daily.
   const seed=()=>Math.floor(Date.parse(game.day+'T00:00:00Z')/864e5);
-  const item=r=>(seed()*4+game.deck*3+r)%9;
+  const decks=examples.length/3;
+  const item=r=>{
+    const slot=game.deck*3+r;
+    if(game.legacy)return slot<9?(seed()*4+slot)%9:slot;
+    return (seed()*5+6+slot)%examples.length;
+  };
   const right=()=>((seed()+game.round+game.deck)%2);
   const source=e=>'<a class="mpSource" target="_blank" rel="noopener noreferrer" href="'+e.link+'">'+(e.publisher||'Scamwatch')+' guide '+svg('link')+'</a>';
   function render(move=false){
     const g=game,r=g.round,end=r===3,e=examples[item(r)],won=g.phase===2;
     const points=end?3:r+(won?1:0);
     const top='<div class="mpTop"><div class="mpDaily">'+(g.deck?'Extra practice '+g.deck:'Daily challenge')+'</div><div class="mpMeter" aria-label="'+points+' of 3 messages solved">'+[0,1,2].map(i=>'<span class="'+(points>i?'mpGold':i===r?'mpCurrent':'')+'">'+svg('feather')+'</span>').join('')+'<b>'+points+' / 3</b></div></div>';
-    const bottom='<div class="mpBase"><span>'+g.found.length+' of 9 tricks spotted'+(storageOK?' on this device':' this visit')+'</span><a href="#quiz">Try the scam quiz '+svg('next')+'</a></div>';
+    const bottom='<div class="mpBase"><span>'+g.found.length+' of '+examples.length+' tricks spotted'+(storageOK?' on this device':' this visit')+'</span><a href="#quiz">Try the scam quiz '+svg('next')+'</a></div>';
     let body;
     if(end){
-      body='<div class="mpFinish"><div class="mpWings">'+svg('feather')+svg('feather')+svg('feather')+'</div><h2 tabindex="-1" data-mp-focus>'+(!g.deck?'Daily challenge complete':g.found.length===9?'You’ve spotted all nine tricks!':'Another three feathers!')+'</h2>'+
+      body='<div class="mpFinish"><div class="mpWings">'+svg('feather')+svg('feather')+svg('feather')+'</div><h2 tabindex="-1" data-mp-focus>'+(!g.deck?'Daily challenge complete':g.found.length===examples.length?'You’ve spotted all '+examples.length+' tricks!':'Another three feathers!')+'</h2>'+
         '<p>You spotted the trick and made a safe choice in all three messages. You got both steps right first go in '+g.perfect+' of 3.</p>'+
         '<div class="mpRecap">'+[0,1,2].map(i=>{const x=examples[item(i)];return '<div><strong>'+svg('done')+x.skill+'</strong><p>'+x.safe+'</p>'+source(x)+'</div>'}).join('')+'</div>'+
-        '<div class="mpRow"><button class="mpNext" data-mp="more">'+(g.deck<2?'Three more messages':'Back to the daily challenge')+svg('next')+'</button><button class="mpReplay" data-mp="again">Replay this set</button></div>'+
+        '<div class="mpRow"><button class="mpNext" data-mp="more">'+(g.deck<decks-1?'Three more messages':'Back to the daily challenge')+svg('next')+'</button><button class="mpReplay" data-mp="again">Replay this set</button></div>'+
         '<p class="mpSmall">Daily best '+Math.max(0,g.best)+' / 3 first go · New set at midnight in Brisbane</p></div>';
     } else {
       const mode=g.phase;
@@ -2810,7 +2841,7 @@ async function updateFromFeed(){
     }else if(action==='next'&&g.phase===2){
       g.round++;g.phase=0;g.miss=0;
     }else if((action==='again'||action==='more')&&g.round===3){
-      if(action==='more')g.deck=(g.deck+1)%3;
+      if(action==='more')g.deck=(g.deck+1)%decks;
       g.round=g.phase=g.miss=g.perfect=0;
     }else return;
     save();render(true)
