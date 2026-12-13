@@ -4,317 +4,295 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dobson Development — Japanese engineering. Australian cybersecurity.</title>
-<meta name="description" content="Dobson Development builds custom integrations, automations and software for Australian cybersecurity teams. Based on the Sunshine Coast, Queensland.">
+<meta name="description" content="Custom software, integrations and automation for Australian cybersecurity teams. Dobson Development, Sunshine Coast, Queensland.">
 <link rel="canonical" href="https://dobsondevelopment.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dobsondevelopment.com.au/">
 <meta property="og:title" content="Dobson Development — Japanese engineering. Australian cybersecurity.">
-<meta property="og:description" content="We build custom integrations, automations and software for Australian cybersecurity teams.">
+<meta property="og:description" content="Custom software, integrations and automation for Australian cybersecurity teams.">
 <meta property="og:image" content="https://dobsondevelopment.com.au/crane.jpg">
-<meta property="og:image:alt" content="A folded blue and violet paper crane">
+<meta property="og:image:alt" content="Dobson Development’s blue and violet origami crane">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06070a">
-<link rel="icon" type="image/svg+xml" href="/assets/images/icon.svg">
-<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#020307">
+<link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="nocturne.jpg" as="image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Dobson Development","legalName":"Dobson Development Pty Ltd","url":"https://dobsondevelopment.com.au/","email":"richard@dobsondevelopment.com.au","description":"Custom integrations, automations and software for Australian cybersecurity teams.","founder":{"@type":"Person","name":"Richard Dobson"},"address":{"@type":"PostalAddress","addressLocality":"Sunshine Coast","addressRegion":"QLD","addressCountry":"AU"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Dobson Development","legalName":"Dobson Development Pty Ltd","url":"https://dobsondevelopment.com.au/","email":"richard@dobsondevelopment.com.au","description":"Custom software, integrations and automation for Australian cybersecurity teams.","founder":{"@type":"Person","name":"Richard Dobson"},"address":{"@type":"PostalAddress","addressLocality":"Sunshine Coast","addressRegion":"QLD","addressCountry":"AU"}}
 </script>
 <style>
-@font-face{font-family:Geist;src:url('/assets/fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#06070a;--ink:#f6f7fb;--dim:#b4b7c2;--line:#2a2c35;--cyan:#62dcff;--violet:#b69bff;--spectrum:linear-gradient(105deg,#46e8ff 3%,#689ffc 53%,#b792ff 95%);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+@font-face{font-family:Geist;src:url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--ink:#f4f4f8;--mist:#b7bdce;--sky:#b6d9ff;--hair:1px solid #d7e5ff26;--serif:"Times New Roman",Times,"Liberation Serif",serif;--g:clamp(1.5rem,5.45vw,10rem);--brand:Geist,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-padding-top:1rem;background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 1.1rem/1.55 Geist,-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;letter-spacing:-.016em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,figure,fieldset,ol{margin:0}
-h1,h2,h3{line-height:1.04;letter-spacing:-.05em;font-weight:560}
-a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
-a:hover{color:var(--cyan)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
-button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
-svg{display:block}
-.wrap{width:min(88%,80rem);margin-inline:auto}
-.skip{position:absolute;z-index:20;left:1rem;top:1rem;padding:.7rem;background:var(--bg);transform:translateY(-190%)}
-.skip:focus{transform:none}
-.wordmark{display:inline-flex;align-items:baseline;text-decoration:none;font-size:1.46rem;line-height:1;letter-spacing:-.055em;font-weight:650}
-.wordmark::after{content:'';width:.57em;height:.128em;margin-left:.062em;background:var(--spectrum)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:clamp(1.3rem,2.2vw,2rem);position:relative;z-index:2}
-nav,.row{display:flex;gap:clamp(1.5rem,3vw,2.7rem);align-items:center}
-nav a,.textlink,.pill{display:inline-flex;align-items:center;gap:.65em;text-decoration:none;font-weight:520;font-size:.975rem;white-space:nowrap}
-nav a:not(.outline){color:#c8cbd5}
-nav a:hover,.textlink:hover{color:var(--cyan)}
-.arr{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.outline{border:1px solid #50515b;border-radius:4rem;padding:.66em 1.15em}
-.outline:hover{border-color:currentColor}
-.hero{overflow:hidden;position:relative;isolation:isolate;background:#000}
-.intro{display:flex;align-items:center;position:relative;min-height:clamp(35rem,45vw,45rem);padding-block:clamp(5rem,8.4vw,8rem) clamp(5.6rem,10.4vw,10rem)}
-.copy{position:relative;z-index:1;width:57%}
-.eyebrow{font:500 .765rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.095em;color:var(--cyan);display:flex;align-items:center;gap:.85rem}
-.location{color:#c0c4d2;letter-spacing:.08em}
-.location::before{content:'';width:1.65rem;height:2px;background:var(--spectrum)}
-h1{font-size:clamp(2.1rem,4.37vw,4rem);letter-spacing:-.067em;line-height:1.08;margin:.43em 0 .44em -.035em}
-.grad{color:var(--cyan);padding-right:.06em}
-@supports (background-clip:text) or (-webkit-background-clip:text){.grad{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}}
-.lead{font-size:clamp(1.125rem,1.53vw,1.36rem);letter-spacing:-.023em;line-height:1.48;max-width:23.5em;color:#c2c5d1;text-wrap:pretty}
-.wing{width:49%;position:absolute;right:-4.5%;top:48%;transform:translateY(-50%);pointer-events:none}
-.wing img{display:block;width:100%;height:auto}
-.row{flex-wrap:wrap;margin-top:2.2rem;gap:1.4rem 2rem}
-.pill{justify-content:center;background:#f7f8fb;color:#090b11;border-radius:4rem;padding:1rem 1.38rem;font-weight:620;line-height:1.25;gap:1.1rem}
-.pill:hover{color:#090b11;background:#bcefff}
-h2{font-size:clamp(2.4rem,4.3vw,4.2rem);text-wrap:balance;letter-spacing:-.055em}
-h3{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.04em}
-.sub{color:var(--dim);max-width:35em;margin-top:1rem;font-size:clamp(1.05rem,1.46vw,1.24rem);text-wrap:pretty}
-.eyebrow+h2{margin-top:1.15rem}
-.block{border-top:1px solid var(--line);padding-block:clamp(4.3rem,7.5vw,7rem)}
-.demo{background:#0d0f15;padding-block:clamp(3.2rem,5.5vw,5rem)}
-.demo .eyebrow{gap:.65rem}
-.demo .eyebrow::before{content:'';width:.55rem;height:.55rem;border-radius:100%;background:currentColor;box-shadow:0 0 15px #43d9ff77}
-.demo h2{font-size:clamp(2.3rem,3.8vw,3.55rem)}
-.demo .sub{max-width:40em}
-
-.flow{border:1px solid #343641;background:#14161e;border-radius:1.3rem;margin-top:1.9rem;overflow:hidden}
-.channels{display:grid;grid-template-columns:1fr 1fr}
-.channel{padding:clamp(1.4rem,2.9vw,2.55rem);min-width:0}
-.channel+.channel{border-left:1px solid #343641;background:linear-gradient(124deg,#1c1b2b,#15171f 90%);position:relative}
-.channel+.channel::before{content:'→';position:absolute;left:0;top:50%;transform:translate(-50%,-50%);background:#222635;color:var(--cyan);width:2.1rem;text-align:center;border-radius:50%;line-height:2.1rem}
-.channel h3{display:flex;align-items:center;gap:.7rem;font-size:clamp(1.33rem,2.2vw,1.7rem)}
-.channel h3 svg{color:var(--cyan);width:1em;height:1em}
-.channel+.channel h3 svg{color:var(--violet)}
-.events{padding:0;list-style:none;margin-top:1.35rem}
-.events li,.tickethead,.controls{display:flex;align-items:center;gap:.95rem}
-.events li{font-size:1.03rem;line-height:1.45;padding:.91rem 0;border-top:1px solid #30323e}
-.events li:last-child{padding-bottom:0}
-.events time,.tickethead{font:500 .86rem/1.4 var(--mono);letter-spacing:.02em}
-.events time{color:#b1b6c9}
-.events li::before{content:'';height:.56rem;width:.56rem;flex:none;border:1px solid #656a7b;border-radius:50%}
-.events li.done::before{background:#ffb789;border-color:#ffb789}
-.events li.done:last-child::before{background:#75e5bb;border-color:#75e5bb}
-.events li:not(.done){color:#9ba1b5}
-.events li.now{color:#fff;font-weight:580}
-.tickethead{justify-content:space-between;margin:1.3rem 0 1.05rem;color:#d1d2df;gap:.45rem}
-#status{font:570 .83rem/1.3 Geist,Arial,sans-serif;letter-spacing:0;color:#dbceff;padding:.34rem .75rem;background:#35304b;border-radius:1rem}
-#outcome{font-weight:600;font-size:1.2rem;line-height:1.25;letter-spacing:-.022em}
-#details{color:#c5c9d6;margin-top:.58rem;font-size:1.025rem;max-width:30em;line-height:1.45}
-.controls{justify-content:space-between;flex-wrap:wrap;padding:1.1rem clamp(1.4rem,2.9vw,2.55rem);border-top:1px solid #343641}
-.controls button{border:none;font-family:inherit}
-.step{font-size:.92rem;color:#bcc4d5}
-.controls .pill{background:#bcefff;padding:.81rem 1.24rem}
-.controls .pill:hover{background:#e7f8ff}
-button[hidden]{display:none}
-.demo .footnote{font-size:.88rem;color:#a6aaba;margin:.83rem 0 0}
-.split{display:grid;grid-template-columns:.88fr 1fr;gap:clamp(2rem,7vw,7rem)}
-.steps{list-style:none;padding:0;counter-reset:steps}
-.steps li{position:relative;padding-left:3.3rem;counter-increment:steps}
-.steps li::before{content:counter(steps,decimal-leading-zero);font:500 .94rem var(--mono);position:absolute;left:0;margin-top:.35rem;color:var(--cyan)}
-.steps li+li{margin-top:1.75rem;border-top:1px solid var(--line);padding-top:1.75rem}
-.steps p{margin-top:.7rem;color:var(--dim);font-size:1.06rem;text-wrap:pretty}
-.studio{padding-block:clamp(2.1rem,4vw,3.5rem);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.studio p{color:var(--dim);font-size:1.06rem;max-width:39rem;text-wrap:pretty}
-.studio b{color:var(--ink);font-weight:580}
-.contact{background:radial-gradient(ellipse 70% 110% at 95% 140%,#48266d80,transparent),radial-gradient(ellipse 70% 95% at 30% 145%,#214f7099,transparent)}
-.contact h2{max-width:17em}
-.mail{display:inline-block;font-size:clamp(1.02rem,2.18vw,2rem);font-weight:540;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration:none}
-.mail:hover{text-decoration:underline}
-.contact .row{gap:1rem}
-#copy{background:transparent;border:1px solid #424553;border-radius:100%;padding:.69rem;display:flex;font-size:1rem}
-#copy:hover{color:var(--cyan);border-color:currentColor}
-#copy[hidden]{display:none}
-#notice{font-size:.9rem;color:var(--cyan)}
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.3rem;flex-wrap:wrap;color:#a7acba;font-size:.875rem;padding-block:1.9rem}
-footer .wordmark{color:#eeeef3;font-size:1.18rem}
-@media(max-width:950px){
- .wrap{width:90%}
- .copy{width:58%}
- .intro{min-height:auto}
- .lead{max-width:94%;font-size:1.12rem}
- nav{gap:1.4rem}
- .split{gap:2.4rem}
- .row{gap:1.2rem}
- 
- 
- 
- 
-}
-@media(max-width:760px){
- .wrap{width:calc(100% - 2.6rem);max-width:35rem}
- nav a:not(.outline){display:none}
- nav .outline{font-size:.875rem;padding:.63rem 1rem}
- .wordmark{font-size:1.25rem}
- .intro{display:block;padding:2.7rem 0 1rem}
- .copy{width:100%}
- h1{font-size:clamp(1.43rem,7.68vw,2.95rem);margin-block:.4em}
- .lead{font-size:1.075rem;max-width:27rem}
- .wing{position:static;transform:none;width:84%;margin:1.5rem auto .25rem;max-width:23rem}
- .row{margin-top:1.65rem;gap:1rem 1.3rem}
- .pill,.textlink{font-size:.925rem}
- .pill{padding:.91rem 1.16rem;gap:.85rem}
- .eyebrow{font-size:.69rem;letter-spacing:.068em}.location{letter-spacing:.03em;gap:.55rem}
-
- .split,.channels{grid-template-columns:1fr}
- .flow{margin-top:1.35rem}
- .channel{padding:1.25rem 1.14rem}
- .channel h3{font-size:1.2rem}
- .channel+.channel{border-left:0;border-top:1px solid #343641}
- .channel+.channel::before{display:none}
- .events,.tickethead{margin-top:.93rem}
- .events li{font-size:.94rem;padding:.55rem 0;gap:.68rem}
- .events time{font-size:.8rem}
- #outcome{font-size:1.09rem}
- #details{font-size:.95rem}
- .controls{gap:.55rem;padding:.95rem 1.14rem}
- .controls .pill{font-size:.88rem;padding:.8rem 1rem}
- .step{font-size:.83rem}
- .demo h2{font-size:clamp(1.96rem,8.4vw,2.45rem)}
- .demo .sub{font-size:1rem}
- .steps li{padding-left:2.5rem}
- .studio{align-items:start;flex-direction:column;gap:1.15rem}
- .contact .row{gap:.6rem} #notice:empty{display:none}
- .mail{font-size:clamp(.92rem,4.28vw,1.55rem)}
- .block{padding-block:3.8rem}
- .demo{padding-block:2.85rem}
- footer .wrap{display:grid;gap:.85rem}
-}
-@media(max-width:365px){.row{gap:1rem}.textlink,.pill{font-size:.85rem}.intro{padding-top:1.6rem}.wrap{width:calc(100% - 2rem)}.pill{padding:.85rem 1rem}.controls{padding:.9rem .85rem}.controls .pill{font-size:.8rem;padding:.85rem .7rem}.location{font-size:.6rem}}
+html{background:#000;color:var(--ink);-webkit-text-size-adjust:100%;font:400 100%/1.5 var(--brand);-webkit-font-smoothing:antialiased}
+body,h1,h2,p,ol,ul,figure{margin:0}
+body{letter-spacing:-.013em}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;background:none;text-decoration:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--sky);outline-offset:6px}
+svg{display:block;flex:none}
+img{display:block;width:100%;height:auto}
+::selection{background:#bdcdfd;color:#050513}
+[hidden]{display:none!important}
+.cover{isolation:isolate;overflow:hidden;position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-inline:var(--g);--centre:75.5%;--flight:min(41vw,64vh);--flight:min(41vw,64svh);--base:73%}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:relative;gap:1rem}
+header{padding-top:max(env(safe-area-inset-top),clamp(1.55rem,4.9vh,4rem))}
+.brand{display:inline-flex;align-items:center;gap:.63em;font-size:clamp(1.15rem,1.48vw,1.6rem);line-height:1.04;letter-spacing:-.055em;font-weight:560}
+.brand svg{width:1.58em;height:auto;overflow:visible}
+.brand span{font-weight:390}
+nav{display:flex;align-items:center;gap:clamp(1.65rem,2.8vw,3.6rem);font-weight:460;font-size:clamp(.94rem,1.12vw,1.12rem)}
+nav a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:2.8rem}
+.line::after{content:"";position:absolute;inset:auto 0 16%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.line:hover::after,.line:focus-visible::after{transform:scaleX(1)}
+.get{padding:.7em 1.54em;border:1px solid #e3edff66;border-radius:2rem;background:#acbcff08;transition:color .28s,background .28s,border-color .28s}
+.get:hover,.get:focus-visible{color:#060811;background:#efeffa;border-color:transparent}
+.lake,.glow,.flight,.water{position:absolute;pointer-events:none;user-select:none;z-index:-1}
+.lake{width:100%;height:94%;inset:0 auto auto 0;background:linear-gradient(to bottom,transparent 85%,#000),url("nocturne.jpg") center bottom/100% 100% no-repeat}
+.glow{inset:0;background:radial-gradient(ellipse 26% 35% at 74% 51%,#1e39782b,transparent 94%),radial-gradient(ellipse 40% 40% at 92% 40%,#3b2a711c,transparent)}
+.flight{width:var(--flight);left:var(--centre);top:46%;transform:translate(-50%,-48%);mix-blend-mode:screen}
+.flight img{aspect-ratio:1402/1122}
+.water{height:14%;top:var(--base);left:var(--centre);width:calc(var(--flight) * .77);transform:translateX(-48%);mix-blend-mode:screen;background:radial-gradient(ellipse 40% 70% at 40% 0,#06bafe66,transparent),radial-gradient(ellipse 28% 85% at 64% 0,#8255ed66,transparent);mask-image:repeating-linear-gradient(176deg,#ffffff88 0,#ffffffc2 1px,transparent 3px,#ffffff9e 4px,transparent 7px,#ffffff44 9px)}
+main{display:flex;flex-direction:column;align-items:start;justify-content:center;min-height:24rem;padding:3rem 0 max(4rem,12vh);position:relative}
+h1{font:400 clamp(2rem,4.83vw,6.7rem)/1.065 var(--serif);letter-spacing:-.047em;margin-left:-.033em}
+h1 span{display:block}
+h1 em{display:block;font-weight:400;letter-spacing:-.051em;color:#d0d9ee}
+.offer{margin-top:clamp(1.5rem,2.38vw,2.7rem);font-size:clamp(1.05rem,1.45vw,1.52rem);font-weight:380;max-width:24em;color:#c1c5d2;line-height:1.55;letter-spacing:-.012em}
+footer{padding-bottom:max(env(safe-area-inset-bottom),clamp(1.7rem,4.7vh,4rem));font-size:clamp(.8rem,.924vw,.96rem);color:#a4a8b4;letter-spacing:.005em}
+.legal,.location{display:flex;align-items:center;gap:1.3em}
+.legal span+span{border-left:var(--hair);padding-left:1.3em;line-height:1.1}
+.location{gap:.65em;white-space:nowrap}
+.location svg{width:1.32em;height:1.32em}
+.location time{font-variant-numeric:tabular-nums;margin-left:.25em;color:#d8dbe4}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes develop{from{opacity:.1;filter:brightness(.62)}to{opacity:1;filter:none}}
 @media(prefers-reduced-motion:no-preference){
- html{scroll-behavior:smooth}
- .wing img{animation:drift 4s ease-out both}
- @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-2%) rotate(1.2deg)}}
- .arr,.pill,a{transition:color .24s,fill .26s,background-color .25s,transform .25s}
- .pill:hover .arr{transform:translateY(2px)}
- .textlink:hover .arr,.outline:hover .arr{transform:translate(2px,-2px)}
+ .flight img{animation:develop 1.24s cubic-bezier(.2,.7,.2,1) both}
+ .lake,.water{animation:develop 1.8s ease both}
+ main h1,main p{animation:rise .81s cubic-bezier(.24,.75,.2,1) both}
+ main p{animation-delay:.12s}
+ dialog[open] .panel{animation:rise .27s ease-out}
 }
-@media(forced-colors:active){.grad{color:CanvasText}.events li.now{text-decoration:underline}}
+dialog{margin:auto;background:transparent;color:var(--ink);border:0;width:min(35rem,calc(100% - 2.4rem));max-width:none;max-height:94vh;max-height:94dvh;padding:0;border-radius:1.35rem;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,1,8,.67);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.panel{padding:clamp(1.65rem,4.1vw,2.65rem);background:linear-gradient(137deg,#151a27,#090c13 80%);border:1px solid #cad8fa2e;border-radius:inherit}
+.close{position:absolute;right:.94rem;top:.94rem;width:2.8rem;height:2.8rem;display:grid;place-items:center;border-radius:50%;color:var(--mist)}
+.close:hover{background:#ffffff0d;color:white}
+.close svg,.ic{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+h2{font:400 clamp(2.15rem,4.2vw,3rem)/1 var(--serif);letter-spacing:-.04em;margin-bottom:1.7rem;padding-right:1.85rem}
+.panel p{color:#b8c1d0}
+.panel a:hover,.tool:hover,button.back:hover{color:var(--sky)}
+.panel .role{margin-top:-1.05rem}
+.email{display:block;font-size:clamp(.96rem,3.9vw,1.32rem);letter-spacing:-.025em;margin:2rem 0 1.3rem;overflow-wrap:anywhere}
+.tools{display:flex;align-items:center;gap:.6rem 1.5rem;flex-wrap:wrap;padding-top:.82rem;border-top:var(--hair)}
+.tool,.back{font-size:.94rem;font-weight:470;display:inline-flex;align-items:center;gap:.48rem;min-height:2.75rem}
+.tool svg{width:1.1rem}
+#notice{color:var(--sky);font-size:.9rem}
+#notice:not(:empty){display:block;margin-top:.8rem}
+.project{display:flex;gap:1.3rem;padding:1.45rem .15rem;align-items:center;border-top:var(--hair)}
+.project:last-child{padding-bottom:.22rem}
+.project>svg{height:2.6rem;width:2.6rem}
+.project b{font-size:1.2rem;font-weight:510;letter-spacing:-.03em}
+.project small{font-size:.96rem;color:var(--mist);display:block;margin-top:.2rem}
+.project .chev{width:1rem;height:1rem;margin-left:auto}
+#demo .muted{font-size:.92rem;margin-top:-.92rem}
+.timeline{list-style:none;padding:0;margin:1.45rem 0 1.3rem;border-block:var(--hair)}
+.timeline li{display:flex;align-items:center;gap:1.45rem;padding:.9rem 0;color:#c9ced9}
+.timeline li+li{border-top:var(--hair)}
+.timeline time{font-variant-numeric:tabular-nums;font-size:.94rem;color:#adb5c7}
+.timeline .live{color:#92e6ff}
+.timeline .future{visibility:hidden}
+.result{display:flex;gap:.8rem;align-items:start;justify-content:space-between;flex-wrap:wrap}
+#ticket{font-weight:560;color:var(--ink)}
+#event{font-size:1rem;margin-top:.25rem}
+#step{font-size:.85rem;margin-left:auto;color:var(--mist)}
+.controls{display:flex;gap:.8rem;align-items:center;justify-content:space-between;margin-top:1.6rem}
+.controls button{padding:.72rem 1.2rem;font-size:.96rem;background:#e9eeff;color:#060811;border-radius:2rem;font-weight:530}
+.controls button:hover{background:#c2e7ff}
+.back{color:#c2c7d4}
+noscript{position:absolute;bottom:8%;left:var(--g)}
+@media(min-width:1800px){:root{--g:max(6vw,calc(50vw - 55rem))}.cover{--centre:min(75%,calc(50% + 31rem));--flight:min(40vw,63vh,49rem)}}
+@media(min-aspect-ratio:2/1){.cover{--flight:min(36vw,65vh)}main{padding-block:2rem 4rem;min-height:20rem}}
+@media(max-width:950px){:root{--g:4.7vw}h1{font-size:4.98vw}.offer{max-width:22em;font-size:1rem}}
+@media(max-aspect-ratio:11/10),(max-width:740px) and (orientation:portrait),(max-width:600px){
+ :root{--g:6vw}
+ .cover{--centre:50%;--base:78%;--flight:min(75vw,42vh);--flight:min(75vw,42svh);min-height:max(100vh,42rem);min-height:max(100svh,42rem)}
+ header{padding-top:max(env(safe-area-inset-top),clamp(1.4rem,3.6svh,3rem))}
+ .brand{font-size:clamp(1rem,2.7vw,1.45rem)}
+ nav{gap:1.6rem}
+ .lake{height:74%;width:182%;left:-90%;top:20%;mask-image:linear-gradient(transparent,#000 36%)}
+ .flight{top:58.8%}
+ .water{height:10%}
+ .glow{background:radial-gradient(ellipse 70% 35% at 52% 58%,#28236544,transparent)}
+ main{padding:clamp(2.7rem,7svh,6rem) 0 0;align-items:center;justify-content:flex-start;text-align:center}
+ h1{font-size:min(8.64vw,6.55svh);line-height:1.08;letter-spacing:-.046em}
+ .offer{margin-top:clamp(1rem,2.5svh,2rem);font-size:clamp(1rem,2.3vw,1.35rem);max-width:min(24em,82vw);text-wrap:balance}
+ footer{flex-direction:column-reverse;gap:.88rem;font-size:.81rem;padding-bottom:max(env(safe-area-inset-bottom),3.5svh,1.55rem)}
+ .location{font-size:.89rem}
+ .legal{font-size:.77rem;gap:.82em}
+ .legal span+span{padding-left:.82em}
+}
+@media(max-width:600px){
+ .brand{font-size:1rem;gap:.53em;letter-spacing:-.044em}
+ .brand svg{width:1.98rem}
+ .brand span,.brand b{display:block}
+ .brand b{font-weight:580}
+ nav{gap:1.12rem;font-size:.88rem}
+ .get{padding:.51rem 1.02rem;min-height:2.55rem}
+ h1{font-size:8.82vw}
+ .offer{max-width:20em;text-wrap:balance}
+ .legal{text-align:center;flex-wrap:wrap;justify-content:center}
+ .flight{top:59%}
+}
+@media(max-width:370px){
+ nav{gap:.95rem;font-size:.82rem}
+ .get{padding:.48rem .85rem}
+ .brand{font-size:.9rem}
+ .brand svg{width:1.62rem}
+ .legal{font-size:.75rem;gap:.45em}
+ .legal span+span{padding-left:.45em}
+ .panel{padding:1.45rem}
+ .project{gap:.9rem}
+}
+@media(min-width:601px){.brand b{font-weight:605}}
+@media(max-height:700px) and (min-width:480px) and (max-aspect-ratio:11/10){.cover{--flight:15rem}.flight{top:62%}main{padding-top:1.75rem}h1{font-size:2.68rem}.offer{margin-top:.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){.panel{background:Canvas}.get{border:1px solid ButtonText}}
+
 </style>
+<noscript><style>nav a{display:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#demo">Skip to the interactive demo</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
- <defs>
- <path id="ne" d="M5 19 19 5M6 5h13v13"/>
- <path id="down" d="M12 3v17m-7-7 7 7 7-7"/>
- </defs>
-</svg>
-<header class="hero" id="top">
- <div class="wrap top">
-  <a class="wordmark" aria-label="Dobson Development home" href="#top">dobson_dev</a>
-  <nav aria-label="Main"><a href="#demo">Demo</a><a href="#offer">Services</a><a class="outline" href="#contact">Contact <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a></nav>
- </div>
- <div class="wrap intro">
-  <div class="copy">
-   <p class="eyebrow location">Dobson Development · Sunshine Coast</p>
-   <h1>Japanese engineering.<br><span class="grad">Australian cybersecurity.</span></h1>
-   <p class="lead">We build custom integrations, automations and software for Australian cybersecurity teams.</p>
-   <div class="row">
-    <a class="pill" href="#demo">Try the demo <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a>
-    <a class="textlink" href="#contact">Talk to Richard <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></a>
-   </div>
-  </div>
-  <div class="wing"><img src="crane.jpg" fetchpriority="high" width="1402" height="1122" alt=""></div>
- </div>
-</header>
-<main>
-<section class="block demo" tabindex="-1" id="demo" aria-labelledby="example">
- <div class="wrap">
-  <p class="eyebrow">Interactive example</p>
-  <h2 id="example">Three alerts. One ticket.</h2>
-  <p class="sub">A backup fails twice, then succeeds. See how a custom integration keeps the whole story in one service desk ticket.</p>
-  <div class="flow">
-   <div class="channels">
-    <div class="channel">
-     <h3><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Backup alerts</h3>
-     <ol class="events">
-      <li class="done now" aria-current="step"><time datetime="08:00">08:00</time>Backup failed</li>
-      <li><time datetime="08:10">08:10</time>Second attempt failed</li>
-      <li><time datetime="08:20">08:20</time>Backup succeeded</li>
-     </ol>
+<div id="top" class="cover">
+  <div class="lake" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <figure class="flight" aria-hidden="true"><img src="crane.jpg" width="1402" height="1122" alt="" draggable="false" fetchpriority="high"></figure>
+  <div class="water" aria-hidden="true"></div>
+  <header>
+    <a href="#top" class="brand" aria-label="Dobson Development">
+      <svg viewBox="0 0 40 36" fill="currentColor" aria-hidden="true">
+        <path d="M0 1h11.7l17 17-17 17H0l17-17z"/>
+        <path opacity=".58" d="M15 1h8.3l17 17-17 17H15l17-17z"/>
+        <path opacity=".42" d="M0 4.5 13.5 18 0 31.5z"/>
+      </svg>
+      <div><b>Dobson</b> <span>Development</span></div>
+    </a>
+    <nav aria-label="Main">
+      <a href="#projects" class="line" aria-haspopup="dialog">Projects</a>
+      <a href="#contact" class="get" aria-haspopup="dialog">Contact</a>
+    </nav>
+  </header>
+  <main id="offer">
+    <h1><span>Japanese engineering.</span> <em>Australian cybersecurity.</em></h1>
+    <p class="offer">Custom software, integrations and automation for security teams.</p>
+  </main>
+  <noscript><a href="mailto:richard@dobsondevelopment.com.au">richard@dobsondevelopment.com.au</a></noscript>
+  <footer>
+    <div class="legal"><span>© 2026 Dobson Development Pty Ltd</span><span>ABN 43 688 593 606</span></div>
+    <div class="location">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+        <circle cx="12" cy="12" r="10"/><path id="hours" d="M12 12V6.75"/><path id="minutes" d="M12 12v-7.75"/>
+      </svg>
+      Sunshine Coast, Australia <time id="local"></time>
     </div>
-    <div class="channel">
-     <h3><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/></svg>Service desk</h3>
-     <div aria-live="polite" aria-atomic="true">
-      <div class="tickethead">Ticket #1042 <span id="status">Open</span></div>
-      <p id="outcome">Ticket created</p>
-      <p id="details">The first alert opens a ticket for the backup team. Nobody has to copy the details across.</p>
-     </div>
+  </footer>
+</div>
+<dialog id="contact" aria-labelledby="person">
+  <div class="panel">
+    <a href="#top" class="close" aria-label="Close contact details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></a>
+    <h2 id="person">Richard Dobson</h2>
+    <p class="role">Founder, Dobson Development</p>
+    <a class="email" id="mail" href="mailto:richard@dobsondevelopment.com.au">richard@dobsondevelopment.com.au</a>
+    <div class="tools">
+      <button class="tool" id="copy" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>Copy email</button>
     </div>
-   </div>
-   <div class="controls">
-    <span id="step" class="step">Step 1 of 3</span>
-    <button type="button" class="pill" id="next" hidden><span id="action">Send second alert</span><span aria-hidden="true">→</span></button>
-   </div>
-   <noscript><p class="channel">The second failure updates the ticket. When the backup succeeds, the ticket stays open for review.</p></noscript>
+    <span role="status" id="notice"></span>
   </div>
-  <p class="footnote">Simulated alerts. This demo runs entirely in your browser.</p>
- </div>
-</section>
-<section id="offer" class="wrap block split" aria-labelledby="how">
- <div>
-  <p class="eyebrow">Our services</p>
-  <h2 id="how">What we build.</h2>
-  <p class="sub">Start with one job your team still does by hand. We’ll agree on what the software needs to do, how to test it and a price before work begins.</p>
-  <div class="row"><a href="#contact" class="textlink">Discuss a project <svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a></div>
- </div>
- <ol class="steps">
-  <li><h3>Integrations</h3><p>Connect tools that don’t talk to each other. A backup alert can open a ticket and update it as the issue unfolds.</p></li>
-  <li><h3>Automations</h3><p>Turn a month of service desk tickets into a draft customer report for your team to review.</p></li>
-  <li><h3>Custom software</h3><p>Give customers a portal where they can see outstanding security actions, who owns them and when they’re due.</p></li>
- </ol>
-</section>
-<section class="block contact" tabindex="-1" id="contact" aria-labelledby="talk">
- <div class="wrap">
-  <p class="eyebrow">Richard Dobson &nbsp;·&nbsp; Founder</p>
-  <h2 id="talk">What are you still doing by hand?</h2>
-  <p class="sub">Tell me which tools you use and what you want to happen between them. A few lines will do. Leave out customer data and credentials.</p>
-  <p class="sub">I’m based on the Sunshine Coast and building a network of engineers in Japan. We’ll agree on who does the work and what access they need before we start.</p>
-  <div class="row">
-   <a class="mail" id="mail" href="mailto:richard@dobsondevelopment.com.au?subject=Cybersecurity%20engineering%20enquiry&amp;body=Hi%20Richard%2C%0D%0A%0D%0AWe%20use%20%E2%80%A6%0D%0A%0D%0ARight%20now%2C%20our%20team%20has%20to%20%E2%80%A6%0D%0A%0D%0AWe%E2%80%99d%20like%20to%20%E2%80%A6%0D%0A">richard@dobsondevelopment.com.au</a>
-   <button id="copy" type="button" title="Copy email address" aria-label="Copy email address" hidden><svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><rect width="12" height="14" x="8" y="8" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v1"/></svg></button>
-   <span role="status" id="notice"></span>
+</dialog>
+<dialog id="projects" aria-labelledby="selected">
+  <div class="panel">
+    <a href="#top" class="close" aria-label="Close projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></a>
+    <h2 id="selected">Projects</h2>
+    <a href="/cyber/" class="project">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M3 16 16 7l15 5-8 4L40 39l-22-7L10 17z" fill="#e3ecff"/><path d="m11 16 10 6 19 17-12-17-6-6 10-4-16-5z" fill="#8096bf"/><path d="M16 7 3 16l10-2zM24 27l15 12-21-7-8-15z" fill="#b2c5ea"/><circle cx="16" cy="12" r="1.4" fill="#020308"/></svg>
+      <div><b>Magpie</b><small>Australian data breach visualisation</small></div><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <a href="#demo" class="project">
+      <svg viewBox="0 0 48 48" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 11h5c10 0 8 13 17 13h10M6 37h5c10 0 8-13 17-13" stroke="#b5a2fa"/><path d="M6 24h31" stroke="#89d4fb"/><g fill="#d6e6fa"><circle cx="6" cy="11" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="6" cy="37" r="3"/><circle cx="40" cy="24" r="5"/></g></svg>
+      <div><b>Three alerts. One ticket.</b><small>Service desk integration demo</small></div><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
   </div>
- </div>
-</section>
-</main>
-<aside class="wrap studio" aria-label="More from Dobson Development">
- <p><b>Also from Dobson Development.</b> Magpie shows how data breaches can lead to identity fraud.</p>
- <a class="textlink" href="/cyber/">Explore Magpie <svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
-</aside>
-<footer><div class="wrap">
- <a class="wordmark" aria-label="Dobson Development, back to top" href="#top">dobson_dev</a>
- <p>© 2026 Dobson Development Pty Ltd &nbsp;·&nbsp; ABN 43 688 593 606 &nbsp;·&nbsp; Queensland, Australia</p>
-</div></footer>
+</dialog>
+<dialog id="demo" aria-labelledby="example">
+  <div class="panel">
+    <a href="#top" class="close" aria-label="Close demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></a>
+    <h2 id="example">Three alerts.<br>One ticket.</h2>
+    <p class="muted">Simulated backup alerts</p>
+    <ol class="timeline">
+      <li class="live" aria-current="step"><time>08:00</time>Backup failed</li>
+      <li class="future"><time>08:10</time>Second attempt failed</li>
+      <li class="future"><time>08:20</time>Backup succeeded</li>
+    </ol>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <div><p id="ticket">Ticket #1042</p><p id="event">Opened for review.</p></div>
+      <span id="step">1 of 3</span>
+    </div>
+    <div class="controls"><a class="back" href="#projects">Projects</a><button id="next" type="button">Send second alert</button></div>
+  </div>
+</dialog>
 <script>
-(function(){
- const byId = id => document.getElementById(id);
- const events = Array.from(document.querySelectorAll('.events li'));
- const next = byId('next');
- const fields = ['status','outcome','details','action'].map(byId);
- const stages = [
-   fields.map(node=>node.textContent),
-   ['Open','Same ticket updated','The second failure belongs to the same backup job. The integration adds a note to #1042 instead of opening a second ticket.','Send recovery'],
-   ['Review needed','Recovery recorded','The backup succeeded. Ticket #1042 stays open so a person can check the result before closing it.','Start again']
- ];
- let current = 0;
- next.hidden=false;
- next.addEventListener('click',function(){
-   current=(current+1)%stages.length;
-   events.forEach((item,i)=>{
-     item.classList.toggle('done',i<=current);
-     item.classList.toggle('now',i===current);
-     if(i===current) item.setAttribute('aria-current','step');
-     else item.removeAttribute('aria-current');
-   });
-   fields.forEach((node,i)=>{node.textContent=stages[current][i];});
-   byId('step').textContent='Step '+(current+1)+' of '+stages.length;
- });
- const copy = byId('copy');
- if(navigator.clipboard && navigator.clipboard.writeText) {
-   copy.hidden = false;
-   copy.addEventListener('click',async function(){
-     try{await navigator.clipboard.writeText(byId('mail').textContent);byId('notice').textContent='Email copied';}
-     catch(e){byId('notice').textContent='Select the address to copy it manually.';}
-   });
- }
+(()=>{
+  const byId=id=>document.getElementById(id);
+  const clock=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Brisbane',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  function showTime(){
+    const time=clock.format(new Date()),[hours,minutes]=time.split(':').map(Number);
+    byId('local').textContent=time;
+    byId('minutes').setAttribute('transform','rotate('+minutes*6+' 12 12)');
+    byId('hours').setAttribute('transform','rotate('+((hours%12)*30+minutes/2)+' 12 12)');
+  }
+  showTime();setInterval(showTime,15000);
+  const states=[
+    ['Opened for review.','Send second alert'],
+    ['Second failure added to the same ticket.','Send recovery'],
+    ['Recovery recorded. Awaiting review.','Start again']
+  ];
+  let current=0;
+  function draw(n){
+    current=n;
+    document.querySelectorAll('.timeline li').forEach((row,i)=>{
+      row.className=i<n?'':i===n?'live':'future';
+      if(i===n)row.setAttribute('aria-current','step');
+      else row.removeAttribute('aria-current');
+    });
+    byId('event').textContent=states[n][0];
+    byId('next').textContent=states[n][1];
+    byId('step').textContent=(n+1)+' of 3';
+  }
+  byId('next').onclick=()=>draw((current+1)%3);
+  const panels=Array.from(document.querySelectorAll('dialog'));
+  function route(){
+    const target=panels.find(p=>'#'+p.id===location.hash);
+    panels.forEach(p=>{if(p.open&&p!==target)p.close()});
+    if(target&&!target.open){
+      if(target.id==='demo')draw(0);
+      byId('notice').textContent='';
+      target.showModal();
+    }
+  }
+  for(const panel of panels){
+    panel.addEventListener('cancel',e=>{e.preventDefault();location.hash='top'});
+    panel.addEventListener('click',e=>{if(e.target===panel)location.hash='top'});
+  }
+  addEventListener('hashchange',route);addEventListener('pageshow',route);route();
+  if(navigator.clipboard?.writeText){
+    byId('copy').hidden=false;
+    byId('copy').onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(byId('mail').textContent);
+        byId('notice').textContent='Email copied';
+      }catch{byId('notice').textContent='Select the email address to copy it.'}
+    };
+  }
 })();
+
 </script>
 </body>
 </html>
