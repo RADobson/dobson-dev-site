@@ -1142,6 +1142,102 @@ header .btn.help:hover{background:#ffab93}
  #geo .geoBar{gap:.42rem;padding-top:.28rem}
 }
 
+/* Use the exposure colours to connect leaked details with the risk. */
+.danger{padding:clamp(1.45rem,2.55vw,2.1rem);gap:clamp(1.45rem,4vw,3.8rem)}
+.impactWords,.respond{min-width:0}
+.impactWords h2{margin:.67rem 0 .65rem}
+.idFlow{display:grid;grid-template-columns:auto minmax(.65rem,1fr) auto auto minmax(1rem,.68fr) auto;gap:clamp(.22rem,.7vw,.66rem);align-items:center;max-width:32rem;margin:.75rem 0}
+.leaks{display:grid;grid-template-rows:repeat(3,1fr);line-height:1.15}
+.leaks span{display:flex;align-items:center;gap:.46rem;min-height:1.82rem;font-size:.94rem;color:#fff4f4;white-space:nowrap;font-weight:510}
+.leaks .icon{color:#6cc8ff;width:1.05rem;height:1.05rem}
+.leaks span:nth-child(2) .icon{color:#caa7ff}
+.leaks span:nth-child(3) .icon{color:#ff93c4}
+.joinLeaks,.loanArrow{width:100%;height:100%;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.joinLeaks path,.loanArrow path{vector-effect:non-scaling-stroke}
+.combineID{font-weight:500;font-size:1.45rem;color:#ffb68d;line-height:1}
+.fraudIcon{display:grid;justify-items:center;color:#ffd7b8;line-height:1.25;white-space:nowrap;font-size:.91rem;font-weight:580;gap:.24rem}
+.fraudIcon svg{width:clamp(3.8rem,5.8vw,5rem)}
+.fraudIcon:last-child{color:#ff9c85}
+.loanArrow{stroke:#ff9076;height:1.2rem}
+.impactWords p{font-size:1.03rem;line-height:1.38}
+.respond :is(a,button){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.92rem;align-items:center;padding:.96rem 0;font-size:1rem}
+.respond button{padding-bottom:.1rem}
+.respond :is(button,a)>.icon:first-child{width:2.42rem;height:2.42rem;padding:.5rem;border:1px solid #864940;border-radius:50%;color:#ff9f89;background:#e9635210;stroke-width:1.8}
+.respond :is(button,a)>.icon:last-child{width:1.15rem}
+.respond :is(button,a) span{line-height:1.37;text-wrap:pretty}
+.respond strong{font-size:1.12rem}
+#mapView .chartfoot #mapguide{display:flex;flex-wrap:nowrap;gap:.35rem;padding:0}
+#mapguide .linkCount{display:flex;align-items:center;justify-content:flex-end;gap:.62rem;margin-left:auto;line-height:1.25;color:#dce8f1;min-width:0}
+#mapguide .linkCount:hover,#mapguide .linkCount strong,#mapguide .linkCount .icon{color:#7bcfff}
+#mapguide .linkCount strong{font-weight:650}
+.emailMeter{height:.62rem;width:clamp(3.25rem,9vw,7.4rem);border-radius:.15rem;background:linear-gradient(to right,#64c5ff var(--share),#405064 var(--share))}
+#mapguide .linkCount:hover .emailMeter{box-shadow:0 0 10px #64c5ff40}
+#geo .whereNote{text-align:center}
+#reports,#debt,#practice{padding-block:clamp(2.1rem,4.5vw,3.85rem)}
+.chapter .reading>h2{font-size:clamp(1.85rem,3.25vw,2.7rem);line-height:1.1;margin:0 0 1.1rem}
+.newsColumn,#practiceView{margin-top:1.4rem}
+#reports .breaking button:first-child{padding:.89rem .12rem;align-items:center;min-height:4.65rem}
+#reports .breaking .saveNest{align-self:center;margin-top:0;min-height:44px}
+#reports .breaking .bit{gap:.14rem}
+#reports .breaking strong{font-size:1.03rem}
+.guide{margin:1.7rem 0 1.35rem .87rem}
+.guide li{padding:0 0 1.44rem 2rem}
+.guide li:last-child{padding-bottom:0}
+.guide h3{font-size:clamp(1.12rem,2vw,1.35rem);line-height:1.3}
+.guide p{font-size:1rem;line-height:1.48;margin-top:.3rem}
+.guide summary{display:flex;align-items:center;gap:.42rem;color:var(--peach);font-size:.96rem;min-height:44px;cursor:pointer;font-weight:550;width:fit-content;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary .icon{width:1rem;height:1rem}
+.guide summary:after{content:"+";font:1.15rem var(--mono);margin-left:.25rem}
+.guide details[open] summary:after{content:"−"}
+.guide blockquote{margin:.5rem 0;padding:.9rem 1rem;font-size:1.07rem;line-height:1.45}
+.assistance{padding:1rem 1.24rem}
+.assistance h3{font-size:1.2rem;margin:0}
+.assistance a{padding:.7rem 0}
+.assistance button{margin-top:1rem}
+#practice .closing h2{font-size:clamp(1.55rem,2.8vw,2.12rem);margin-top:.8rem}
+@media(max-width:880px){
+ #mapView .chartfoot #hint{display:none}
+ #mapguide .linkCount{gap:.44rem;padding-right:.16rem;font-size:.89rem}
+ .respond :is(a,button){gap:.64rem}
+ .leaks span,.fraudIcon{font-size:.84rem}
+ .leaks span{gap:.32rem;min-height:1.7rem}
+ .fraudIcon svg{width:3.45rem}
+}
+@media(max-width:760px){
+ .danger{padding:1.05rem 1.16rem 1.15rem}
+ .respond{margin-top:1.13rem}
+ .impactWords p{font-size:1rem}
+ .idFlow{gap:.35rem;margin:.55rem 0 .68rem;max-width:27rem}
+ .respond :is(a,button){font-size:.95rem;padding:.78rem 0;gap:.65rem}
+ .respond button{padding-bottom:0}
+ .respond strong{font-size:1.02rem}
+ .respond :is(button,a)>.icon:first-child{height:2rem;width:2rem;padding:.39rem}
+ .respond :is(button,a)>.icon:last-child{width:1.05rem}
+}
+@media(max-width:435px){
+ .danger{padding-inline:5.6%}
+ .guide li{padding-left:1.5rem}
+ #mapguide .emailMeter{width:clamp(2.6rem,17vw,4.4rem)}
+ .fraudIcon svg{width:3.2rem}
+}
+@media(max-width:360px){
+ #mapguide .linkCount{gap:.29rem;font-size:.8rem}
+ .leaks span,.fraudIcon{font-size:.79rem}
+ .idFlow{gap:.2rem}
+ .leaks span{gap:.22rem}
+ .fraudIcon svg{width:2.8rem}
+ .combineID{font-size:1rem}
+ .respond :is(a,button){gap:.45rem}
+}
+@media(max-width:19rem){
+ .idFlow{grid-template-columns:1fr auto 1fr}
+ .idFlow .leaks{grid-column:1/-1;grid-template-columns:repeat(3,1fr);grid-template-rows:auto}
+ .leaks span{flex-direction:column;white-space:normal}
+ .idFlow .joinLeaks,.combineID{display:none}
+ .emailMeter{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1177,7 +1273,7 @@ header .btn.help:hover{background:#ffab93}
 </div>
 </div>
 <div id="list" hidden></div>
-<div class="chartfoot split"><button class="btn primary" data-act="plan" id="plan" hidden><i data-i="shield"></i>My checklist</button><div class="flex" id="mapguide"><button class="info" data-act="about" aria-label="How to read the map"><i data-i="info"></i></button><span id="hint">Select an organisation for advice.</span><span class="linkCount"><strong id="emailCount"></strong> reports mention email.</span></div>
+<div class="chartfoot split"><button class="btn primary" data-act="plan" id="plan" hidden><i data-i="shield"></i>My checklist</button><div class="flex" id="mapguide"><button class="info" data-act="about" aria-label="How to read the map"><i data-i="info"></i></button><span id="hint">Select an organisation for advice.</span><button type="button" class="linkCount" data-type="1"><span class="emailMeter" aria-hidden="true"></span><span>Email in <strong id="emailCount"></strong> reports</span><i data-i="chev"></i></button></div>
 <div class="actions"><button class="quiet" id="clear" data-act="clear" hidden>Show all</button></div>
 </div>
 </div>
@@ -1187,14 +1283,40 @@ header .btn.help:hover{background:#ffab93}
 </section>
 <section id="pieces" class="afterMap danger" tabindex="-1" aria-labelledby="riskTitle">
  <div class="impactWords">
-  <div class="dangerTag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3a2 2 0 0 1 3.4 0L22 19a1.6 1.6 0 0 1-1.4 2.4H3.4A1.6 1.6 0 0 1 2 19Z"/><path d="M12 9v5m0 3h.01"/></svg>Identity theft · Example</div>
+  <div class="dangerTag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3a2 2 0 0 1 3.4 0L22 19a1.6 1.6 0 0 1-1.4 2.4H3.4A1.6 1.6 0 0 1 2 19Z"/><path d="M12 9v5m0 3h.01"/></svg>Identity theft</div>
   <h2 id="riskTitle">Their loan. <em>Your name.</em></h2>
-  <p>One leaked email address can link your name, address and birth date across breaches. Add stolen ID and a criminal could borrow in your name. <strong>The first you hear of it could be a call from a debt collector.</strong></p>
+  <div class="idFlow" role="img" aria-label="A criminal could combine your email, address and birth date from separate leaks with stolen ID to apply for a loan in your name.">
+   <div class="leaks">
+    <span><i data-i="mail"></i>Email</span>
+    <span><i data-i="pin"></i>Address</span>
+    <span><i data-i="calendar"></i>Birth date</span>
+   </div>
+   <svg class="joinLeaks" viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true">
+    <path stroke="#6cc8ff" d="M0 15C52 15 48 45 98 45"/><path stroke="#caa7ff" d="M0 45H98"/><path stroke="#ff93c4" d="M0 75C52 75 48 45 98 45"/>
+   </svg>
+   <span class="combineID">+</span>
+   <div class="fraudIcon">
+    <svg aria-hidden="true" viewBox="0 0 78 61">
+     <g transform="rotate(-7 39 30)"><rect x="9" y="7" width="60" height="46" rx="7" fill="#342831" stroke="#ffba87" stroke-width="2.2"/>
+     <path d="M9 17H69" stroke="#ffba87" stroke-width="2"/><circle cx="26" cy="30" r="6" fill="#ffba87"/><path d="M16 45C16 34 36 34 36 45" fill="#ffba87"/>
+     <path stroke="#ffba87" d="M43 27H60M43 34H54M43 41H58" stroke-width="2.6" stroke-linecap="round"/></g>
+    </svg>Stolen ID
+   </div>
+   <svg class="loanArrow" aria-hidden="true" viewBox="0 0 40 20" preserveAspectRatio="none"><path d="M1 10H37M29 3L37 10 29 17"/></svg>
+   <div class="fraudIcon">
+    <svg aria-hidden="true" viewBox="0 0 78 61" fill="none" stroke="#ff8067" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M55 30V17L43 5H19Q15 5 15 9V51Q15 55 19 55H41M43 5V17H55M24 18H34M24 27H44M24 35H35M24 45H30"/>
+     <circle cx="53" cy="42" r="15.5" fill="#ff8067"/>
+     <path stroke="#321821" d="M58 36Q48 32 48 39C48 44 58 40 58 46Q58 52 48 48M53 33V51"/>
+    </svg>Loan fraud
+   </div>
+  </div>
+  <p>Your first warning could be <strong>a debt collector’s call.</strong></p>
  </div>
  <div class="respond">
   <h3>Act now</h3>
-  <a href="#debt"><span><strong>A call about a loan you never took out?</strong>Hang up. Look up the lender’s number and call their fraud team.</span><i data-i="arrow"></i></a>
-  <button type="button" data-firstaid="money"><span><strong>Sent money or shared a banking code?</strong>Call your bank now. Use the number on your card and ask them to stop the payment.</span><i data-i="arrow"></i></button>
+  <a href="#debt"><i data-i="phone"></i><span><strong>Loan you never took out?</strong>Hang up. Call the lender on a number you find yourself.</span><i data-i="arrow"></i></a>
+  <button type="button" data-firstaid="money"><i data-i="card"></i><span><strong>Paid or shared a bank code?</strong>Call your bank now. Use the number on your card.</span><i data-i="arrow"></i></button>
  </div>
 </section>
 <section id="geo" aria-label="Australian incident map">
@@ -1212,12 +1334,12 @@ header .btn.help:hover{background:#ffab93}
 <div class="geoGrid">
 <div class="geoFrame">
 <div id="land" role="group" aria-label="Australia. Select a city or town to filter the linked organisations"></div>
-<p class="whereNote"><span class="pinCount">Numbers count organisations linked to each place. </span>Pins show offices and reported local connections.</p>
+<p class="whereNote"><span class="pinCount">Numbers count organisations. </span>Pins mark offices and local links.</p>
 </div>
 <div id="regionalPanel">
 <div class="areaTitle">
 <div class="split"><div class="flex"><h3 id="area">All locations</h3><span id="total" class="count"></span></div><button id="resetArea" class="quiet" data-act="clearPlace" hidden>Clear</button></div>
-<p id="areaDesc">Select an organisation to open its timeline</p>
+<p id="areaDesc">Select a case for its timeline.</p>
 <label class="mapSearch"><i data-i="search"></i><input type="search" autocomplete="off" id="mapQuery" placeholder="Search cases, places or topics" aria-label="Search cases, places or topics"></label>
 </div>
 <div id="nearby" role="region" tabindex="0" aria-label="Matching reports"></div>
@@ -1231,58 +1353,55 @@ header .btn.help:hover{background:#ffab93}
 </section>
 </section>
 <section class="chapter" id="reports" aria-label="Australian cases and services">
- <div class="reading"><div class="folio">Australian incident reports</div><h2>Check who holds your details.</h2><p>Find an organisation you use. Open its report to see what happened and what you can do.</p></div>
+ <div class="reading"><h2>Incident reports</h2></div>
  <div class="newsColumn">
  <div class="bulletins"><div class="nestHeader"><button class="reviewNest" id="homeDate" data-act="sources">Australian reports</button><div class="newsSelect" aria-label="Choose updates" role="group"><button data-latest="all" aria-pressed="true">Latest</button><button data-latest="saved" aria-pressed="false"><i data-i="mark"></i>Saved <span id="savedCount"></span></button></div></div>
  <div id="updatesNest"></div></div>
- <div class="findTitle">Check a service you use</div>
+
  <div class="lookup">
  <form id="lookupForm" role="search" autocomplete="off">
  <div class="findbox"><i data-i="search"></i><input id="findService" aria-label="Search organisations and services" type="search" maxlength="72" placeholder="Search a company or app" enterkeyhint="search" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="searchTip"><button type="submit" aria-label="Show search results"><i data-i="arrow"></i></button></div>
  <div id="results" hidden></div><div class="srOnly" id="resultCount" role="status"></div>
  <div id="searchTip"><span>Try</span><button type="button" data-brief="0">Woolies</button><button type="button" data-brief="1">Australia Post</button><button type="button" data-brief="2">Bunnings</button><button type="button" data-catalogue="">All services</button></div>
  </form></div>
- <p class="tinyPrint">Search by organisation. Your search stays on this device.</p>
+ <p class="tinyPrint">Searches stay on this device.</p>
  </div>
  <div class="featureMore">
- <details id="timeline"><summary><span>What happened and when?</span><span>Incidents, suppliers, jobs and markets</span></summary><section id="timelineView" aria-label="Incident timeline">
+ <details id="timeline"><summary><span>Full timeline</span><span>Incidents, jobs and markets</span></summary><section id="timelineView" aria-label="Incident timeline">
 <span class="score"></span><div class="toolbar" role="group" aria-label="Filter by incident type"></div><div class="timeline"></div>
 </section></details>
  </div>
 </section>
 <section id="debt" class="chapter" aria-label="What to do about an unfamiliar debt">
- <div class="reading"><div class="folio">Identity theft</div><h2>Don’t recognise a debt?<br><em>Challenge it now.</em></h2>
- <p>A scammer may be trying to get you to pay. A real collector may be chasing a fraudulent loan. Take these steps now.</p>
+ <div class="reading"><h2>Debt you don’t recognise?</h2>
  <ol class="guide">
- <li><h3>Hang up and check independently.</h3><p>Keep your details and security codes private. Look up the lender’s number yourself. Use it to check whether the loan exists before paying anything.</p></li>
- <li><h3>If it’s real and you didn’t take it out, dispute it.</h3><p>Contact the lender’s fraud team straight away. Once you’ve checked who the collector is, ask them for the loan documents and a pause while the lender investigates.</p>
- <blockquote><small>Words you can use</small>“I didn’t take out this loan. I dispute the debt. Please pause collection and send me the loan agreement.”</blockquote>
- <p>Keep copies of the messages and report the fraud to police through <a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/submit-a-report?report_type=individual">ReportCyber</a>. Save your report number.</p></li>
- <li><h3>Check for other loans in your name.</h3><p>A credit report shows accounts and applications. Look for a loan you didn’t take out or a card you never applied for. If you spot one, contact the lender’s fraud team.</p>
- <p>Equifax and Experian can hold different details. You can <a target="_blank" rel="noopener noreferrer" href="https://moneysmart.gov.au/managing-debt/credit-scores-and-credit-reports">get a free credit report</a> from each every three months.</p></li>
- <li><h3>Make it harder to borrow in your name.</h3><p>If someone has used your identity or you think they’re likely to, you can ask for a free credit ban. It limits lenders’ access to your report for 21 days and may slow down your own loan applications. You can ask to extend it.</p>
- <p>Australia’s privacy regulator lists <a target="_blank" rel="noopener noreferrer" href="https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report">credit ban forms</a> for Equifax, Experian and TaleFin. You can ask one agency to pass your request on.</p>
- <blockquote><small>Words you can use</small>“Please put a ban on my credit report and send my request to the other two agencies as well.”</blockquote></li>
+ <li><h3>Hang up.</h3><p>Don’t pay or share codes. Look up the lender’s number yourself. Ask if the loan exists.</p></li>
+ <li><h3>Dispute a fraudulent loan.</h3><p>Call the lender’s fraud team. Verify the collector and ask them to pause collection. <a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/submit-a-report?report_type=individual">Report the fraud</a>. Keep messages and your report number.</p>
+ <details><summary><i data-i="phone"></i>What to say</summary><blockquote>“I didn’t take out this loan. I dispute the debt. Please pause collection and send me the loan agreement.”</blockquote></details></li>
+ <li><h3>Check for other loans.</h3><p>Get <a target="_blank" rel="noopener noreferrer" href="https://moneysmart.gov.au/managing-debt/credit-scores-and-credit-reports">free credit reports</a> from Equifax and Experian every three months. Flag unfamiliar accounts or applications with the lender.</p></li>
+ <li><h3>Suspect identity fraud?</h3><p>A <a target="_blank" rel="noopener noreferrer" href="https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report">free credit ban</a> limits access to your report for 21 days. You can ask to extend it. It may delay your own loans.</p>
+ <details><summary><i data-i="shield"></i>How to request a ban</summary><p>Ask Equifax, Experian or TaleFin to forward your request.</p>
+ <blockquote>“Please put a ban on my credit report and send my request to the other two agencies as well.”</blockquote></details></li>
  </ol>
- <div class="assistance"><h3>Want someone to talk it through?</h3><a href="tel:1800007007">National Debt Helpline <b>1800 007 007</b></a><a href="tel:1800595160">IDCARE <b>1800 595 160</b></a>
- <button data-firstaid="debt" class="btn primary">Open the debt checklist <i data-i="arrow"></i></button></div>
- <div class="byline">Guidance from <a target="_blank" rel="noopener noreferrer" href="https://ndh.org.au/complex-situations/scams/debt-from-id-theft/">the National Debt Helpline</a>, <a target="_blank" rel="noopener noreferrer" href="https://moneysmart.gov.au/managing-debt/dealing-with-debt-collectors">Moneysmart</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/guidance/recover-from-identity-theft">the Australian Cyber Security Centre</a></div>
+ <div class="assistance"><h3>Free help</h3><a href="tel:1800007007">National Debt Helpline <b>1800 007 007</b></a><a href="tel:1800595160">IDCARE <b>1800 595 160</b></a>
+ <button data-firstaid="debt" class="btn primary">Debt checklist <i data-i="arrow"></i></button></div>
+ <div class="byline"><a target="_blank" rel="noopener noreferrer" href="https://ndh.org.au/complex-situations/scams/debt-from-id-theft/">National Debt Helpline</a> · <a target="_blank" rel="noopener noreferrer" href="https://moneysmart.gov.au/managing-debt/dealing-with-debt-collectors">Moneysmart</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/guidance/recover-from-identity-theft">Australian Cyber Security Centre</a></div>
  </div>
 </section>
 <section class="chapter" id="practice" aria-label="Practise spotting scams">
- <div class="reading"><div class="folio">Next time the phone lights up</div><h2>Can you spot the trick?</h2><p>A real detail can make a fake message feel convincing. Try three fictional messages. Find the warning sign, then decide how you’d check the request.</p></div>
+ <div class="reading"><h2>Spot the scam</h2></div>
  <section id="practiceView" aria-label="Spot the trick"></section>
  <div class="featureMore">
- <details id="quiz"><summary><span>Try five more situations</span><span>Scam quiz</span></summary><section id="quizView" aria-label="Scam quiz" class="panel"></section></details>
- <details id="lab"><summary><span>Where does AI fit in?</span><span>Explore AI agents and evidence</span></summary><section id="labView" aria-label="AI lab"></section></details>
+ <details id="quiz"><summary><span>Scam quiz</span><span>5 questions</span></summary><section id="quizView" aria-label="Scam quiz" class="panel"></section></details>
+ <details id="lab"><summary><span>AI lab</span><span>How agents work</span></summary><section id="labView" aria-label="AI lab"></section></details>
  <details class="headsUp">
-  <summary><span>Which warning signs should I look for?</span><span>Official advice</span></summary>
+  <summary><span>Scam warnings</span><span>Official advice</span></summary>
   <p id="noticeDate"></p>
   <div id="signalCards"></div>
   <button class="btn" data-act="help"><i data-i="buoy"></i> I’ve already responded</button>
  </details>
  </div>
- <div class="reading closing"><i data-i="shield"></i><h2>One habit to take away</h2><p>If someone contacts you unexpectedly, stop and reach them another way. <strong>You choose the number you call back.</strong></p><div><button class="btn" data-checktopic="">Check a message</button> <button class="btn" data-act="share"><i data-i="share"></i> Share Magpie</button></div></div>
+ <div class="reading closing"><i data-i="shield"></i><h2>Hang up. Call back on a number you trust.</h2><div><button class="btn" data-checktopic="">Check a message</button> <button class="btn" data-act="share"><i data-i="share"></i> Share Magpie</button></div></div>
 </section>
 </div>
 </main>
@@ -1639,7 +1758,10 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 let moving=!reduce.matches;
 function chart(){
  const ids=types.map((_,j)=>j).filter(j=>selected.some(i=>profiles[i].fields.includes(j)));
- $('#emailCount').textContent=selected.filter(i=>profiles[i].fields.includes(1)).length+' of '+selected.length;
+ const emails=selected.filter(i=>profiles[i].fields.includes(1)).length;
+ $('#emailCount').textContent=emails+' of '+selected.length;
+ $('.linkCount').setAttribute('aria-label','Email in '+emails+' of '+selected.length+' reports. View advice and organisations');
+ $('.emailMeter').style.setProperty('--share',100*emails/selected.length+'%');
  $('#norg').textContent=selected.length;
  $('#ntype').textContent=ids.length;
  const filtered=selected.length!==all.length;
@@ -1654,7 +1776,7 @@ function chart(){
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
  $('#chart').hidden=$('#motion').hidden=view!=='flow';
  $('#list').hidden=view!=='list';
- $('#hint').textContent=view==='flow'?'Select a name to see what’s at risk.':'Choose a name or detail for advice.';
+ $('#hint').textContent=view==='flow'?'Select a name for advice.':'Select a report for advice.';
  $('.orgs').innerHTML=selected.map(i=>`<button class="node" data-org="${i}" aria-label="${profiles[i].name}, ${profiles[i].fields.map(j=>types[j][0]).join(', ')}">${logo(i)}${label(profiles[i].name,profiles[i].short)}</button>`).join('');
  $('.types').innerHTML=ids.map(j=>{
    const num=selected.filter(i=>profiles[i].fields.includes(j)).length,t=types[j];
@@ -1787,7 +1909,7 @@ function region(){
  $('#area').textContent=activeCity||'All locations';
  $('#total').textContent=ids.length;
  $('#resetArea').hidden=!activeCity&&!searchTerm;
- $('#areaDesc').textContent=activeCity?places[activeCity][2]+' · '+(ids.length===1?'1 organisation':ids.length+' organisations'):locationView==='local'?'Local reports and support contacts':locationView==='offices'?'Published office locations':'Select an organisation to open its timeline';
+ $('#areaDesc').textContent=activeCity?places[activeCity][2]+' · '+(ids.length===1?'1 organisation':ids.length+' organisations'):locationView==='local'?'Local reports and support contacts':locationView==='offices'?'Published office locations':'Select a case for its timeline.';
  $('#areaDesc').setAttribute('aria-live','polite');
  $('#mapQuery').value=searchTerm;
  roster.innerHTML=ids.map(i=>{
@@ -2887,8 +3009,8 @@ function renderUpdates(){
  $$('[data-latest]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.latest==='saved')===savedOnly)));
  $('#updatesNest').innerHTML=(savedOnly?indexes:indexes.slice(0,3)).map(i=>{
   const [day,,headline,report]=latestItem(i);
-  return `<div class="breaking"><button data-brief="${i}">${logo(i)}<span class="bit"><strong>${profiles[i].name}<time datetime="${day}">${dateFmt(day,day.slice(0,4)===reviewed.slice(0,4))}</time></strong>${report||headline}</span></button>${bookmark(i)}</div>`
- }).join('')||'<p class="savedEmpty">Use the bookmark beside an update to keep that organisation here on this device.</p>'
+  return `<div class="breaking"><button data-brief="${i}">${logo(i)}<span class="bit"><strong>${profiles[i].name}<time datetime="${day}">${dateFmt(day,day.slice(0,4)===reviewed.slice(0,4))}</time></strong>${headline||report}</span></button>${bookmark(i)}</div>`
+ }).join('')||'<p class="savedEmpty">Bookmark a report to save it here.</p>'
 }
 function toggleSave(i,b){
  const id=slugs[i],value=!favs.has(id),inside=modal.open;
