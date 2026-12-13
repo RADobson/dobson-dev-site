@@ -1,13 +1,22 @@
-# Dobson Development
+# Dobson Kaihatsu
 
-The website for Dobson Development Pty Ltd: Mac, Claude and Google for Australian business.
+[Dobson Kaihatsu](https://dobsondevelopment.com.au/) is the public brand of Dobson Development Pty Ltd. The homepage leads with “Australian cybersecurity. Japanese engineering.”
 
-Live at https://dobsondevelopment.com.au
+## Website
 
-Two static pages with their styles inline: the home page, `index.html`, and the white paper, `white-paper/index.html`, which also carries its PDF. GitHub Pages serves it as is; pushing to `main` publishes. The previous multi-page site is in the git history.
+GitHub Pages publishes the static files on `main` at the domain in `CNAME`. No build step is required for the homepage.
 
-The logo is the `dobson_dev_` wordmark with a cyan-to-violet cursor. Vector files are in `assets/brand/`. Typeface: Geist (SIL OFL), self-hosted in `assets/fonts/`.
+- `index.html` includes the layout, inline crane mark, favicon, contact card and service desk demo at `/#demo`.
+- `crane.jpg` is the 1402 × 1122 blue and violet origami crane for the homepage and social previews. Change both version strings in `index.html` together if the image changes.
+- `nocturne.jpg` supplies the lake background. Geist is self-hosted under `assets/fonts/`.
+- `cyber/` contains [Hack Attack Track](https://dobsondevelopment.com.au/cyber/), the Australian data breach and scams project. Its app manifest and saved data are independent of the homepage.
 
-The white paper page and its PDF are generated. The source text is `tools/white-paper/paper.md`; `build.py` and `pdf.py` in the same folder rebuild the page and the PDF (usage is at the top of `build.py`).
+## Checks
 
-The social preview image, `assets/images/og.png`, is rendered from `tools/og/og.html` by `tools/og/shot.py`.
+Serve the repository root locally and check the homepage on a phone and a desktop. Open Projects, follow the Hack Attack Track link and test the three steps of the service desk demo. Check that the Contact download matches the public email, business name and legal entity.
+
+Keep private planning files, briefs and customer data outside this public repository.
+
+## Earlier material
+
+The earlier white paper has its own source and build scripts in `tools/white-paper/`. The previous social image was built from `tools/og/og.html`. The homepage now uses the crane directly.
