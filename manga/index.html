@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Billable Hour | Dobson Kaihatsu</title>
+<title>The Billable Hour | Dobson Development</title>
 <meta name="description" content="Eight short manga stories about buying cybersecurity work. What has to work before your supplier can bill you?">
 <link rel="canonical" href="https://dobsondevelopment.com.au/manga/">
 <meta property="og:url" content="https://dobsondevelopment.com.au/manga/">
-<meta property="og:title" content="The Billable Hour | Dobson Kaihatsu">
+<meta property="og:title" content="The Billable Hour | Dobson Development">
 <meta property="og:description" content="Greg’s retired. His login hasn’t. Eight manga stories about what you actually get for your cybersecurity spend.">
-<meta property="og:image" content="https://dobsondevelopment.com.au/manga/01.jpg">
-<meta property="og:image:alt" content="Greg can still log in after retirement. Whose target did you pay for?">
+<meta property="og:image" content="https://dobsondevelopment.com.au/crane.jpg?v=0ba30e1a">
+<meta property="og:image:alt" content="Dobson Development’s blue and violet origami crane">
 <meta name="theme-color" content="#06070a">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-11%2064%2064%22%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%22-5%22%20y%3D%22-11%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23000%22%2F%3E%20%3Cpath%20d%3D%22M4%2013%206%207l4-2%203%202-2%201-4%20.2zM11%208l2-1%207%2011-2%205-3-1z%22%2F%3E%20%3Cpath%20d%3D%22m15%2022-4-14%206%2015z%22%20fill%3D%22%23aab2c5%22%2F%3E%20%3Cpath%20d%3D%22M0%2036%2011%2024l16%203zM20%2024l5-8%204%2012z%22%2F%3E%20%3Cpath%20d%3D%22M11%2024l8-1%206-7-5%209%209%203z%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M11%2032l18-4%201%2013zM25%2016l8%207-4%205z%22%20opacity%3D%22.6%22%2F%3E%20%3Cpath%20d%3D%22M30%2020%2054%200%2029%2028l4-5z%22%2F%3E%20%3Cpath%20d%3D%22M54%200%2043%2021%2029%2028z%22%20opacity%3D%22.82%22%2F%3E%20%3Cpath%20d%3D%22m29%2028%2014-7-13%2020z%22%2F%3E%20%3Cpath%20d%3D%22m38%2029%2014-2-19%2011z%22%20opacity%3D%22.65%22%2F%3E%20%3C%2Fsvg%3E">
@@ -49,7 +49,14 @@ nav a[aria-current=page] b{color:var(--blue)}
 .cta{display:inline-flex;gap:1em;align-items:center;font-size:.98rem;font-weight:500;min-height:2.75rem}
 .reader{min-width:0;display:flex;flex-direction:column;align-items:center;gap:.85rem}
 .page{display:block;width:100%;max-width:min(100%,max(26rem,50svh));cursor:zoom-in;background:#000;box-shadow:0 1.6rem 4rem #0007}
+.page{container-type:inline-size;text-align:left;color:white;overflow:hidden}
+.page .strip{display:block;overflow:hidden;aspect-ratio:1024 / var(--strip-height,1188)}
 .page img{display:block;width:100%;height:auto}
+.page .credit{display:grid;min-height:30cqw;align-content:center;position:relative;isolation:isolate;padding:3cqw 3.5cqw;text-align:left;background:#000;color:white}
+.credit::before{content:"";position:absolute;inset:4% 1.4% 1% 62%;background:url("../crane.jpg?v=0ba30e1a") center right/contain no-repeat;z-index:-1}
+.credit strong{max-width:64%;font-weight:730;font-size:clamp(1.12rem,6.4cqw,4rem);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.credit span{max-width:63%;margin:1.8cqw 0 2.1cqw;font-size:clamp(.85rem,3.2cqw,1.95rem);line-height:1.25}
+.credit b{font-size:clamp(.86rem,3.35cqw,2rem);font-weight:570;letter-spacing:-.025em;color:#a7ddff}
 .tools{gap:1rem;flex-wrap:wrap;justify-content:center}
 .tools button,.tools a,.row button,summary{font-size:.91rem;line-height:1.4;min-height:2.65rem;display:inline-flex;align-items:center;gap:.48em;color:#c8d4ec;cursor:pointer}
 .tools a{color:var(--ink);font-weight:520}
@@ -74,13 +81,13 @@ select{border:var(--edge);border-radius:.35rem;background:#0e121a;font-family:in
  .tools a,.tools button,summary{font-size:.87rem}.count{font-size:.78rem;white-space:nowrap}
  .wide aside{display:block}.wide .page{max-width:none;width:100vw;cursor:zoom-out}.row button{white-space:nowrap}
 }
-@media(max-width:360px){.brand svg{display:none}.tools{gap:.8rem}.offer{font-size:.8rem}}
+@media(max-width:360px){.brand{font-size:.9rem}.tools{gap:.8rem}.offer{font-size:.8rem}}
 @media(min-width:821px) and (max-height:730px){aside{position:static}.page{max-width:min(100%,29rem)}h1{font-size:3.7rem}nav a{min-height:2.65rem}.intro{font-size:.96rem}}
 </style>
 <noscript><style>.row,.reader{display:none}aside nav{display:block}body nav a::after{opacity:1}</style></noscript>
 </head>
 <body>
-<header><a href="../" class="brand" aria-label="Dobson Kaihatsu">
+<header><a href="../" class="brand" aria-label="Dobson Development">
       <svg viewBox="0 0 54 42" fill="currentColor" aria-hidden="true">
         <path d="M4 13 6 7l4-2 3 2-2 1-4 .2zM11 8l2-1 7 11-2 5-3-1z"/>
         <path d="m15 22-4-14 6 15z" fill="#aab2c5"/>
@@ -92,17 +99,17 @@ select{border:var(--edge);border-radius:.35rem;background:#0e121a;font-family:in
         <path d="m29 28 14-7-13 20z"/>
         <path d="m38 29 14-2-19 11z" opacity=".65"/>
       </svg>
-      <div><b>Dobson</b> <span>Kaihatsu</span></div>
+      <div><b>Dobson</b> <span>Development</span></div>
     </a>
-<a class="offer" href="../#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+<a class="offer" href="../#contact">Contact</a>
 </header>
 <main>
   <aside>
-    <p class="kicker">A manga series by Dobson Kaihatsu</p>
+    <p class="kicker">A manga series by Dobson Development</p>
     <h1>The Billable <em>Hour</em></h1>
     <p class="intro">Eight stories about what happens when the people you hire get paid by the hour.</p>
     <nav aria-label="Episodes"><ol>
-      <li><a href="01.jpg" data-episode="01" data-alt="On Monday, an IT director asks if retiring staff will lose access automatically. On Friday at 4.59 pm, the engineer confirms he’s hit his weekly target of 32 billable hours. At 5.01 pm, she asks Greg, now in sunglasses with a cocktail, if he can still log in. “Yep.” A blue and violet paper crane frames the question “Whose target did you pay for?”"><b>01</b><span>Whose Target Did You Pay For?</span></a></li>
+      <li><a href="01.jpg" data-episode="01" data-alt="On Monday, an IT director asks if retiring staff will lose access automatically. On Friday at 4.59 pm, the engineer confirms he’s hit his weekly target of 32 billable hours. At 5.01 pm, she asks Greg, now in sunglasses with a cocktail, if he can still log in. “Yep.”"><b>01</b><span>Whose Target Did You Pay For?</span></a></li>
       <li><a href="02.jpg" data-episode="02" data-alt="An excited engineer tells his boss he’s automated an access review. Eight hours of work now take five minutes. The boss goes pale and asks if he’s told the client. When the engineer says no, the boss shuts the door. “Good.”"><b>02</b><span>The Five-Minute Catastrophe</span></a></li>
       <li><a href="03.jpg" data-episode="03" data-alt="On Friday afternoon, an engineer is four hours short of his billing target. He spins a prize wheel to choose a client. It lands on Client B. Confetti flies. The client reads the invoice and asks, “Four hours of what?”"><b>03</b><span>The Friday Afternoon Lottery</span></a></li>
       <li><a href="04.jpg" data-episode="04" data-alt="A customer calls to find out if the security dashboard is working. The engineer has used all 32 approved hours. His cursor hovers over the Go Live button. He asks the customer to approve another hour."><b>04</b><span>The 33rd Hour</span></a></li>
@@ -111,12 +118,14 @@ select{border:var(--edge);border-radius:.35rem;background:#0e121a;font-family:in
       <li><a href="07.jpg" data-episode="07" data-alt="A runner breaks the tape and is disqualified for being “too fast”. The crowd goes home. Under floodlights, the last runner strolls across the line with a takeaway coffee and wins gold for 46 billable hours."><b>07</b><span>The Professional Services Olympics</span></a></li>
       <li><a href="08.jpg" data-episode="08" data-alt="A salesman finishes explaining a 240-hour quote. The IT director asks if the firm can bill the full amount even if the work fails. The boardroom falls silent. She turns to the person taking notes. “Put the pause in the minutes, please.”"><b>08</b><span>The Most Dangerous Question</span></a></li>
     </ol></nav>
-    <a class="cta" href="../#projects">Explore enterprise projects <span aria-hidden="true">→</span></a>
+    <a class="cta" href="../#projects">Explore custom software</a>
   </aside>
   <section class="reader" aria-labelledby="title">
     <div class="row"><span class="count"></span><select aria-label="Choose episode"></select></div>
     <h2 id="title" aria-live="polite"></h2>
-    <button class="page" type="button" aria-label="Enlarge artwork" aria-describedby="desc"><img width="1024" height="1536" alt=""></button>
+    <button class="page" type="button" aria-label="Enlarge artwork" aria-describedby="desc"><span class="strip"><img src="01.jpg" width="1024" height="1536" alt="The Billable Hour, episode one"></span>
+      <span class="credit"><strong>Whose target did you pay for?</strong><span>We agree on the test and the price up front. You pay when it passes.</span><b>Dobson Development</b></span>
+    </button>
     <div class="tools">
       <a id="prev" href="#08" aria-label="Previous episode">← Prev</a>
       <button id="enlarge" type="button">Enlarge</button>
@@ -138,6 +147,50 @@ chapters.forEach(a => {
   a.href = '#'+n;
   select.add(new Option(heading(a),n));
 });
+// Display the original panels with a readable, responsive caption below them.
+// Heights are the end of the illustrated panels in the 1024px-wide originals.
+const captions = [
+  [
+    1188,
+    "Whose target did you pay for?",
+    "We agree on the test and the price up front. You pay when it passes."
+  ],
+  [
+    1256,
+    "A disaster for billable hours.",
+    "We fix the price up front. A faster fix is good news."
+  ],
+  [
+    1207,
+    "The billable hour lottery.",
+    "Agree on the result, the test and a fixed price before work starts."
+  ],
+  [
+    1226,
+    "Who pays for hour 33?",
+    "If we underestimate the agreed work, we do. Your price stays fixed."
+  ],
+  [
+    1261,
+    "Six clients. One brain.",
+    "Buy a result you can test, for a price you know up front."
+  ],
+  [
+    1194,
+    "Funny in a hospital. Familiar in cyber?",
+    "We agree on the price and the test. You pay when it passes."
+  ],
+  [
+    1193,
+    "What earns the gold?",
+    "We agree on the finish line and the price before we start."
+  ],
+  [
+    1270,
+    "What has to work before we bill you?",
+    "That’s the first thing we agree on. You pay when it passes."
+  ]
+];
 function show(){
   const i = indexOfSlug(), active = chapters[i], n = active.dataset.episode;
   for(const a of chapters) {
@@ -147,10 +200,14 @@ function show(){
   find('.count').textContent = n+' / 08';
   select.value = n;
   find('#title').textContent = n+' · '+heading(active);
-  document.title = heading(active)+' | The Billable Hour | Dobson Kaihatsu';
+  document.title = heading(active)+' | The Billable Hour | Dobson Development';
+  const [height, line, text] = captions[i];
+  find('.strip').style.setProperty('--strip-height',height);
+  find('.credit strong').textContent=line;
+  find('.credit span').textContent=text;
   img.alt=active.dataset.alt;
   img.src=n+'.jpg';
-  find('#desc').textContent=img.alt;
+  find('#desc').textContent=img.alt+' '+line+' '+text+' Dobson Development.';
   find('details').open=false;
   find('#prev').href=chapters[(i+7)%8].hash;
   find('#next').href=chapters[(i+1)%8].hash;
