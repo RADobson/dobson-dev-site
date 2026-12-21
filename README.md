@@ -11,14 +11,10 @@ GitHub Pages publishes the static files on `main` at the domain in `CNAME`. No b
 - `assets/images/crane.webp` and `crane-sm.webp` are cutouts of `crane.jpg`. `sheet.webp` is the bird base crease pattern, textured from the same crane. `pause.webp` is the first three panels of `manga/08.jpg`.
 - `assets/images/og-crane.jpg` is the social preview, a 1200 × 630 screenshot of `tools/og/crane.html`.
 - `nocturne.jpg` supplies the lake background. Text is set in Geist. Headings use Dobson Wide, a subset of Mona Sans (SIL Open Font License) renamed as the licence asks. Both are self-hosted under `assets/fonts/`.
-- `cyber/` contains [Hack Attack Track](https://dobsondevelopment.com.au/cyber/), the Australian data breach and scams project. Its app manifest and saved data are independent of the homepage.
+- `white-paper/` and `cyber/` are redirects to the homepage. Both were retired on 22 December 2026. `cyber/sw.js` clears the old Hack Attack Track app from visitors’ devices. The full versions are in the git history at the tag `before-focus`.
 
 ## Checks
 
-Serve the repository root locally and check the homepage on a phone and a desktop. Verify the menu redirect, all four tests with and without the bug, and the project-specific email subjects. Check the project links and each episode at `/manga/#01` to `/manga/#08` with mobile and desktop controls. Check that the Contact download matches the public email, business name and legal entity.
+Serve the repository root locally and check the homepage on a phone and a desktop. Verify the menu, white paper and Hack Attack Track redirects, and all four tests with and without the bug. Check the project links and each episode at `/manga/#01` to `/manga/#08` with mobile and desktop controls. Check that the Contact download matches the public email, business name and legal entity.
 
 Keep private planning files, briefs and customer data outside this public repository.
-
-## Earlier material
-
-The earlier white paper has its own source and build scripts in `tools/white-paper/`. The previous social image was built from `tools/og/og.html`. The homepage now uses `tools/og/crane.html`.
