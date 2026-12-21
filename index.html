@@ -150,6 +150,7 @@ footer div{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 footer a{text-decoration:none}
 footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:.3em}
 
+@media(max-aspect-ratio:13/10) and (min-width:821px){.crane{top:22svh}.crane .reflection{display:none}}
 @media(max-width:1000px){
  .job{grid-template-columns:1fr}
  .intro{grid-template-columns:1fr}
@@ -445,16 +446,20 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
       timers.forEach(clearTimeout);timers=[];
       const rows=job.run(bug);
       body.replaceChildren(...rows.map(([name,want,got])=>{
-        const ok=want===got,g=el('td',{className:'got'},el('span',{textContent:got})),w=el('td',{textContent:want});
+        const ok=want===got,g=el('td',{className:'got'},el('span')),w=el('td',{textContent:want});
         w.dataset.l=job.heads[1];g.dataset.l=job.heads[2];
-        return el('tr',{className:ok?'':'bad'},el('td',{textContent:name}),w,g,el('td',{className:'mark'},el('span',{textContent:ok?'Pass':'Fail'})));
+        return el('tr',{className:ok?'':'bad'},el('td',{textContent:name}),w,g,el('td',{className:'mark'},el('span')));
       }));
       return rows;
     };
     const go=bug=>{
       const rows=draw(bug),bad=rows.filter(r=>r[1]!==r[2]).length,trs=[...body.children],gap=still.matches?0:260;
       verdict.textContent='';
-      trs.forEach((tr,i)=>timers.push(setTimeout(()=>tr.classList.add('done'),gap*(i+1))));
+      trs.forEach((tr,i)=>timers.push(setTimeout(()=>{
+        const [,want,got]=rows[i];
+        tr.querySelector('.got span').textContent=got;tr.querySelector('.mark span').textContent=want===got?'Pass':'Fail';
+        tr.classList.add('done');
+      },gap*(i+1))));
       timers.push(setTimeout(()=>{
         verdict.replaceChildren(el('strong',{textContent:bad?bad+' of '+rows.length+' failed. We fix it at our expense.':rows.length+' of '+rows.length+' passed. Now you pay.'}),
           bad?'The bug: '+job.bugName+'.':'Your project gets its own tests, written with you.');
