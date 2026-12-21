@@ -11,7 +11,7 @@ GitHub Pages publishes the static files on `main` at the domain in `CNAME`. No b
 - `assets/images/crane.webp` and `crane-sm.webp` are cutouts of `crane.jpg`. `sheet.webp` is the bird base crease pattern, textured from the same crane. `pause.webp` is the first three panels of `manga/08.jpg`.
 - `assets/images/og-crane.jpg` is the social preview, a 1200 × 630 screenshot of `tools/og/crane.html`.
 - `nocturne.jpg` supplies the lake background. Text is set in Geist. Headings use Dobson Wide, a subset of Mona Sans (SIL Open Font License) renamed as the licence asks. Both are self-hosted under `assets/fonts/`.
-- `white-paper/` and `cyber/` are redirects to the homepage. Both were retired on 22 December 2026. `cyber/sw.js` clears the old Hack Attack Track app from visitors’ devices. The full versions are in the git history at the tag `before-focus`.
+- `white-paper/` and `cyber/` are redirects to the homepage. Both were retired on 22 December 2026. `cyber/sw.js` clears the old Hack Attack Track app from visitors’ devices. The full versions are in the git history at commit `bdb2349`.
 
 ## Checks
 
