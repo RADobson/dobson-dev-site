@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Custom Software You Own | Dobson Development</title>
-<meta name="description" content="Custom software for Australian businesses, engineered in Japan. You own the code, the price is fixed and you pay when it passes the test.">
+<meta name="description" content="We build custom software for Australian businesses, engineered in Japan. You own the code. You pay when it passes the test.">
 <link rel="canonical" href="https://dobsondevelopment.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dobsondevelopment.com.au/">
 <meta property="og:title" content="Custom Software You Own | Dobson Development">
-<meta property="og:description" content="Custom software for Australian businesses, engineered in Japan. You own the code, the price is fixed and you pay when it passes the test.">
+<meta property="og:description" content="We build custom software for Australian businesses, engineered in Japan. You own the code. You pay when it passes the test.">
 <meta property="og:image" content="https://dobsondevelopment.com.au/assets/images/og-crane.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/images/crane.webp" as="image" type="image/webp">
 <link rel="preload" href="nocturne.jpg" as="image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Dobson Development","legalName":"Dobson Development Pty Ltd","url":"https://dobsondevelopment.com.au/","email":"richard@dobsondevelopment.com.au","description":"Custom software for Australian businesses, engineered in Japan. You own the code, the price is fixed and you pay when it passes the test.","founder":{"@type":"Person","name":"Richard Dobson","jobTitle":"Co-founder"},"address":{"@type":"PostalAddress","addressLocality":"Sunshine Coast","addressRegion":"QLD","addressCountry":"AU"},"areaServed":"Australia"}
+{"@context":"https://schema.org","@type":"Organization","name":"Dobson Development","legalName":"Dobson Development Pty Ltd","url":"https://dobsondevelopment.com.au/","email":"richard@dobsondevelopment.com.au","description":"We build custom software for Australian businesses, engineered in Japan. You own the code. You pay when it passes the test.","founder":{"@type":"Person","name":"Richard Dobson","jobTitle":"Co-founder"},"address":{"@type":"PostalAddress","addressLocality":"Sunshine Coast","addressRegion":"QLD","addressCountry":"AU"},"areaServed":"Australia"}
 </script>
 <style>
 @font-face{font-family:Geist;src:url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -107,9 +107,8 @@ h1 span{display:block}
 .tabs [aria-selected=true]{color:var(--paper);background:#0d1630}
 .tabs [aria-selected=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
 .tabs :focus-visible{outline-offset:-4px}
-.job{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:2rem clamp(2rem,4vw,4rem);padding:clamp(1.5rem,3vw,2.7rem) clamp(1.1rem,2.8vw,2.7rem)}
+.job{align-items:start;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:2rem clamp(2rem,4vw,4rem);padding:clamp(1.5rem,3vw,2.7rem) clamp(1.1rem,2.8vw,2.7rem)}
 .job h3+p{margin-top:.6rem}
-.job .rule{margin-top:1rem;color:var(--paper)}
 .run{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
 .run .button{min-height:2.85rem;padding:.55em 1.15em}
 table{width:100%;border-collapse:collapse;font-size:.97rem;font-variant-numeric:tabular-nums;line-height:1.4}
@@ -124,11 +123,9 @@ tr:not(.done) .mark::after{content:"Waiting";position:absolute;right:0;color:#7f
 .bad .mark,.bad .got{color:var(--fail)}
 .verdict{max-width:none;min-height:4.6em;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
 .verdict strong{display:block;color:var(--paper);font-weight:560;font-size:1.12rem}
-.after{margin-top:1.5rem}
 
 /* How we work */
 #terms{padding-bottom:var(--gap)}
-.how{border-top:1px solid var(--rule);padding-top:var(--gap)}
 .how>.big{margin-top:1.4rem}
 .steps{list-style:none;padding:0;margin-top:clamp(2.6rem,5vw,4.5rem);display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem clamp(1.8rem,4vw,4rem)}
 .fold{height:clamp(9rem,15vw,13.5rem);display:flex;align-items:center;margin-bottom:1.7rem}
@@ -214,9 +211,8 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
       <span><b>Dobson</b> Development</span>
     </a>
     <nav aria-label="Main">
-      <a href="#ownership">Ownership</a>
-      <a href="#projects">Examples</a>
-      <a href="#terms">How we work</a>
+      <a href="#projects">See it work</a>
+      <a href="#terms">How it works</a>
       <a href="#contact" class="keep">Contact</a>
     </nav>
   </header>
@@ -227,10 +223,10 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
       <img class="reflection" src="assets/images/crane-sm.webp" width="520" height="358" alt="" draggable="false">
     </div>
     <div class="pitch">
-      <p class="big">Custom software for Australian businesses, engineered in Japan. You own the code, the price is fixed and you pay when it passes the test.</p>
+      <p class="big">We build custom software for Australian businesses, engineered in Japan. You own the code. You pay when it passes the test.</p>
       <div class="actions">
         <a class="button" href="#contact">Discuss a project</a>
-        <a class="link" href="#projects">Run a test yourself</a>
+        <a class="link" href="#projects">See it work</a>
       </div>
     </div>
   </div>
@@ -241,19 +237,19 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
     <figure class="sheet"><img src="assets/images/sheet.webp" width="1100" height="1100" loading="lazy" alt="A square of blue and violet paper, unfolded to show the crease pattern for the base of an origami crane"></figure>
     <div>
       <h2 id="control">Switch providers.<br>Keep your software.</h2>
-      <p class="big">Unfold a paper crane and the creases show you how to fold it again. Source code does the same for software, so yours belongs with you.</p>
+      <p class="big">Unfold a paper crane and the creases show you how to fold it again. Source code does the same for software. Yours belongs to you.</p>
       <dl class="yours">
         <div>
-          <dt>Your source code</dt>
-          <dd>You own the code we write for you. It lives in your repository, with the tests and instructions another team needs to take over.</dd>
+          <dt>Your code</dt>
+          <dd>You own what we write for you, in your own repository, with the tests and instructions another team needs to take over.</dd>
         </div>
         <div>
-          <dt>Your cloud account</dt>
-          <dd>The software and your data run in your AWS account. You pay AWS directly and decide who gets access. We can manage hosting, backups and updates for you.</dd>
+          <dt>Your cloud</dt>
+          <dd>It runs in your AWS account. You pay AWS directly and decide who gets access.</dd>
         </div>
         <div>
           <dt>$0 per user</dt>
-          <dd>Hire ten more people and your licence bill from us stays at $0. We spell out third-party licences, estimated hosting costs and optional support before you commit.</dd>
+          <dd>Hire ten more people and your licence bill from us stays at $0. Any third-party licences, hosting or support are priced before you commit.</dd>
         </div>
       </dl>
     </div>
@@ -264,8 +260,8 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
   <a class="page" href="/manga/#08" aria-label="Read this episode of The Billable Hour"><img src="assets/images/pause.webp" width="1024" height="1025" loading="lazy" alt="Manga in three panels. A smiling consultant says, “So that’s 240 hours. Any questions?” A client raises one finger: “If it still doesn’t work, can you bill us for the lot?” The whole room freezes. A biscuit falls into a cup of tea."></a>
   <div class="answer">
     <h2 id="passes">You pay when it passes.</h2>
-    <p class="big">We agree on the tests and one fixed price in Australian dollars before work starts. If something falls short, we fix it at our expense.</p>
-    <a class="link" href="/manga/">Read The Billable Hour, our manga series</a>
+    <p class="big">One fixed price in Australian dollars, agreed before the build starts. If something falls short, we fix it at our expense.</p>
+    <a class="link" href="/manga/">Read The Billable Hour, our manga</a>
   </div>
 </section>
 
@@ -273,7 +269,7 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
   <div class="wrap">
     <div class="intro">
       <h2 id="scopes">Run the test.<br>Then break it.</h2>
-      <p class="big">Is a vendor retiring your system? Bring the rules that took you years to get right. We turn them into tests, and the new software has to pass every one. These four are small working examples with sample data.</p>
+      <p class="big">Vendor retiring your system? Bring the rules that took you years to get right. We turn each one into a test the new software has to pass. Try it with sample data.</p>
     </div>
     <div class="bench" id="demo">
       <div class="tabs" role="tablist" aria-label="Example projects" hidden>
@@ -282,32 +278,28 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
         <button role="tab" id="t-schedule" aria-controls="p-schedule" type="button">Production scheduling</button>
         <button role="tab" id="t-freight" aria-controls="p-freight" type="button">Freight and dispatch</button>
       </div>
-      <div class="job" id="proof" data-job="pricing" data-project="Wholesale pricing">
+      <div class="job" id="proof" data-job="pricing">
         <div>
-          <h3>The discount rules are buried in the old system</h3>
-          <p>Your vendor is ending support for your order system. The export gives you a price list. The rules for volume discounts, freight and minimum margins stay behind.</p>
-          <p class="rule">The test: replay old orders and match every price to the cent.</p>
+          <h3>The discount rules are buried in the old system.</h3>
+          <p>The test: replay old orders and match every price to the cent.</p>
         </div>
       </div>
-      <div class="job" id="p-hire" data-job="hire" data-project="Equipment hire">
+      <div class="job" id="p-hire" data-job="hire">
         <div>
-          <h3>One extended hire, two depots</h3>
-          <p>A customer at Caloundra keeps an excavator for three more days. Staff need to see which booking that affects and where a spare machine is free.</p>
-          <p class="rule">The test: extend the hire, move the clashing booking to Gympie and refuse any double booking.</p>
+          <h3>A customer keeps the excavator three more days.</h3>
+          <p>The test: find the booking it clashes with, move that booking to a spare machine and refuse any double booking.</p>
         </div>
       </div>
-      <div class="job" id="p-schedule" data-job="schedule" data-project="Production scheduling">
+      <div class="job" id="p-schedule" data-job="schedule">
         <div>
-          <h3>A rush order lands at 6 am</h3>
-          <p>The factory schedule lives in a spreadsheet because the planning system ignores the hour of cleaning between products.</p>
-          <p class="rule">The test: fit the rush order in, keep every clean and show the planner which delivery slips.</p>
+          <h3>A rush order lands at 6 am.</h3>
+          <p>The test: fit it in, keep the hour of cleaning between products and show which delivery slips.</p>
         </div>
       </div>
-      <div class="job" id="p-freight" data-job="freight" data-project="Freight and dispatch">
+      <div class="job" id="p-freight" data-job="freight">
         <div>
-          <h3>The same docket, entered twice</h3>
-          <p>Dispatch retypes delivery records into accounts. Split shipments and part deliveries take another round of checking.</p>
-          <p class="rule">The test: deliver part of an order, submit the docket twice and invoice it once.</p>
+          <h3>The same docket gets entered twice.</h3>
+          <p>The test: deliver part of an order, submit the docket twice and invoice it once.</p>
         </div>
       </div>
     </div>
@@ -317,22 +309,22 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
 <section id="terms" aria-labelledby="model">
   <div class="wrap how">
     <h2 id="model">You give the first demo.</h2>
-    <p class="big">Your contract is with Dobson Development in Australia. Our engineers in Japan build and support your software. We agree on access and data handling with you before work starts.</p>
+    <p class="big">Your contract is with us in Australia. Our engineers in Japan build your software. We agree on who can access your data before work starts.</p>
     <ol class="steps">
       <li>
         <div class="fold" aria-hidden="true"><img class="flat" src="assets/images/sheet.webp" width="1100" height="1100" loading="lazy" alt=""></div>
         <div><h3>Show us the difficult part</h3>
-        <p>Walk us through a job your current system struggles with. We prototype it with sample data so you can try it before you commit to the full build.</p></div>
+        <p>Walk us through a job your system struggles with. We prototype it with sample data, and you try it before you commit to the full build.</p></div>
       </li>
       <li>
         <div class="fold" aria-hidden="true"><svg class="bird" viewBox="0 0 84 200"><defs><linearGradient id="b1" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#12b4ff"/><stop offset="1" stop-color="#3d49f2"/></linearGradient><linearGradient id="b2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2a2fd6"/><stop offset="1" stop-color="#c08bff"/></linearGradient></defs><g stroke="#d9ecff" stroke-width=".9" stroke-linejoin="round"><path fill="url(#b1)" d="M42 1 1 100h41z"/><path fill="url(#b2)" d="M42 1l41 99H42z"/><path fill="#1734c9" d="M1 100h41l-2.5 0-1.5 98z"/><path fill="#5a34cf" d="M83 100H42l4 98z"/></g></svg></div>
         <div><h3>Agree on the tests and the price</h3>
-        <p>We set milestones, acceptance tests and a fixed price with you. If you want something changed along the way, we quote it separately for your approval.</p></div>
+        <p>Together we set the milestones, the tests and a fixed price. Any change you ask for later gets its own quote.</p></div>
       </li>
       <li>
         <div class="fold" aria-hidden="true"><img src="assets/images/crane-sm.webp" width="520" height="358" loading="lazy" alt=""></div>
         <div><h3>Rehearse the switch</h3>
-        <p>We migrate your data, compare results with the old system and train your team. You pick the day you switch and who supports it from then on.</p></div>
+        <p>We migrate your data, compare results with the old system and train your team. You pick the day, and who supports it from then on.</p></div>
       </li>
     </ol>
   </div>
@@ -342,7 +334,7 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
   <div class="lake" aria-hidden="true"></div>
   <div class="wrap talk">
     <h2 id="brief">What does your software get wrong?</h2>
-    <p class="big">Tell us what you use today, what you’d change and any deadline your vendor has set. Please leave out passwords, customer records and anything confidential.</p>
+    <p class="big">Tell us what you use today and what you’d change. Please leave out passwords, customer records and anything confidential.</p>
     <div class="actions"><a class="button" id="draft" href="mailto:richard@dobsondevelopment.com.au?subject=Custom%20software%20project">Email Richard</a></div>
     <a class="email link" id="mail" href="mailto:richard@dobsondevelopment.com.au">richard@<wbr>dobsondevelopment.com.au</a>
     <div class="who">
@@ -354,7 +346,7 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
   </div>
   <footer class="wrap">
     <div><span>© 2026 Dobson Development Pty Ltd</span><span>ABN 43 688 593 606</span></div>
-    <div><a href="/cyber/">Hack Attack Track</a><a href="/manga/">The Billable Hour</a></div>
+    <div><a href="/manga/">The Billable Hour</a></div>
     <div><span>Sunshine Coast, Australia</span></div>
   </footer>
 </section>
@@ -448,7 +440,6 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
     const body=el('tbody'),verdict=el('p',{className:'verdict'});verdict.setAttribute('role','status');
     const run=el('button',{className:'button',type:'button',textContent:'Run the test'});
     const brk=el('button',{className:'button quiet',type:'button',textContent:'Add a bug'});
-    const talk=el('a',{className:'link',href:'#contact',textContent:'Discuss '+panel.dataset.project.toLowerCase()});talk.dataset.project=panel.dataset.project;
     let timers=[];
     const draw=bug=>{
       timers.forEach(clearTimeout);timers=[];
@@ -466,14 +457,14 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
       trs.forEach((tr,i)=>timers.push(setTimeout(()=>tr.classList.add('done'),gap*(i+1))));
       timers.push(setTimeout(()=>{
         verdict.replaceChildren(el('strong',{textContent:bad?bad+' of '+rows.length+' failed. We fix it at our expense.':rows.length+' of '+rows.length+' passed. Now you pay.'}),
-          bad?'The bug: '+job.bugName+'.':'Your own tests would cover far more ground. We write them with you.');
+          bad?'The bug: '+job.bugName+'.':'Your project gets its own tests, written with you.');
       },gap*(rows.length+1)));
     };
     run.onclick=()=>go(false);brk.onclick=()=>go(true);
     draw(false);
     verdict.textContent='Press “Run the test” to check the new software against '+(job.heads[1]==='Old system'?'the old system':'the agreed results')+'.';
     text.append(el('div',{className:'run'},run,brk));
-    panel.append(el('div',{},el('table',{},el('thead',{},el('tr',{},...[...job.heads,'Result'].map(t=>{const h=el('th',{textContent:t});h.scope='col';return h}))),body),verdict,el('p',{className:'after'},talk)));
+    panel.append(el('div',{},el('table',{},el('thead',{},el('tr',{},...[...job.heads,'Result'].map(t=>{const h=el('th',{textContent:t});h.scope='col';return h}))),body),verdict));
     panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tabs[panels.indexOf(panel)].id);
   });
   const pick=(i,focus)=>{
@@ -492,7 +483,6 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
     draft.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   };
   prepare('Custom software project');
-  document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',()=>prepare(a.dataset.project||'Custom software project')));
   if(navigator.clipboard?.writeText){
     $('copy').hidden=false;
     $('copy').onclick=async()=>{
