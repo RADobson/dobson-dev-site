@@ -15,12 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-11%2064%2064%22%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%22-5%22%20y%3D%22-11%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23000%22%2F%3E%20%3Cpath%20d%3D%22M4%2013%206%207l4-2%203%202-2%201-4%20.2zM11%208l2-1%207%2011-2%205-3-1z%22%2F%3E%20%3Cpath%20d%3D%22m15%2022-4-14%206%2015z%22%20fill%3D%22%23aab2c5%22%2F%3E%20%3Cpath%20d%3D%22M0%2036%2011%2024l16%203zM20%2024l5-8%204%2012z%22%2F%3E%20%3Cpath%20d%3D%22M11%2024l8-1%206-7-5%209%209%203z%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M11%2032l18-4%201%2013zM25%2016l8%207-4%205z%22%20opacity%3D%22.6%22%2F%3E%20%3Cpath%20d%3D%22M30%2020%2054%200%2029%2028l4-5z%22%2F%3E%20%3Cpath%20d%3D%22M54%200%2043%2021%2029%2028z%22%20opacity%3D%22.82%22%2F%3E%20%3Cpath%20d%3D%22m29%2028%2014-7-13%2020z%22%2F%3E%20%3Cpath%20d%3D%22m38%2029%2014-2-19%2011z%22%20opacity%3D%22.65%22%2F%3E%20%3C%2Fsvg%3E">
 <style>
-@font-face{font-family:"Dobson Wide";src:url(../assets/fonts/dobson-wide-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Shippori Mincho";src:url(../assets/fonts/shippori-mincho-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/fonts/zen-kaku-gothic-new-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/fonts/zen-kaku-gothic-new-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:Geist;src:url(../assets/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--ink:#f0f2fa;--quiet:#a1acbf;--blue:#9edfff;--edge:1px solid #ffffff26}
 *{box-sizing:border-box}
 body,h1,h2,figure,ol,p{margin:0}
-html{font:400 100%/1.4 Geist,Arial,sans-serif;background:#06070a;color:var(--ink);letter-spacing:-.015em}
+html{font:400 100%/1.5 "Zen Kaku Gothic New",Arial,sans-serif;background:#020306;color:var(--ink)}
 body{min-height:100svh;background:radial-gradient(ellipse at 25% 15%,#141a2c,transparent 55%);padding:0 5vw}
 a,button{font:inherit;text-decoration:none;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -28,13 +30,13 @@ a:hover,button:hover{color:var(--blue)}
 header,.row,.brand,.tools,nav a,.heading,footer{display:flex;align-items:center;justify-content:space-between}
 header,main{margin:auto;max-width:76rem}
 header{min-height:clamp(4.2rem,9.5vh,6.25rem);border-bottom:var(--edge)}
-.brand{gap:.6em;font-size:1.1rem;letter-spacing:-.05em}
-.brand svg{width:1.9em}.brand b{font-weight:600}
+.brand{gap:.65em;font-size:1.2rem;font-family:"Shippori Mincho",Georgia,serif}
+.brand svg{width:1.9em}.brand b{font-weight:400}
 .offer{color:#c9deff;font-size:.95rem;min-height:2.75rem;display:flex;align-items:center;gap:.65em}
 main{display:grid;grid-template-columns:minmax(20rem,.87fr) minmax(20rem,1.13fr);gap:clamp(2rem,6.5vw,8rem);padding-block:clamp(1.2rem,3.8vh,3.5rem)}
 aside{align-self:start;position:sticky;top:1.6rem;min-width:0}
 .kicker{color:var(--blue);text-transform:uppercase;letter-spacing:.15em;font-size:.73rem;font-weight:570}
-h1{font:600 clamp(2.3rem,4.3vw,4.4rem)/1 "Dobson Wide",Geist,Arial,sans-serif;letter-spacing:-.04em;margin:.75rem 0 .9rem}
+h1{font:400 clamp(2.4rem,4.5vw,4.5rem)/1.12 "Shippori Mincho","Hiragino Mincho ProN",Georgia,serif;letter-spacing:-.02em;margin:.75rem 0 .9rem}
 h1 em{font-style:normal}
 .intro{font-size:clamp(1rem,1.25vw,1.1rem);color:#b8c2d4;max-width:25rem;line-height:1.55;text-wrap:balance}
 ol{padding:0;list-style:none;margin:clamp(1.3rem,3.5vh,2.8rem) 0 1.2rem}
